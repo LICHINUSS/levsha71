@@ -1,17 +1,42 @@
 {
   "format": 1,
-  "updated": "2026-10-26",
+  "updated": "2026-12-01",
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
-    "version_code": 19,
-    "version_name": "4.0.0",
-    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.0.0/levsha-4.0.0.apk",
-    "sha256": "e639352a25e8a35b4f88d7ebdfe3aa8b588d6d2998089f24e101e2f4dc05c8a5",
+    "version_code": 20,
+    "version_name": "4.1.0",
+    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.1.0/levsha-4.1.0.apk",
+    "sha256": "7c5ef7b9f03840e2dea57dc31991e7bce54c67ab034ccae60e4866143503d5f7",
     "size": 2531393,
-    "changelog": "Добавлено: «Люди»: все игроки мастерской с героями и лигами, поиск по нику и порядок; Профиль игрока: герой, витрина из трёх достижений, последние бои, стена для записей, «Сравнить с собой»; Приватность «кто что видит»: статистику, бои и стену — всем, друзьям или никому; Мастеру — полный список игроков (без кодов и личных данных). Исправлено: Названия достижений: «Пройти Пролог», «волны в Восхождении». Изменено: Теперь в «Людях» видно всех зарегистрированных; скрыться — одним переключателем в «Приватности» (лавка один раз спросит); Лавка, сайт и iPhone — один вид: общие цвета, портрет героя на кремовой плашке.",
-    "updated": "2026-10-18",
+    "changelog": "Добавлено: Новый раздел «Порты» в каталоге — для пересобранной классики и мобильных портов. Изменено: Вкладка «Приложения» отделена от портов; добавлен порт Super K.O. Boxing 2 v2.7.",
+    "updated": "2026-12-01",
     "history": [
+      {
+        "version_name": "4.1.0",
+        "version_code": 20,
+        "date": "2026-12-01",
+        "changelog": "Добавлено: Новый раздел «Порты» в каталоге — для пересобранной классики и мобильных портов. Изменено: Вкладка «Приложения» отделена от портов; добавлен порт Super K.O. Boxing 2 v2.7.",
+        "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.1.0/levsha-4.1.0.apk",
+        "sha256": "7c5ef7b9f03840e2dea57dc31991e7bce54c67ab034ccae60e4866143503d5f7",
+        "size": 2531393,
+        "changes": {
+          "added": [
+            "Новый раздел «Порты» в каталоге — для пересобранной классики и мобильных портов"
+          ],
+          "changed": [
+            "Вкладка «Приложения» отделена от портов; добавлен порт Super K.O. Boxing 2 v2.7"
+          ]
+        },
+        "changes_en": {
+          "added": [
+            "New Ports section in the catalog for rebuilt classics and mobile ports"
+          ],
+          "changed": [
+            "Apps filter separated from Ports; added Super K.O. Boxing 2 v2.7 port"
+          ]
+        }
+      },
       {
         "version_name": "4.0.0",
         "version_code": 19,
@@ -2025,7 +2050,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1796072872,
+  "seq": 1796073371,
   "help": [
     {
       "title": "Установка на Android",
