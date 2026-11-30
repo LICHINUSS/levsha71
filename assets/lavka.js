@@ -83,7 +83,7 @@ const W = {
     help: "Помощь", points: "{n} очк.", achievements: "Достижения", games: "Игры", runs: "забегов", report_avatar: "Пожаловаться на аватар",
     err_net: "Нет связи с сервером — попробуйте ещё раз.", back: "Назад", ago_now: "только что", ago_m: "{n} мин назад", ago_h: "{n} ч назад", ago_d: "{n} дн назад",
     min: "{n} мин", hour: "{h} ч {m} мин", frames: { "": "Без рамки", wood: "Дерево", bronze: "Бронза", silver: "Серебро", gold: "Золото", master: "Мастер" },
-    tab_catalog: "Каталог", c_all: "Все", c_games: "Игры", c_tools: "Приложения", c_search: "Найти игру или приложение…", c_none: "Ничего не нашлось — попробуйте другое слово.",
+    tab_catalog: "Каталог", c_all: "Все", c_games: "Игры", c_ports: "Порты", c_tools: "Приложения", c_search: "Найти игру или приложение…", c_none: "Ничего не нашлось — попробуйте другое слово.",
     profile_t: "Профиль", profile_s: "Ник, фото, рамка, приватность, код восстановления", friends_s: "Найти по нику, позвать в группу",
     road_t: "Дорожная карта", road_s: "Что мастер делает дальше", road_tip: "Вот что мастер делает дальше. Порядок может поменяться — предлагайте идеи и поддерживайте чужие!",
     st_now: "В работе", st_soon: "Скоро", st_idea: "Идеи на подумать", st_done_r: "Уже сделано", done_ideas: "Сделано по вашим идеям", by_idea: "по идее {n}",
@@ -178,7 +178,7 @@ const W = {
     help: "Help", points: "{n} pts", achievements: "Achievements", games: "Games", runs: "runs", report_avatar: "Report the avatar",
     err_net: "No connection to the server — please try again.", back: "Back", ago_now: "just now", ago_m: "{n} min ago", ago_h: "{n} h ago", ago_d: "{n} d ago",
     min: "{n} min", hour: "{h} h {m} min", frames: { "": "No frame", wood: "Wood", bronze: "Bronze", silver: "Silver", gold: "Gold", master: "Master" },
-    tab_catalog: "Catalog", c_all: "All", c_games: "Games", c_tools: "Apps", c_search: "Find a game or an app…", c_none: "Nothing found — try another word.",
+    tab_catalog: "Catalog", c_all: "All", c_games: "Games", c_ports: "Ports", c_tools: "Apps", c_search: "Find a game or an app…", c_none: "Nothing found — try another word.",
     profile_t: "Profile", profile_s: "Nickname, photo, frame, privacy, recovery code", friends_s: "Find by nickname, invite to a group",
     road_t: "Roadmap", road_s: "What the master does next", road_tip: "Here's what the master is working on. Order may change — suggest ideas and support others!",
     st_now: "In progress", st_soon: "Coming soon", st_idea: "Ideas being considered", st_done_r: "Done", done_ideas: "Done thanks to your ideas", by_idea: "idea by {n}",
@@ -1071,11 +1071,11 @@ const App = {
     const cat = this.cat || await Lavka.loadCatalog(); this.cat = cat;
     const ratings = await Lavka.ratings();
     this.page(this.head(w("tab_catalog")) + `<label class="search"><input id="cq" type="search" placeholder="${w("c_search")}" value="${esc(this._q)}" autocomplete="off"></label>
-      <div class="chips sub">${["all", "games", "tools"].map(k => `<button class="chip" data-k="${k}" aria-pressed="${this._kind === k}">${w("c_" + k)}</button>`).join("")}</div>
+      <div class="chips sub">${["all", "games", "ports", "tools"].map(k => `<button class="chip" data-k="${k}" aria-pressed="${this._kind === k}">${w("c_" + k)}</button>`).join("")}</div>
       <div id="clist"></div>`);
     const draw = () => {
       const q = this._q.toLowerCase();
-      const list = cat.apps.filter(a => (this._kind === "all" || (this._kind === "games") === (a.category === "games")) &&
+      const list = cat.apps.filter(a => (this._kind === "all" || (a.category || "games") === this._kind) &&
         (!q || [a.name, a.name_en, a.tagline, a.tagline_en, a.description, a.description_en].some(x => (x || "").toLowerCase().includes(q))));
       $("clist").innerHTML = list.length ? `<div class="list">${list.map(a => `<a class="row card-row" href="#app/${encodeURIComponent(a.id)}">
           <img class="icon" src="${esc(a.icon)}" alt=""><span class="grow"><b>${esc(Lavka.L(a, "name"))}</b><span class="muted">${esc(Lavka.L(a, "tagline"))}</span>

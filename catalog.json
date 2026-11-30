@@ -523,6 +523,13 @@
       "subtitle_en": "The workshop's games"
     },
     {
+      "id": "ports",
+      "name": "Порты",
+      "subtitle": "Порты классических игр",
+      "name_en": "Ports",
+      "subtitle_en": "Classic game ports"
+    },
+    {
       "id": "tools",
       "name": "Инструменты мастера",
       "subtitle": "Полезные приложения",
@@ -1628,6 +1635,66 @@
           "still": "promo/brick-tower/land_volcano.jpg"
         }
       ]
+    },
+    {
+      "id": "super-ko-boxing-2",
+      "package": "com.glu.android.skob2",
+      "name": "Super K.O. Boxing 2",
+      "name_en": "Super K.O. Boxing 2",
+      "category": "ports",
+      "tagline": "Аркадный бокс от Glu Mobile — порт для современных Android",
+      "tagline_en": "Glu Mobile arcade boxing — ported for modern Android",
+      "description": "Порт классического аркадного бокса от Glu Mobile (2010), пересобранный в мастерской «Левша 71» для Android 5.0–17 без отдельного кэша. Вы выходите на ринг за упорного K.O. Kid и проходите три лиги против 15 ярких бойцов и боссов — среди них здоровяк Big Gip, пародийный рэпер 15 Cent, Shogun, El Bulli и Sake Bomb. Читайте замахи соперников, уклоняйтесь, заряжайте огненный суперудар и отправляйте противников в нокаут. Весь кэш вшит в один универсальный APK (arm64-v8a, armeabi-v7a, x86_64) — без рекламы и лишних загрузок.",
+      "description_en": "A port of the classic 2010 arcade boxing game by Glu Mobile, rebuilt in the Levsha 71 workshop as a single self-contained APK for Android 5.0–17. Step into the ring as The K.O. Kid and battle through three circuits against 15 colorful fighters and bosses — including Big Gip, 15 Cent, Shogun, El Bulli, and Sake Bomb. Read opponents' tells, dodge hits, charge flaming super punches, and score knockouts with all assets bundled inside one universal APK (arm64-v8a, armeabi-v7a, x86_64) and zero ads.",
+      "version_code": 27,
+      "version_name": "2.7",
+      "min_sdk": 21,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/super-ko-boxing-2-v2.7/super-ko-boxing-2-2.7.apk",
+      "sha256": "c0f7ad49a3b25ce866d32e211f9b5f7a945c5841dba90e519fd40e642aacc587",
+      "size": 118711100,
+      "icon": "apps/super-ko-boxing-2/icon.png",
+      "screenshots": [
+        "apps/super-ko-boxing-2/shot1.jpg",
+        "apps/super-ko-boxing-2/shot2.jpg",
+        "apps/super-ko-boxing-2/shot3.jpg",
+        "apps/super-ko-boxing-2/shot4.jpg"
+      ],
+      "changelog": "Добавлено: Универсальный порт для Android 5.0–17 (arm64-v8a, armeabi-v7a, x86_64) со встроенным кэшем. Изменено: Адаптация под экраны современных смартфонов и подпись ключом мастерской «Левша 71».",
+      "status": "ready",
+      "developer": "Мастерская Левши",
+      "added": "2026-12-01",
+      "updated": "2026-12-01",
+      "history": [
+        {
+          "version_name": "2.7",
+          "version_code": 27,
+          "date": "2026-12-01",
+          "changelog": "Добавлено: Универсальный порт для Android 5.0–17 (arm64-v8a, armeabi-v7a, x86_64) со встроенным кэшем. Изменено: Адаптация под экраны современных смартфонов и подпись ключом мастерской «Левша 71».",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/super-ko-boxing-2-v2.7/super-ko-boxing-2-2.7.apk",
+          "sha256": "c0f7ad49a3b25ce866d32e211f9b5f7a945c5841dba90e519fd40e642aacc587",
+          "size": 118711100,
+          "changes": {
+            "added": [
+              "Универсальный порт классического аркадного бокса для Android 5.0–17 (arm64-v8a, armeabi-v7a, x86_64)",
+              "Весь игровой кэш вшит в один APK — дополнительная загрузка файлов не требуется"
+            ],
+            "changed": [
+              "Адаптация отображения и управления под экраны современных смартфонов",
+              "Подпись ключом мастерской «Левша 71»"
+            ]
+          },
+          "changes_en": {
+            "added": [
+              "Universal port of the classic arcade boxing game for Android 5.0–17 (arm64-v8a, armeabi-v7a, x86_64)",
+              "All game assets bundled into a single APK with no separate cache needed"
+            ],
+            "changed": [
+              "Adapted display scaling and controls for modern smartphones",
+              "Signed with the Levsha 71 workshop key"
+            ]
+          }
+        }
+      ]
     }
   ],
   "featured": "brick-tower",
@@ -1958,7 +2025,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1793036051,
+  "seq": 1796072872,
   "help": [
     {
       "title": "Установка на Android",

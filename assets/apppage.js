@@ -66,12 +66,12 @@ const AppPage = {
       ${opts.inApp ? "" : `<p style="margin:16px 0 0"><a href="${opts.back || "./#catalog"}">${Lavka.t("back")}</a></p>`}
       <div class="app-head"><img class="icon px" src="${a.icon}" alt="">
         <div><h1>${Lavka.esc(Lavka.L(a, "name"))}</h1><p class="sub" style="margin:4px 0 0">${Lavka.esc(Lavka.L(a, "tagline"))}</p>
-          <p class="muted" style="margin:4px 0 0">${Lavka.esc(a.developer || "")}</p></div></div>
+          <p class="muted" style="margin:4px 0 0">${Lavka.esc(a.developer === "Мастерская Левши" && Lavka.lang === "en" ? "Levsha's workshop" : (a.developer || ""))}</p></div></div>
       <div class="facts">
         <div><b>${r && r.count ? Lavka.ratingHtml(r) : "—"}</b><span>${r && r.count ? Lavka.t("reviews", { n: r.count }) : Lavka.t("f_rating")}</span></div>
         <div><b>${a.version_name || "—"}</b><span>${Lavka.t("f_ver")}</span></div>
         <div><b>${Lavka.fmtSize(a.size) || "—"}</b><span>${Lavka.t("f_size")}</span></div>
-        <div><b>${(a.min_sdk || 24) >= 26 ? "8+" : "7+"}</b><span>${Lavka.t("f_android")}</span></div>
+        <div><b>${(() => { const ms = a.min_sdk || 24; return ms >= 26 ? "8+" : ms >= 24 ? "7+" : ms >= 23 ? "6+" : "5+"; })()}</b><span>${Lavka.t("f_android")}</span></div>
       </div>
       <div class="app-actions">${Lavka.appButtons(a, false)}</div>
       ${(a.lands || []).length ? `<section><h2>${Lavka.t("app_lands")}</h2><div class="lands">${a.lands.map(l =>
