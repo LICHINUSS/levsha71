@@ -1667,16 +1667,16 @@
       "name": "Super K.O. Boxing 2",
       "name_en": "Super K.O. Boxing 2",
       "category": "ports",
-      "tagline": "Аркадный бокс от Glu Mobile — порт для современных Android",
-      "tagline_en": "Glu Mobile arcade boxing — ported for modern Android",
-      "description": "Порт классического аркадного бокса от Glu Mobile (2010), пересобранный в мастерской «Левша 71» для Android 5.0–17 без отдельного кэша. Вы выходите на ринг за упорного K.O. Kid и проходите три лиги против 15 ярких бойцов и боссов — среди них здоровяк Big Gip, пародийный рэпер 15 Cent, Shogun, El Bulli и Sake Bomb. Читайте замахи соперников, уклоняйтесь, заряжайте огненный суперудар и отправляйте противников в нокаут. Весь кэш вшит в один универсальный APK (arm64-v8a, armeabi-v7a, x86_64) — без рекламы и лишних загрузок.",
-      "description_en": "A port of the classic 2010 arcade boxing game by Glu Mobile, rebuilt in the Levsha 71 workshop as a single self-contained APK for Android 5.0–17. Step into the ring as The K.O. Kid and battle through three circuits against 15 colorful fighters and bosses — including Big Gip, 15 Cent, Shogun, El Bulli, and Sake Bomb. Read opponents' tells, dodge hits, charge flaming super punches, and score knockouts with all assets bundled inside one universal APK (arm64-v8a, armeabi-v7a, x86_64) and zero ads.",
-      "version_code": 27,
-      "version_name": "2.7",
+      "tagline": "Аркадный бокс от Glu Mobile — порт для Android (RU / EN)",
+      "tagline_en": "Glu Mobile arcade boxing — Android port (EN / RU)",
+      "description": "Порт классического аркадного бокса от Glu Mobile (2010), пересобранный в мастерской «Левша 71» для Android 5.0–17 без отдельного кэша. В версии 2.8 добавлен полный русский перевод всей игры (меню, режимы, обучение, реплики всех 15 бойцов, достижения и галерея) с кириллицей во всех четырёх растровых шрифтах в стиле оригинала — при этом оригинальный английский язык полностью сохранён и доступен в один клик через переключатель RU / EN в правом верхнем углу. Весь кэш вшит в один универсальный APK (arm64-v8a, armeabi-v7a, x86_64) без рекламы.",
+      "description_en": "A port of the classic 2010 arcade boxing game by Glu Mobile, rebuilt in the Levsha 71 workshop as a single self-contained APK for Android 5.0–17. Version 2.8 adds a complete Russian translation (all 950 strings across menus, modes, tutorials, fighter banter for all 15 boxers, achievements, and gallery) with matching custom Cyrillic bitmap fonts, while preserving the original English version and adding an in-app EN / RU language switcher in the top-right corner.",
+      "version_code": 28,
+      "version_name": "2.8",
       "min_sdk": 21,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/super-ko-boxing-2-v2.7/super-ko-boxing-2-2.7.apk",
-      "sha256": "c0f7ad49a3b25ce866d32e211f9b5f7a945c5841dba90e519fd40e642aacc587",
-      "size": 118711100,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/super-ko-boxing-2-v2.8/super-ko-boxing-2-2.8.apk",
+      "sha256": "d813295b33dea95374b5b9d352f3a5aef78f38171dfd4d566f652e8bebc8eb7b",
+      "size": 118825861,
       "icon": "apps/super-ko-boxing-2/icon.png",
       "screenshots": [
         "apps/super-ko-boxing-2/shot1.jpg",
@@ -1684,12 +1684,41 @@
         "apps/super-ko-boxing-2/shot3.jpg",
         "apps/super-ko-boxing-2/shot4.jpg"
       ],
-      "changelog": "Добавлено: Универсальный порт для Android 5.0–17 (arm64-v8a, armeabi-v7a, x86_64) со встроенным кэшем. Изменено: Адаптация под экраны современных смартфонов и подпись ключом мастерской «Левша 71».",
+      "changelog": "Добавлено: Полный русский перевод игры (950 строк) и кириллические версии всех 4 игровых шрифтов; сохранён оригинальный английский и добавлен переключатель RU / EN.",
       "status": "ready",
       "developer": "Мастерская Левши",
       "added": "2026-12-01",
       "updated": "2026-12-01",
       "history": [
+        {
+          "version_name": "2.8",
+          "version_code": 28,
+          "date": "2026-12-01",
+          "changelog": "Добавлено: Полный русский перевод игры (950 строк) и кириллические версии всех 4 игровых шрифтов; сохранён оригинальный английский и добавлен переключатель RU / EN.",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/super-ko-boxing-2-v2.8/super-ko-boxing-2-2.8.apk",
+          "sha256": "d813295b33dea95374b5b9d352f3a5aef78f38171dfd4d566f652e8bebc8eb7b",
+          "size": 118825861,
+          "changes": {
+            "added": [
+              "Полный русский перевод всей игры (950 строк: меню, режимы, обучение, диалоги всех 15 бойцов, достижения и галерея)",
+              "Кириллические наборы для всех 4 растровых шрифтов в оригинальном оформлении",
+              "Переключатель языка RU / EN в правом верхнем углу с сохранением оригинальной английской версии"
+            ],
+            "changed": [
+              "Автоматический выбор языка по системе при первом запуске и обновлённая распаковка ресурсов при переходе с 2.7"
+            ]
+          },
+          "changes_en": {
+            "added": [
+              "Full Russian localization across all 950 game strings (menus, modes, tutorials, banter for all 15 boxers, achievements, and gallery)",
+              "Custom Cyrillic glyphs styled to match all 4 original bitmap fonts",
+              "In-app EN / RU language switcher in the top-right corner preserving original English"
+            ],
+            "changed": [
+              "Automatic system locale detection on first launch and versioned asset extraction when upgrading from 2.7"
+            ]
+          }
+        },
         {
           "version_name": "2.7",
           "version_code": 27,
@@ -2050,7 +2079,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1796073371,
+  "seq": 1796079518,
   "help": [
     {
       "title": "Установка на Android",
