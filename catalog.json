@@ -1695,12 +1695,12 @@
       "tagline_en": "Glu Mobile arcade boxing — Android port (EN / RU + Lavka Online)",
       "description": "Порт классического аркадного бокса от Glu Mobile (2010), пересобранный в мастерской «Левша 71» для Android 5.0–17 без отдельного кэша. Включает полный русский перевод (меню, режимы, обучение, реплики всех 15 бойцов, достижения и галерея) с кириллицей во всех 4 шрифтах и переключатель RU / EN. В версии 2.9 добавлены онлайн-функции «Лавки Левши»: единый вход через профиль Лавки, облачные сохранения, 4 таблицы рекордов (Турниры, Выносливость, Аркада, Испытания), достижения Лавки и OpenFeint, отображение в ленте/профиле/друзьях/группах и обратная связь Мастеру со скриншотом из игры.",
       "description_en": "A port of the classic 2010 arcade boxing game by Glu Mobile, rebuilt in the Levsha 71 workshop as a single self-contained APK for Android 5.0–17. Includes a full Russian translation with custom Cyrillic bitmap fonts and an in-app EN / RU switcher. Version 2.9 adds full Lavka online integration: seamless Lavka profile SSO, cloud save sync, 4 leaderboards (Circuit, Endurance, Arcade, Challenge), Lavka & OpenFeint trophies, live profile/friends/groups/feed presence, and in-game feedback with an attached screenshot.",
-      "version_code": 29,
-      "version_name": "2.9",
+      "version_code": 30,
+      "version_name": "2.10",
       "min_sdk": 21,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/super-ko-boxing-2-v2.9/super-ko-boxing-2-2.9.apk",
-      "sha256": "6810db3dfde1b3c14b1b0c18d4311ae57464ab73cc16d2ef10d4eb672ff95c60",
-      "size": 118895493,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/super-ko-boxing-2-v2.10/super-ko-boxing-2-2.10.apk",
+      "sha256": "ebacb6dc656614eb3ba6f4ad1bb5f1e617ed13a6fdcad4a9f05fd3fe56f5d38e",
+      "size": 119294402,
       "icon": "apps/super-ko-boxing-2/icon.png",
       "screenshots": [
         "apps/super-ko-boxing-2/shot1.jpg",
@@ -1708,12 +1708,39 @@
         "apps/super-ko-boxing-2/shot3.jpg",
         "apps/super-ko-boxing-2/shot4.jpg"
       ],
-      "changelog": "Добавлено: Социальные функции Лавки Левши — профиль и облачные сохранения, 4 таблицы рекордов (Турниры, Выносливость, Аркада, Испытания), достижения Лавки и OpenFeint, отклик Мастеру со скриншотом из ринга.",
+      "changelog": "Обновлено: Оверлей «Лавки Левши» полностью перерисован в стиле самой Super K.O. Boxing 2 (арена ринга, золотые звёзды, красные плашки, перчатки, пояс и золотой шрифт игры), добавлена панель «Друзья и события Лавки» как в «Кирпичной башне» и точный учёт активного времени в игре.",
       "status": "ready",
       "developer": "Мастерская Левши",
       "added": "2026-12-01",
-      "updated": "2026-12-01",
+      "updated": "2026-12-02",
       "history": [
+        {
+          "version_name": "2.10",
+          "version_code": 30,
+          "date": "2026-12-02",
+          "changelog": "Обновлено: Оверлей «Лавки Левши» полностью перерисован в стиле самой Super K.O. Boxing 2 (арена ринга, золотые звёзды, красные плашки, перчатки, пояс и золотой шрифт игры), добавлена панель «Друзья и события Лавки» как в «Кирпичной башне» и точный учёт активного времени в игре.",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/super-ko-boxing-2-v2.10/super-ko-boxing-2-2.10.apk",
+          "sha256": "ebacb6dc656614eb3ba6f4ad1bb5f1e617ed13a6fdcad4a9f05fd3fe56f5d38e",
+          "size": 119294402,
+          "changes": {
+            "added": [
+              "Панель «Друзья и события Лавки» внутри игры (друзья в сети и на ринге, их рекорды, уведомления, кнопка «Открыть Лавку»)",
+              "Учёт всего активного времени в игре (и в боях, и в меню) с синхронизацией в профиль «Лавки Левши»"
+            ],
+            "changed": [
+              "Весь внутриигровой оверлей «Лавки» переделан в аутентичной графике и шрифтах Super K.O. Boxing 2"
+            ]
+          },
+          "changes_en": {
+            "added": [
+              "In-game Friends & Lavka Feed panel showing friends online, in-ring status, scores, notifications, and Open Lavka shortcut",
+              "Continuous active playtime tracking (menus + bouts) synced directly to your Lavka profile"
+            ],
+            "changed": [
+              "Redesigned the entire in-game Lavka overlay using authentic Super K.O. Boxing 2 ring art, banners, icons, and bitmap fonts"
+            ]
+          }
+        },
         {
           "version_name": "2.9",
           "version_code": 29,
@@ -2126,7 +2153,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1796157269,
+  "seq": 1796162005,
   "help": [
     {
       "title": "Установка на Android",
