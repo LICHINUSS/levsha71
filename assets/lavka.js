@@ -41,6 +41,11 @@ const W = {
     showcase: "Витрина", showcase_s: "Нажмите на своё достижение ниже — оно встанет на витрину (до трёх).", showcase_e: "Витрина пока пуста.",
     recent: "Последние бои", recent_hid: "Игрок скрыл свои бои.", recent_e: "Пока ни одного боя.",
     rc_arena: "Арена: против {o}", rc_prologue: "Пролог: волна {n}", rc_ascent: "Восхождение: волна {n}", rc_trial: "Испытание: волна {n}",
+    rc_arcade: "Аркада: {n} очк.", rc_endurance: "Выносливость: {s}", rc_circuit: "Турниры: {n}/17",
+    rc_challenge: "Испытания: {n}", rc_sparring: "Спарринг: {n} очк.",
+    bx_arcade: "Аркада", bx_endurance: "Выносливость", bx_circuit: "Турниры", bx_bouts: "боёв", bx_kos: "нокаутов", bx_lkos: "молниенос.",
+    best_box: "Аркада: {n} очк.", cmp_box_arc: "Бокс · Аркада, очк.", cmp_box_end: "Бокс · Выносливость",
+    g_brick: "Кирпичная башня", g_box: "Super K.O. Boxing 2",
     rc_battle: "Бой: волна {n}", rc_win: "победа", rc_play: "бой", stats_hid: "Игрок скрыл статистику.",
     wall: "Стена", wall_ph: "Пара слов игроку…", wall_e: "На стене пока пусто — напишите первым.", wall_closed: "Писать на этой стене нельзя — так решил хозяин.",
     wall_del: "Удалить запись?", compare: "Сравнить", cmp_t: "Вы и {n}", you: "Вы", cmp_pts: "очки", cmp_ach: "достижения",
@@ -55,7 +60,11 @@ const W = {
     ach: { first_run: "Первый забег", first_win: "Первая победа", waves10: "10 волн", waves20: "20 волн", waves30: "30 волн", kills100: "Сотня врагов",
       kills1000: "Тысяча врагов", boss1: "Победитель босса", boss10: "Гроза боссов", daily1: "Испытатель", daily_top: "Лучший дня", top10: "Десятка лучших",
       champion: "Чемпион мира", reviewer: "Первый отзыв", critic: "Ценитель", writer: "Первый пост", talker: "Собеседник", popular: "Любимец публики",
-      liked50: "50 подковок", veteran: "Старожил", friendly: "Душа компании", master: "Мастер мастерской" },
+      liked50: "50 подковок", veteran: "Старожил", friendly: "Душа компании", master: "Мастер мастерской",
+      box_first_fight: "Первый бой", box_first_win: "Первая победа", box_circuit_champ: "Чемпион турниров",
+      box_ko10: "Нокаутёр", box_ko50: "Железный кулак", box_lko1: "Молниеносный удар",
+      box_lko10: "Король ринга", box_endurance5: "Стойкий боец", box_endurance10: "Железная выдержка",
+      box_arcade25: "Аркадный мастер", box_top10: "В десятке", box_champion: "Чемпион Лавки" },
     st_online: "сейчас в лавке", st_reg: "профилей", st_dl: "скачиваний", st_groups: "групп", since: "в мастерской с {d}",
     pf_android: "Android", pf_iphone: "iPhone", pf_web: "браузер",
     notes: "Уведомления", notes_empty: "Новых уведомлений нет.", n_reply: "Мастер ответил на ваш отзыв о «{a}»",
@@ -136,6 +145,11 @@ const W = {
     showcase: "Showcase", showcase_s: "Tap one of your achievements below to put it on the showcase (up to three).", showcase_e: "The showcase is empty.",
     recent: "Recent battles", recent_hid: "This player hides their battles.", recent_e: "No battles yet.",
     rc_arena: "Arena: vs {o}", rc_prologue: "Prologue: wave {n}", rc_ascent: "Ascent: wave {n}", rc_trial: "Challenge: wave {n}",
+    rc_arcade: "Arcade: {n} pts", rc_endurance: "Endurance: {s}", rc_circuit: "Circuit: {n}/17",
+    rc_challenge: "Challenges: {n}", rc_sparring: "Sparring: {n} pts",
+    bx_arcade: "Arcade", bx_endurance: "Endurance", bx_circuit: "Circuit", bx_bouts: "bouts", bx_kos: "KOs", bx_lkos: "flash KOs",
+    best_box: "Arcade: {n} pts", cmp_box_arc: "Boxing · Arcade, pts", cmp_box_end: "Boxing · Endurance",
+    g_brick: "Brick Tower", g_box: "Super K.O. Boxing 2",
     rc_battle: "Battle: wave {n}", rc_win: "win", rc_play: "played", stats_hid: "This player hides their stats.",
     wall: "Wall", wall_ph: "A few words for the player…", wall_e: "The wall is empty — be the first to write.", wall_closed: "You can't write on this wall — the owner decided so.",
     wall_del: "Delete this note?", compare: "Compare", cmp_t: "You and {n}", you: "You", cmp_pts: "points", cmp_ach: "achievements",
@@ -150,7 +164,11 @@ const W = {
     ach: { first_run: "First run", first_win: "First win", waves10: "10 waves", waves20: "20 waves", waves30: "30 waves", kills100: "A hundred enemies",
       kills1000: "A thousand enemies", boss1: "Boss slayer", boss10: "Boss terror", daily1: "Challenger", daily_top: "Best of the day", top10: "Top ten",
       champion: "World champion", reviewer: "First review", critic: "Connoisseur", writer: "First post", talker: "Conversationalist", popular: "Crowd favourite",
-      liked50: "50 likes", veteran: "Old-timer", friendly: "Life of the party", master: "Workshop master" },
+      liked50: "50 likes", veteran: "Old-timer", friendly: "Life of the party", master: "Workshop master",
+      box_first_fight: "First bout", box_first_win: "First victory", box_circuit_champ: "Circuit champion",
+      box_ko10: "Knockout artist", box_ko50: "Iron fist", box_lko1: "Lightning strike",
+      box_lko10: "King of the ring", box_endurance5: "Iron chin", box_endurance10: "Unbreakable",
+      box_arcade25: "Arcade master", box_top10: "Top 10 contender", box_champion: "Lavka champion" },
     st_online: "in the shop now", st_reg: "profiles", st_dl: "downloads", st_groups: "groups", since: "in the workshop since {d}",
     pf_android: "Android", pf_iphone: "iPhone", pf_web: "browser",
     notes: "Notifications", notes_empty: "No new notifications.", n_reply: "The master replied to your review of “{a}”",
@@ -219,6 +237,19 @@ function plural(n, forms) {
   return d === 1 && dd !== 11 ? forms[0] : d >= 2 && d <= 4 && (dd < 12 || dd > 14) ? forms[1] : forms[2];
 }
 const wavesTxt = (n) => n + " " + plural(n, ["волна", "волны", "волн", "wave", "waves"]);
+const winsTxt = (n) => n + " " + plural(n, ["победа", "победы", "побед", "win", "wins"]);
+const ptsTxt = (n) => `${n} ${Lavka.lang === "en" ? "pts" : "очк."}`;
+function scoreTxt(game, mode, n) {
+  if (game === "super-ko-boxing-2" || ["arcade", "endurance", "circuit", "challenge", "sparring"].includes(mode)) {
+    if (mode === "circuit") return `${n}/17`;
+    if (mode === "endurance") return winsTxt(n);
+    if (mode === "challenge") return `${n} ${Lavka.lang === "en" ? "done" : "испыт."}`;
+    return ptsTxt(n);
+  }
+  if (mode === "campaign") return `${n}/10`;
+  if (mode === "marathon") return `${n}/30`;
+  return wavesTxt(n);
+}
 const rank = (r) => (Lavka.lang === "en" && RANKS_EN[r]) || r || "";
 
 const App = {
@@ -473,7 +504,7 @@ const App = {
     if (p.kind === "record") {
       const d = p.data || {}, mode = d.mode;
       body = `<a class="rec" href="app.html?id=${encodeURIComponent(p.app_id)}"><span class="star">★</span><span>
-        <b>${w("rec_new")}${mode === "campaign" ? d.waves + "/10" : wavesTxt(d.waves)}</b>
+        <b>${w("rec_new")}${scoreTxt(p.app_id, mode, d.waves)}</b>
         <small>«${esc(app)}» · ${d.place ? (mode === "daily" ? w("place_day", { p: d.place }) : w("place_world", { p: d.place })) : ""}</small></span></a>`;
     } else if (p.kind === "review") {
       body = `<p class="muted">${w("rated", { a: esc(app) })} ${AppPage.shoes((p.data || {}).rating || 0, 14)}</p>${p.body ? `<p>${esc(p.body)}</p>` : ""}`;
@@ -573,9 +604,15 @@ const App = {
     if (!this.me) { this.page(this.head(w("friends"), "#me") + this.subTabs("friends") + this.welcomeCard()); this.bindWelcome(); return; }
     const list = await this.rpc("friends_list", this.auth());
     const inc = list.filter(f => f.state === "incoming"), fr = list.filter(f => f.state === "friend"), out = list.filter(f => f.state === "outgoing");
+    const friendBest = (f) => {
+      if (!f.best) return "";
+      if (f.best["brick-tower"] != null) return w("best", { n: f.best["brick-tower"] });
+      if (f.best["super-ko-boxing-2"] != null) return w("best_box", { n: f.best["super-ko-boxing-2"] });
+      return "";
+    };
     const row = (f, btns, wide) => `<div class="row${wide ? " wrap" : ""}" data-p="${f.player_id}"><a href="#player/${f.player_id}" aria-label="${esc(f.nick)}">${this.av(f, 46)}</a>
       <a class="grow" href="#player/${f.player_id}"><b>${esc(f.nick)}</b>${f.status_text ? `<span class="muted">${esc(f.status_text)}</span>` : ""}
-        <small class="${f.playing ? "playing" : "muted"}">${esc([this.presence(f), f.best && f.best["brick-tower"] ? w("best", { n: f.best["brick-tower"] }) : ""].filter(Boolean).join(" · "))}</small></a>
+        <small class="${f.playing ? "playing" : "muted"}">${esc([this.presence(f), friendBest(f)].filter(Boolean).join(" · "))}</small></a>
         ${btns ? (wide ? `<div class="acts">${btns}</div>` : btns) : ""}</div>`;
     let html = this.head(w("friends"), "#me") + this.subTabs("friends")
       + `<label class="search"><input id="fq" type="search" placeholder="${w("search_ph")}" autocomplete="off"></label><div id="fres"></div>`;
@@ -703,10 +740,19 @@ const App = {
           await this.rpc("group_kick", this.auth({ p_group: g.id, p_player: b.closest("[data-p]").dataset.p })); this.group(g.id, "members");
         });
       } else if (tab === "board") {
-        const b = await this.rpc("group_board", this.auth({ p_group: g.id, p_game: "brick-tower", p_mode: "endless" }));
-        box.innerHTML = b.length ? `<p class="muted pad">«${esc(this.gameName("brick-tower"))}»</p><div class="list">${b.map(r => `<a class="row" href="#player/${r.player_id}">
-          <span class="place p${r.place}">${r.place}</span>${this.av(r, 38)}<b class="grow">${esc(r.nick)}</b><b>${wavesTxt(r.waves)}</b></a>`).join("")}</div>`
-          : `<p class="empty">${w("board_empty")}</p>`;
+        const game = this._grpGame || "brick-tower";
+        const mode = game === "super-ko-boxing-2" ? "arcade" : "endless";
+        const b = await this.rpc("group_board", this.auth({ p_group: g.id, p_game: game, p_mode: mode }));
+        const sw = `<div class="chips" style="margin:6px 0 10px">
+          <button class="chip small" data-bg="brick-tower" aria-pressed="${game === "brick-tower"}">${w("g_brick")}</button>
+          <button class="chip small" data-bg="super-ko-boxing-2" aria-pressed="${game === "super-ko-boxing-2"}">${w("g_box")}</button></div>`;
+        box.innerHTML = sw + (b.length ? `<div class="list">${b.map(r => `<a class="row" href="#player/${r.player_id}">
+          <span class="place p${r.place}">${r.place}</span>${this.av(r, 38)}<b class="grow">${esc(r.nick)}</b><b>${scoreTxt(game, mode, r.waves)}</b></a>`).join("")}</div>`
+          : `<p class="empty">${w("board_empty")}</p>`);
+        for (const btn of box.querySelectorAll("[data-bg]")) btn.onclick = () => {
+          this._grpGame = btn.dataset.bg;
+          this.groupTab(g, "board");
+        };
       } else {
         const list = await this.rpc("group_feed", this.auth({ p_group: g.id }));
         for (const p of list) this.posts.set(p.id, p);
@@ -779,16 +825,29 @@ const App = {
     const shown = p.showcase || [];
     const chip = (k) => mine ? `<button class="badge pick" data-sc="${esc(k)}" aria-pressed="${shown.includes(k)}">🏅 ${esc(this.achName(k))}</button>`
       : `<span class="badge">🏅 ${esc(this.achName(k))}</span>`;
-    const games = (p.games || []).map(g => `<div class="panel"><b>${esc(this.gameName(g.game))}</b>
-      <div class="stats small">${[[g.best_endless, w("w_best")], [g.runs, w("runs")], [g.wins, w("w_wins")], [g.kills, w("w_kills")]]
-        .filter(x => x[0] != null).map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>
-      ${(g.achievements || []).length ? `<div class="chips">${g.achievements.map(chip).join("")}</div>` : ""}</div>`).join("");
+    const games = (p.games || []).map(g => {
+      const cells = g.game === "super-ko-boxing-2"
+        ? [[g.best_arcade != null ? ptsTxt(g.best_arcade) : null, w("bx_arcade")],
+           [g.best_endurance != null ? winsTxt(g.best_endurance) : null, w("bx_endurance")],
+           [g.best_circuit != null ? `${g.best_circuit}/17` : null, w("bx_circuit")],
+           [g.runs, w("bx_bouts")], [g.wins, w("w_wins")], [g.kills, w("bx_kos")]]
+        : [[g.best_endless, w("w_best")], [g.runs, w("runs")], [g.wins, w("w_wins")], [g.kills, w("w_kills")]];
+      return `<div class="panel"><b>${esc(this.gameName(g.game))}</b>
+      <div class="stats small">${cells.filter(x => x[0] != null).map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>
+      ${(g.achievements || []).length ? `<div class="chips">${g.achievements.map(chip).join("")}</div>` : ""}</div>`;
+    }).join("");
     const rc = (r) => {
       const n = r.waves || 0;
+      const isBox = r.game === "super-ko-boxing-2" || ["arcade", "endurance", "circuit", "challenge", "sparring"].includes(r.mode);
       const t = r.kind === "arena" ? w("rc_arena", { o: esc(r.opponent || "?") }) + (r.delta ? ` (${r.delta > 0 ? "+" : ""}${r.delta})` : "")
+        : isBox ? (r.mode === "circuit" ? w("rc_circuit", { n })
+          : r.mode === "endurance" ? w("rc_endurance", { s: winsTxt(n) })
+          : r.mode === "challenge" ? w("rc_challenge", { n })
+          : r.mode === "sparring" ? w("rc_sparring", { n })
+          : w("rc_arcade", { n }))
         : r.mode === "campaign" ? w("rc_prologue", { n }) : r.mode === "endless" || r.mode === "ascent" ? w("rc_ascent", { n })
         : ["daily", "marathon", "trial"].includes(r.mode) ? w("rc_trial", { n }) : w("rc_battle", { n });
-      return `<div class="row"><span class="nicon">${r.kind === "arena" ? "⚔️" : "🧱"}</span><span class="grow"><b>${t}</b>
+      return `<div class="row"><span class="nicon">${r.kind === "arena" ? "⚔️" : isBox ? "🥊" : "🧱"}</span><span class="grow"><b>${t}</b>
         <small class="muted">${this.ago(r.at)}</small></span><span class="badge${r.won ? " ok" : ""}">${r.won ? w("rc_win") : w("rc_play")}</span></div>`;
     };
     this.page(this.head(p.nick, mine ? "#me" : "#friends/people") + `<div class="panel center profile">${big}
@@ -835,13 +894,20 @@ const App = {
   },
   /** «Сравнить»: я и игрок — по очкам, достижениям, рекордам и арене; скрытое игроком — прочерк. */
   cmpTable(a, b) {
+    const gOf = (p, id) => (p.games || []).find(x => x.game === id) || {};
+    const openA = !a.can || a.can.stats, openB = !b.can || b.can.stats;
+    const hasBox = (openA && gOf(a, "super-ko-boxing-2").runs) || (openB && gOf(b, "super-ko-boxing-2").runs);
     const num = (p) => {
-      const g = (p.games || []).find(x => x.game === "brick-tower") || {};
-      const open = !p.can || p.can.stats;
-      return [p.points, (p.achievements || []).length + (p.games || []).reduce((s, x) => s + (x.achievements || []).length, 0),
-        open ? g.best_endless : null, open ? g.best_campaign : null, open ? g.runs : null, p.arena_wins];
+      const g = gOf(p, "brick-tower"), bx = gOf(p, "super-ko-boxing-2"), open = !p.can || p.can.stats;
+      const base = [p.points, (p.achievements || []).length + (p.games || []).reduce((s, x) => s + (x.achievements || []).length, 0),
+        open ? g.best_endless : null, open ? g.best_campaign : null];
+      if (hasBox) base.push(open ? bx.best_arcade : null, open ? bx.best_endurance : null);
+      base.push(open ? g.runs : null, p.arena_wins);
+      return base;
     };
-    const x = num(a), y = num(b), names = [w("cmp_pts"), w("cmp_ach"), w("cmp_best"), w("cmp_pro"), w("runs"), w("cmp_arena")];
+    const x = num(a), y = num(b);
+    const names = [w("cmp_pts"), w("cmp_ach"), w("cmp_best"), w("cmp_pro"),
+      ...(hasBox ? [w("cmp_box_arc"), w("cmp_box_end")] : []), w("runs"), w("cmp_arena")];
     const cell = (v, o) => `<td class="${v != null && o != null && v > o ? "win" : ""}">${v == null ? "—" : v}</td>`;
     return `<div class="panel"><h2>${w("cmp_t", { n: esc(b.nick) })}</h2><table class="cmp"><tr><th></th><th>${this.hero(a.look, 32)}<br>${w("you")}</th>
       <th>${this.hero(b.look, 32)}<br>${esc(b.nick)}</th></tr>${names.map((n, i) => `<tr><th>${n}</th>${cell(x[i], y[i])}${cell(y[i], x[i])}</tr>`).join("")}</table></div>`;
@@ -902,7 +968,7 @@ const App = {
       case "friend_accept": title = w("n_acc", { n: n.nick }); href = "#player/" + n.player_id; break;
       case "friend_record": {
         let d = {}; try { d = JSON.parse(n.body); } catch (e) { /* пусто */ }
-        title = d.beat_me ? w("n_beat", { n: n.nick }) : w("n_rec", { n: n.nick }); body = `«${a}»: ${wavesTxt(d.waves)}`; href = "#player/" + n.player_id; break;
+        title = d.beat_me ? w("n_beat", { n: n.nick }) : w("n_rec", { n: n.nick }); body = `«${a}»: ${scoreTxt(n.app_id, d.mode, d.waves)}`; href = "#player/" + n.player_id; break;
       }
       case "group_post": title = w("n_group", { n: n.nick, g: n.app_id }); body = n.body; href = "#group/" + n.item_id; break;
       case "idea_status": title = w("n_idea_status", { t: n.body }); body = w("st_" + n.app_id); href = "#idea/" + n.item_id; break;
@@ -1184,8 +1250,11 @@ const App = {
   async week() {
     if (this.needProfile()) return;
     const s = await this.rpc("week_summary", this.auth());
-    const cells = [[s.runs, w("w_runs")], [s.wins, w("w_wins")], [s.best ?? "—", w("w_best")], [s.kills, w("w_kills")],
-      [this.dur(s.seconds || 0), w("w_time")], [s.likes, w("w_likes")], [s.friends, w("w_friends")], [s.friends_place ?? "—", w("w_place")]];
+    const bestVal = s.best ?? (s.box_best != null ? ptsTxt(s.box_best) : "—");
+    const bestLbl = (s.best == null && s.box_best != null) ? w("bx_arcade") : w("w_best");
+    const frPlace = s.friends_place ?? s.box_friends_place ?? "—";
+    const cells = [[s.runs, w("w_runs")], [s.wins, w("w_wins")], [bestVal, bestLbl], [s.kills, w("w_kills")],
+      [this.dur(s.seconds || 0), w("w_time")], [s.likes, w("w_likes")], [s.friends, w("w_friends")], [frPlace, w("w_place")]];
     this.page(this.head(w("week"), "#me") + `<div class="panel"><div class="stats">${cells.map(c => `<div><b>${esc(c[0])}</b><span>${c[1]}</span></div>`).join("")}</div>
       ${s.top_friend ? `<p class="center">${w("w_top", { n: esc(s.top_friend.nick), r: s.top_friend.runs })}</p>` : ""}
       <canvas id="wcard" width="1080" height="1350" class="wcard"></canvas>

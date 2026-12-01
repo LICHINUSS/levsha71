@@ -5,7 +5,9 @@
 
 const AP_TX = {
   ru: { rec_t: "Рекорды мира", shot_alt: "Снимок экрана — нажмите, чтобы увеличить", m_endless: "Бесконечный", m_ascent: "Восхождение", m_campaign: "Кампания", m_daily: "Испытание дня", m_marathon: "Марафон недели",
-        waves: ["волна", "волны", "волн"], rec_empty: "Рекордов пока нет — будьте первым!", rec_more: "Играть и попасть в таблицу",
+        m_arcade: "Аркада", m_endurance: "Выносливость", m_circuit: "Турниры", m_challenge: "Испытания", m_sparring: "Спарринг",
+        waves: ["волна", "волны", "волн"], wins: ["победа", "победы", "побед"], pts_s: "очк.", done_s: "испыт.",
+        rec_empty: "Рекордов пока нет — будьте первым!", rec_more: "Играть и попасть в таблицу",
         rev_t: "Оценки и отзывы", rev_empty: "Отзывов пока нет.", rev_master: "Ответ мастера", rev_mine: "Ваша оценка",
         rev_ph: "Что понравилось, что поправить? (можно оставить пустым)", rev_send: "Сохранить отзыв", rev_saved: "Спасибо! Отзыв сохранён.",
         rev_need: "Оценить и написать отзыв можно с профилем лавки.", rev_login: "Войти или создать профиль",
@@ -14,7 +16,9 @@ const AP_TX = {
         dl_ver: "Скачать v{v}", sound_on: "Включить звук",
         d_normal: "Обычная", d_hard: "Трудная", d_easy: "Спокойная", d_label: "Сложность" },
   en: { rec_t: "World records", shot_alt: "Screenshot — press to enlarge", m_endless: "Endless", m_ascent: "Ascent", m_campaign: "Campaign", m_daily: "Daily challenge", m_marathon: "Weekly marathon",
-        waves: ["wave", "waves", "waves"], rec_empty: "No records yet — be the first!", rec_more: "Play and get on the board",
+        m_arcade: "Arcade", m_endurance: "Endurance", m_circuit: "Circuit", m_challenge: "Challenges", m_sparring: "Sparring",
+        waves: ["wave", "waves", "waves"], wins: ["win", "wins", "wins"], pts_s: "pts", done_s: "done",
+        rec_empty: "No records yet — be the first!", rec_more: "Play and get on the board",
         rev_t: "Ratings and reviews", rev_empty: "No reviews yet.", rev_master: "Master's answer", rev_mine: "Your rating",
         rev_ph: "What did you like, what to fix? (optional)", rev_send: "Save review", rev_saved: "Thanks! Your review is saved.",
         rev_need: "You need a shop profile to rate and review.", rev_login: "Sign in or create a profile",
@@ -27,10 +31,22 @@ const AP_TX = {
 const AppPage = {
   mode: "endless", diff: "normal", ratings: {},
   x(k, vars = {}) { let s = (AP_TX[Lavka.lang] || AP_TX.ru)[k]; for (const [a, b] of Object.entries(vars)) s = s.replace("{" + a + "}", b); return s; },
-  waves(n) {
-    const f = this.x("waves"), d = n % 10, dd = n % 100;
+  pluralForm(n, key) {
+    const f = this.x(key), d = n % 10, dd = n % 100;
     if (Lavka.lang === "en") return n + " " + (n === 1 ? f[0] : f[1]);
     return n + " " + (d === 1 && dd !== 11 ? f[0] : d >= 2 && d <= 4 && (dd < 12 || dd > 14) ? f[1] : f[2]);
+  },
+  waves(n) { return this.pluralForm(n, "waves"); },
+  score(game, mode, n) {
+    if (game === "super-ko-boxing-2" || ["arcade", "endurance", "circuit", "challenge", "sparring"].includes(mode)) {
+      if (mode === "circuit") return `${n}/17`;
+      if (mode === "endurance") return this.pluralForm(n, "wins");
+      if (mode === "challenge") return `${n} ${this.x("done_s")}`;
+      return `${n} ${this.x("pts_s")}`;
+    }
+    if (mode === "campaign") return `${n}/10`;
+    if (mode === "marathon") return `${n}/30`;
+    return this.waves(n);
   },
   // испытание дня и марафон недели — одни правила для всех, без выбора сложности
   periodic() { return this.mode === "daily" || this.mode === "marathon"; },
@@ -61,6 +77,9 @@ const AppPage = {
     if (!a) { page.innerHTML = `<p class="empty">${Lavka.t("notfound")} <a href="${opts.back || "./"}">${Lavka.t("back")}</a></p>`; return; }
     if (!opts.inApp) document.title = Lavka.L(a, "name") + " — " + Lavka.t("brand");
     const hist = a.history || [], r = this.ratings[a.id], plat = Lavka.platform();
+    const hasBoards = a.category === "games" || (a.modes && a.modes.length > 0);
+    const modeList = (a.modes && a.modes.length) ? a.modes : ["endless", "campaign", "daily"];
+    if (!modeList.includes(this.mode)) this.mode = modeList[0];
     const shots = Lavka.promoFor(a).length ? Lavka.promoFor(a) : (a.screenshots || []);
     page.innerHTML = `
       ${opts.inApp ? "" : `<p style="margin:16px 0 0"><a href="${opts.back || "./#catalog"}">${Lavka.t("back")}</a></p>`}
@@ -83,9 +102,9 @@ const AppPage = {
       ${hist.length ? `<section><h2>${Lavka.t("app_whatsnew")}</h2>
         <p class="muted">v${Lavka.esc(hist[0].version_name)} · ${Lavka.fmtDate(hist[0].date)}</p>${this.changes(hist[0])}</section>` : ""}
       <section><h2>${Lavka.t("app_about")}</h2><p>${Lavka.esc(Lavka.L(a, "description"))}</p></section>
-      ${a.category === "games" ? `<section class="recSec"><h2>${this.x("rec_t")}</h2>
-        <div class="chips" style="margin:6px 0 12px">${(a.modes && a.modes.length ? a.modes : ["endless", "campaign", "daily"]).map(m =>
-          `<button class="chip" data-mode="${m}" aria-pressed="${m === this.mode}">${this.x("m_" + m)}</button>`).join("")}</div>
+      ${hasBoards ? `<section class="recSec"><h2>${this.x("rec_t")}</h2>
+        <div class="chips" style="margin:6px 0 12px">${modeList.map(m =>
+          `<button class="chip" data-mode="${m}" aria-pressed="${m === this.mode}">${this.x("m_" + m) || m}</button>`).join("")}</div>
         ${(a.difficulties || []).length > 1 ? `<div class="chips diffs" role="group" aria-label="${this.x("d_label")}" style="margin:-4px 0 12px"${this.periodic() ? " hidden" : ""}>${a.difficulties.map(d =>
           `<button class="chip small" data-diff="${d}" aria-pressed="${d === this.diff}">${this.x("d_" + d)}</button>`).join("")}</div>` : ""}
         <div class="recbox"><div class="skel"></div></div></section>` : ""}
@@ -110,7 +129,7 @@ const AppPage = {
       img.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); Lavka.zoom(img.dataset.full || img.src); } };
     }
     Lavka.lazyVideos(page);
-    if (a.category === "games") this.records(page, a);
+    if (hasBoards) this.records(page, a);
     this.reviews(page, a, opts);
     if (!this.ratings[a.id]) Lavka.ratings().then(rt => { this.ratings = rt; if (rt[a.id]) {
       const f = page.querySelector(".facts div"); if (f) f.innerHTML = `<b>${Lavka.ratingHtml(rt[a.id])}</b><span>${Lavka.t("reviews", { n: rt[a.id].count })}</span>`; } });
@@ -127,8 +146,7 @@ const AppPage = {
       box.innerHTML = rows.length ? `<ol class="board">${rows.map(r => `<li class="${me && me.id === r.player_id ? "me" : ""}">
           <span class="pl p${r.place}">${r.place}</span><img class="px" src="${this.av(r.avatar)}" alt="" width="34" height="34">
           <a href="${link(r.player_id)}">${Lavka.esc(r.nick)}</a>
-          <b>${this.mode === "campaign" ? (r.won ? "🏆 " : "") + r.waves + "/10"
-            : this.mode === "marathon" ? (r.won ? "🏆 " : "") + r.waves + "/30" : this.waves(r.waves)}</b></li>`).join("")}</ol>`
+          <b>${((this.mode === "campaign" || this.mode === "marathon" || this.mode === "circuit") && r.won ? "🏆 " : "") + this.score(a.id, this.mode, r.waves)}</b></li>`).join("")}</ol>`
         : `<p class="muted">${this.x("rec_empty")}</p>`;
       if (a.web) box.insertAdjacentHTML("beforeend", `<p><a class="btn small" href="${a.web}">${this.x("rec_more")}</a></p>`);
     } catch (e) { box.innerHTML = `<p class="muted">—</p>`; }

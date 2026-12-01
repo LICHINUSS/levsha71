@@ -1667,16 +1667,21 @@
       "name": "Super K.O. Boxing 2",
       "name_en": "Super K.O. Boxing 2",
       "category": "ports",
-      "tagline": "Аркадный бокс от Glu Mobile — порт для Android (RU / EN)",
-      "tagline_en": "Glu Mobile arcade boxing — Android port (EN / RU)",
-      "description": "Порт классического аркадного бокса от Glu Mobile (2010), пересобранный в мастерской «Левша 71» для Android 5.0–17 без отдельного кэша. В версии 2.8 добавлен полный русский перевод всей игры (меню, режимы, обучение, реплики всех 15 бойцов, достижения и галерея) с кириллицей во всех четырёх растровых шрифтах в стиле оригинала — при этом оригинальный английский язык полностью сохранён и доступен в один клик через переключатель RU / EN в правом верхнем углу. Весь кэш вшит в один универсальный APK (arm64-v8a, armeabi-v7a, x86_64) без рекламы.",
-      "description_en": "A port of the classic 2010 arcade boxing game by Glu Mobile, rebuilt in the Levsha 71 workshop as a single self-contained APK for Android 5.0–17. Version 2.8 adds a complete Russian translation (all 950 strings across menus, modes, tutorials, fighter banter for all 15 boxers, achievements, and gallery) with matching custom Cyrillic bitmap fonts, while preserving the original English version and adding an in-app EN / RU language switcher in the top-right corner.",
-      "version_code": 28,
-      "version_name": "2.8",
+      "modes": [
+        "arcade",
+        "endurance",
+        "circuit"
+      ],
+      "tagline": "Аркадный бокс от Glu Mobile — порт для Android (RU / EN + Лавка)",
+      "tagline_en": "Glu Mobile arcade boxing — Android port (EN / RU + Lavka Online)",
+      "description": "Порт классического аркадного бокса от Glu Mobile (2010), пересобранный в мастерской «Левша 71» для Android 5.0–17 без отдельного кэша. Включает полный русский перевод (меню, режимы, обучение, реплики всех 15 бойцов, достижения и галерея) с кириллицей во всех 4 шрифтах и переключатель RU / EN. В версии 2.9 добавлены онлайн-функции «Лавки Левши»: единый вход через профиль Лавки, облачные сохранения, 4 таблицы рекордов (Турниры, Выносливость, Аркада, Испытания), достижения Лавки и OpenFeint, отображение в ленте/профиле/друзьях/группах и обратная связь Мастеру со скриншотом из игры.",
+      "description_en": "A port of the classic 2010 arcade boxing game by Glu Mobile, rebuilt in the Levsha 71 workshop as a single self-contained APK for Android 5.0–17. Includes a full Russian translation with custom Cyrillic bitmap fonts and an in-app EN / RU switcher. Version 2.9 adds full Lavka online integration: seamless Lavka profile SSO, cloud save sync, 4 leaderboards (Circuit, Endurance, Arcade, Challenge), Lavka & OpenFeint trophies, live profile/friends/groups/feed presence, and in-game feedback with an attached screenshot.",
+      "version_code": 29,
+      "version_name": "2.9",
       "min_sdk": 21,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/super-ko-boxing-2-v2.8/super-ko-boxing-2-2.8.apk",
-      "sha256": "d813295b33dea95374b5b9d352f3a5aef78f38171dfd4d566f652e8bebc8eb7b",
-      "size": 118825861,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/super-ko-boxing-2-v2.9/super-ko-boxing-2-2.9.apk",
+      "sha256": "6810db3dfde1b3c14b1b0c18d4311ae57464ab73cc16d2ef10d4eb672ff95c60",
+      "size": 118895493,
       "icon": "apps/super-ko-boxing-2/icon.png",
       "screenshots": [
         "apps/super-ko-boxing-2/shot1.jpg",
@@ -1684,12 +1689,35 @@
         "apps/super-ko-boxing-2/shot3.jpg",
         "apps/super-ko-boxing-2/shot4.jpg"
       ],
-      "changelog": "Добавлено: Полный русский перевод игры (950 строк) и кириллические версии всех 4 игровых шрифтов; сохранён оригинальный английский и добавлен переключатель RU / EN.",
+      "changelog": "Добавлено: Социальные функции Лавки Левши — профиль и облачные сохранения, 4 таблицы рекордов (Турниры, Выносливость, Аркада, Испытания), достижения Лавки и OpenFeint, отклик Мастеру со скриншотом из ринга.",
       "status": "ready",
       "developer": "Мастерская Левши",
       "added": "2026-12-01",
       "updated": "2026-12-01",
       "history": [
+        {
+          "version_name": "2.9",
+          "version_code": 29,
+          "date": "2026-12-01",
+          "changelog": "Добавлено: Социальные функции Лавки Левши — профиль и облачные сохранения, 4 таблицы рекордов (Турниры, Выносливость, Аркада, Испытания), достижения Лавки и OpenFeint, отклик Мастеру со скриншотом из ринга.",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/super-ko-boxing-2-v2.9/super-ko-boxing-2-2.9.apk",
+          "sha256": "6810db3dfde1b3c14b1b0c18d4311ae57464ab73cc16d2ef10d4eb672ff95c60",
+          "size": 118895493,
+          "changes": {
+            "added": [
+              "Единый вход через профиль Лавки Левши с автоматическим переносом гостевых результатов",
+              "Облачная синхронизация сохранений (savegame, достижения, настройки) и статус «В игре» в реальном времени",
+              "4 онлайн-рейтинга (Турниры, Выносливость, Аркада, Испытания), 12 достижений Лавки + 74 OpenFeint и кнопка отклика Мастеру со скриншотом"
+            ]
+          },
+          "changes_en": {
+            "added": [
+              "Seamless Lavka profile SSO with automatic guest progress merge",
+              "Cloud save sync (savegame, achievements, prefs) and live in-game presence",
+              "4 online leaderboards (Circuit, Endurance, Arcade, Challenge), 12 Lavka + 74 OpenFeint trophies, and in-game feedback with screenshot capture"
+            ]
+          }
+        },
         {
           "version_name": "2.8",
           "version_code": 28,
@@ -2079,7 +2107,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1796079518,
+  "seq": 1796157033,
   "help": [
     {
       "title": "Установка на Android",
