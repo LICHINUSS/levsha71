@@ -1,17 +1,42 @@
 {
   "format": 1,
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
-    "version_code": 21,
-    "version_name": "4.2.0",
-    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.2.0/levsha-4.2.0.apk",
-    "sha256": "814eb1647bedcb8fc72716567d4590dcd89edc8a6c2a138add4c7eb56edc51ab",
+    "version_code": 22,
+    "version_name": "4.2.1",
+    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.2.1/levsha-4.2.1.apk",
+    "sha256": "b242e811c4ec7c3ef9622700c2e086cfc5d885282b6baf5d1f0f3d87fcb7f0bb",
     "size": 2531393,
-    "changelog": "Добавлено: Поддержка социальных функций и рейтингов порта Super K.O. Boxing 2 (профиль, друзья, группы, лента, уведомления, раздельные единицы счёта).",
-    "updated": "2026-12-01",
+    "changelog": "Добавлено: Раздел «Игры в профиле» прямо в настройках профиля и учёт активного времени даже до первого завершённого боя. Исправлено: Подпись «личный рекорд» вместо «ещё не играл» для сохранённых результатов без мирового места.",
+    "updated": "2026-12-02",
     "history": [
+      {
+        "version_name": "4.2.1",
+        "version_code": 22,
+        "date": "2026-12-02",
+        "changelog": "Добавлено: Раздел «Игры в профиле» прямо в настройках профиля и учёт активного времени даже до первого завершённого боя. Исправлено: Подпись «личный рекорд» вместо «ещё не играл» для сохранённых результатов без мирового места.",
+        "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.2.1/levsha-4.2.1.apk",
+        "sha256": "b242e811c4ec7c3ef9622700c2e086cfc5d885282b6baf5d1f0f3d87fcb7f0bb",
+        "size": 2531393,
+        "changes": {
+          "added": [
+            "Раздел «Игры в профиле» прямо в настройках профиля и учёт активного времени даже до первого завершённого боя"
+          ],
+          "fixed": [
+            "Подпись «личный рекорд» вместо «ещё не играл» для сохранённых результатов без мирового места"
+          ]
+        },
+        "changes_en": {
+          "added": [
+            "Added Games in profile card and active playtime display even before finishing a first match"
+          ],
+          "fixed": [
+            "Show personal best instead of not played yet for saved scores without a world rank"
+          ]
+        }
+      },
       {
         "version_name": "4.2.0",
         "version_code": 21,
@@ -2153,7 +2178,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1796162005,
+  "seq": 1796162232,
   "help": [
     {
       "title": "Установка на Android",
