@@ -1720,12 +1720,12 @@
       "tagline_en": "Glu Mobile arcade boxing — Android port (EN / RU + Lavka Online)",
       "description": "Порт классического аркадного бокса от Glu Mobile (2010), пересобранный в мастерской «Левша 71» для Android 5.0–17 без отдельного кэша. Включает полный русский перевод (меню, режимы, обучение, реплики всех 15 бойцов, достижения и галерея) с кириллицей во всех 4 шрифтах и переключатель RU / EN. В версии 2.9 добавлены онлайн-функции «Лавки Левши»: единый вход через профиль Лавки, облачные сохранения, 4 таблицы рекордов (Турниры, Выносливость, Аркада, Испытания), достижения Лавки и OpenFeint, отображение в ленте/профиле/друзьях/группах и обратная связь Мастеру со скриншотом из игры.",
       "description_en": "A port of the classic 2010 arcade boxing game by Glu Mobile, rebuilt in the Levsha 71 workshop as a single self-contained APK for Android 5.0–17. Includes a full Russian translation with custom Cyrillic bitmap fonts and an in-app EN / RU switcher. Version 2.9 adds full Lavka online integration: seamless Lavka profile SSO, cloud save sync, 4 leaderboards (Circuit, Endurance, Arcade, Challenge), Lavka & OpenFeint trophies, live profile/friends/groups/feed presence, and in-game feedback with an attached screenshot.",
-      "version_code": 30,
-      "version_name": "2.10",
+      "version_code": 31,
+      "version_name": "2.11",
       "min_sdk": 21,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/super-ko-boxing-2-v2.10/super-ko-boxing-2-2.10.apk",
-      "sha256": "ebacb6dc656614eb3ba6f4ad1bb5f1e617ed13a6fdcad4a9f05fd3fe56f5d38e",
-      "size": 119294402,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/super-ko-boxing-2-v2.11/super-ko-boxing-2-2.11.apk",
+      "sha256": "ee9e2fb42c97dc63aac70eb7f281749b416fc980481adaf996a2169ba62be50b",
+      "size": 119298498,
       "icon": "apps/super-ko-boxing-2/icon.png",
       "screenshots": [
         "apps/super-ko-boxing-2/shot1.jpg",
@@ -1733,12 +1733,37 @@
         "apps/super-ko-boxing-2/shot3.jpg",
         "apps/super-ko-boxing-2/shot4.jpg"
       ],
-      "changelog": "Обновлено: Оверлей «Лавки Левши» полностью перерисован в стиле самой Super K.O. Boxing 2 (арена ринга, золотые звёзды, красные плашки, перчатки, пояс и золотой шрифт игры), добавлена панель «Друзья и события Лавки» как в «Кирпичной башне» и точный учёт активного времени в игре.",
+      "changelog": "Добавлено: Автоматический вход через профиль «Лавки Левши» и синхронизация сохранений без нажатия кнопки входа. Исправлено: Полноэкранный режим FULL сохраняет оригинальные пропорции 3:2 без растягивания персонажей и заполняет боковые поля живым мягким фоном.",
       "status": "ready",
       "developer": "Мастерская Левши",
       "added": "2026-12-01",
-      "updated": "2026-12-02",
+      "updated": "2026-12-08",
       "history": [
+        {
+          "version_name": "2.11",
+          "version_code": 31,
+          "date": "2026-12-08",
+          "changelog": "Добавлено: Автоматический вход через профиль «Лавки Левши» и синхронизация сохранений без нажатия кнопки входа. Исправлено: Полноэкранный режим FULL сохраняет оригинальные пропорции 3:2 без растягивания персонажей и заполняет боковые поля живым мягким фоном.",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/super-ko-boxing-2-v2.11/super-ko-boxing-2-2.11.apk",
+          "sha256": "ee9e2fb42c97dc63aac70eb7f281749b416fc980481adaf996a2169ba62be50b",
+          "size": 119298498,
+          "changes": {
+            "added": [
+              "Автоматический вход в профиль «Лавки Левши» при запуске и возврате в игру, автослияние гостя и автоматическая облачная синхронизация"
+            ],
+            "fixed": [
+              "Полноэкранный режим FULL больше не растягивает персонажей и интерфейс — сцена идёт в оригинальных пропорциях 3:2 с живым мягким фоном по бокам"
+            ]
+          },
+          "changes_en": {
+            "added": [
+              "Automatic Lavka profile sign-in on launch/resume, seamless guest merge, and automatic cloud save sync"
+            ],
+            "fixed": [
+              "Fullscreen FULL mode now preserves true 3:2 proportions with zero character stretching and live blurred ambient sidebars"
+            ]
+          }
+        },
         {
           "version_name": "2.10",
           "version_code": 30,
@@ -1859,12 +1884,12 @@
       "tagline_en": "Blacksmithing & tactics game by Flipline Studios — Android 8.0+ port",
       "description": "Порт классической Flash-игры Jacksmith от Flipline Studios (2012) на Android через Ruffle в WebView, подготовленный в мастерской «Левша 71» для Android 8.0+ (minSdk 26, targetSdk 35). Куйте мечи, луки, щиты и другое оружие из разных металлов, собирайте детали и отправляйте воинов в бой. Работает полностью офлайн, сохранения хранятся локально на устройстве (имеется встроенный экспорт/импорт резервной копии слота). Версия выпуска: 1.0.0-rc.1 (релиз-кандидат; проверено на Samsung Galaxy S25 Ultra, совместимость на устройствах с 16 КиБ страницами памяти проверена только статически, после Continue экранная клавиатура может кратко показаться и скрыться сама).",
       "description_en": "An Android port of the classic 2012 Flash game Jacksmith by Flipline Studios powered by Ruffle in WebView, packaged in the Levsha 71 workshop for Android 8.0+ (minSdk 26, targetSdk 35). Forge swords, bows, shields, and other weapons, assemble parts, and send warriors into battle. Works fully offline with local save slots and built-in backup export/import. Release version: 1.0.0-rc.1 (release candidate; verified on Samsung Galaxy S25 Ultra, 16 KB page-size compatibility checked statically only, soft keyboard may briefly flash and dismiss after Continue).",
-      "version_code": 2,
-      "version_name": "1.0.0-rc.2",
+      "version_code": 3,
+      "version_name": "1.0.0-rc.3",
       "min_sdk": 26,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/jacksmith-v1.0.0-rc.2/jacksmith-1.0.0-rc.2.apk",
-      "sha256": "342e1b2082beb773da8ec36ad6e0e2ecdc4ea662072db11dc742373d55e15564",
-      "size": 17385897,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/jacksmith-v1.0.0-rc.3/jacksmith-1.0.0-rc.3.apk",
+      "sha256": "94d1799713ccbf9c76d4d4f401f23910ef47f4d69317ac6b5c344e46eb63a06f",
+      "size": 17410613,
       "icon": "apps/jacksmith/icon.png",
       "screenshots": [
         "apps/jacksmith/shot1.png",
@@ -1872,12 +1897,33 @@
         "apps/jacksmith/shot3.png",
         "apps/jacksmith/shot4.png"
       ],
-      "changelog": "Добавлено: Значок запуска приложения на основе оригинальной иконки Flipline Studios (с безопасной зоной под круглую маску) для установки поверх 1.0.0-rc.1.",
+      "changelog": "Добавлено: Автоматический вход и облачная синхронизация сохранений с профилем «Лавки Левши» (плюс кнопка друзей и отзыва мастеру), полноэкранный режим без растягивания 4:3 с живым мягким фоном по бокам.",
       "status": "ready",
       "developer": "Мастерская Левши (оригинал: Flipline Studios)",
       "added": "2026-12-08",
       "updated": "2026-12-08",
       "history": [
+        {
+          "version_name": "1.0.0-rc.3",
+          "version_code": 3,
+          "date": "2026-12-08",
+          "changelog": "Добавлено: Автоматический вход и облачная синхронизация сохранений с профилем «Лавки Левши» (плюс кнопка друзей и отзыва мастеру), полноэкранный режим без растягивания 4:3 с живым мягким фоном по бокам.",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/jacksmith-v1.0.0-rc.3/jacksmith-1.0.0-rc.3.apk",
+          "sha256": "94d1799713ccbf9c76d4d4f401f23910ef47f4d69317ac6b5c344e46eb63a06f",
+          "size": 17410613,
+          "changes": {
+            "added": [
+              "Автоматический вход через «Лавку Левши» и автоматическая облачная синхронизация слотов сохранений (с компактной кнопкой друзей и отзыва мастеру)",
+              "Полноэкранный режим без растягивания 4:3 — сцена сохраняет оригинальные пропорции, а боковые поля заполняются живым мягким фоном"
+            ]
+          },
+          "changes_en": {
+            "added": [
+              "Automatic Lavka profile sign-in and cloud save sync for save slots (with a compact friends and feedback button)",
+              "Aspect-preserving 4:3 fullscreen mode with live blurred ambient sidebars and zero stretching"
+            ]
+          }
+        },
         {
           "version_name": "1.0.0-rc.2",
           "version_code": 2,
@@ -2249,7 +2295,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1796683645,
+  "seq": 1796686123,
   "help": [
     {
       "title": "Установка на Android",
