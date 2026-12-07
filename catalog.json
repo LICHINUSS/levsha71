@@ -1859,12 +1859,12 @@
       "tagline_en": "Blacksmithing & tactics game by Flipline Studios — Android 8.0+ port",
       "description": "Порт классической Flash-игры Jacksmith от Flipline Studios (2012) на Android через Ruffle в WebView, подготовленный в мастерской «Левша 71» для Android 8.0+ (minSdk 26, targetSdk 35). Куйте мечи, луки, щиты и другое оружие из разных металлов, собирайте детали и отправляйте воинов в бой. Работает полностью офлайн, сохранения хранятся локально на устройстве (имеется встроенный экспорт/импорт резервной копии слота). Версия выпуска: 1.0.0-rc.1 (релиз-кандидат; проверено на Samsung Galaxy S25 Ultra, совместимость на устройствах с 16 КиБ страницами памяти проверена только статически, после Continue экранная клавиатура может кратко показаться и скрыться сама).",
       "description_en": "An Android port of the classic 2012 Flash game Jacksmith by Flipline Studios powered by Ruffle in WebView, packaged in the Levsha 71 workshop for Android 8.0+ (minSdk 26, targetSdk 35). Forge swords, bows, shields, and other weapons, assemble parts, and send warriors into battle. Works fully offline with local save slots and built-in backup export/import. Release version: 1.0.0-rc.1 (release candidate; verified on Samsung Galaxy S25 Ultra, 16 KB page-size compatibility checked statically only, soft keyboard may briefly flash and dismiss after Continue).",
-      "version_code": 1,
-      "version_name": "1.0.0-rc.1",
+      "version_code": 2,
+      "version_name": "1.0.0-rc.2",
       "min_sdk": 26,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/jacksmith-v1.0.0-rc.1/jacksmith-1.0.0-rc.1.apk",
-      "sha256": "388d31e33fd6d81ef9d6e173a6a0d2b307c9c26b4103456d01256d9efe3b275c",
-      "size": 17191984,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/jacksmith-v1.0.0-rc.2/jacksmith-1.0.0-rc.2.apk",
+      "sha256": "342e1b2082beb773da8ec36ad6e0e2ecdc4ea662072db11dc742373d55e15564",
+      "size": 17385897,
       "icon": "apps/jacksmith/icon.png",
       "screenshots": [
         "apps/jacksmith/shot1.png",
@@ -1872,12 +1872,31 @@
         "apps/jacksmith/shot3.png",
         "apps/jacksmith/shot4.png"
       ],
-      "changelog": "Добавлено: Первый выпускной кандидат порта Jacksmith (1.0.0-rc.1) для Android 8.0+ со встроенным Ruffle, автономной работой и локальными сохранениями.",
+      "changelog": "Добавлено: Значок запуска приложения на основе оригинальной иконки Flipline Studios (с безопасной зоной под круглую маску) для установки поверх 1.0.0-rc.1.",
       "status": "ready",
       "developer": "Мастерская Левши (оригинал: Flipline Studios)",
       "added": "2026-12-08",
       "updated": "2026-12-08",
       "history": [
+        {
+          "version_name": "1.0.0-rc.2",
+          "version_code": 2,
+          "date": "2026-12-08",
+          "changelog": "Добавлено: Значок запуска приложения на основе оригинальной иконки Flipline Studios (с безопасной зоной под круглую маску) для установки поверх 1.0.0-rc.1.",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/jacksmith-v1.0.0-rc.2/jacksmith-1.0.0-rc.2.apk",
+          "sha256": "342e1b2082beb773da8ec36ad6e0e2ecdc4ea662072db11dc742373d55e15564",
+          "size": 17385897,
+          "changes": {
+            "added": [
+              "Значок запуска приложения на рабочем столе Android на основе оригинальной иконки Flipline Studios (адаптивная и legacy-иконки без обрезки в круглой маске)"
+            ]
+          },
+          "changes_en": {
+            "added": [
+              "Android launcher icon based on the original Flipline Studios artwork (adaptive and legacy icons sized safely for circular masks)"
+            ]
+          }
+        },
         {
           "version_name": "1.0.0-rc.1",
           "version_code": 1,
@@ -2230,7 +2249,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1796683259,
+  "seq": 1796683645,
   "help": [
     {
       "title": "Установка на Android",
