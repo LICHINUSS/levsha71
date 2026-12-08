@@ -4,14 +4,41 @@
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
-    "version_code": 23,
-    "version_name": "4.3.0",
-    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.3.0/levsha-4.3.0.apk",
-    "sha256": "8515ca11dacf68bcaf0a7b5e2d718ae2170a1b1d2d6b32163f64591db9e7ad02",
-    "size": 2580545,
-    "changelog": "Добавлено: Консольный режим (Big Picture): оболочка PS3 XMB с живыми волнами и искрами, переключение на полку Switch, Центр управления PS5 и быстрое меню QAM; Поддержка геймпада и крестовины, заставка запуска Gameboot, выбор акцента темы, звукового пакета и защита OLED от выгорания.",
+    "version_code": 24,
+    "version_name": "4.3.1",
+    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.3.1/levsha-4.3.1.apk",
+    "sha256": "cf0c31d4ef5f429f065d8b22c5a06abbd8a9b04cc4bcdbdff73df58993f1dc41",
+    "size": 2596929,
+    "changelog": "Исправлено: Обрезание изображений и кнопок превью в горизонтальном режиме; добавлен полноэкранный просмотр скриншотов и трейлера. Изменено: Заметная кнопка «Консоль» в шапке главного экрана вместо мелкого значка; Полноэкранный фон выбранной игры, яркие волны PS3 XMB и просмотр обложек, скриншотов и трейлера в обеих ориентациях (портрет и ландшафт).",
     "updated": "2026-12-08",
     "history": [
+      {
+        "version_name": "4.3.1",
+        "version_code": 24,
+        "date": "2026-12-08",
+        "changelog": "Исправлено: Обрезание изображений и кнопок превью в горизонтальном режиме; добавлен полноэкранный просмотр скриншотов и трейлера. Изменено: Заметная кнопка «Консоль» в шапке главного экрана вместо мелкого значка; Полноэкранный фон выбранной игры, яркие волны PS3 XMB и просмотр обложек, скриншотов и трейлера в обеих ориентациях (портрет и ландшафт).",
+        "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.3.1/levsha-4.3.1.apk",
+        "sha256": "cf0c31d4ef5f429f065d8b22c5a06abbd8a9b04cc4bcdbdff73df58993f1dc41",
+        "size": 2596929,
+        "changes": {
+          "fixed": [
+            "Обрезание изображений и кнопок превью в горизонтальном режиме; добавлен полноэкранный просмотр скриншотов и трейлера"
+          ],
+          "changed": [
+            "Заметная кнопка «Консоль» в шапке главного экрана вместо мелкого значка",
+            "Полноэкранный фон выбранной игры, яркие волны PS3 XMB и просмотр обложек, скриншотов и трейлера в обеих ориентациях (портрет и ландшафт)"
+          ]
+        },
+        "changes_en": {
+          "fixed": [
+            "Clipped preview images and buttons in landscape; added fullscreen lightbox for screenshots and trailers"
+          ],
+          "changed": [
+            "Prominent Console pill button in the home header instead of a small unlabeled icon",
+            "Full-bleed blurred game art backdrop, brighter PS3 XMB waves, and unified media preview in both portrait and landscape"
+          ]
+        }
+      },
       {
         "version_name": "4.3.0",
         "version_code": 23,
@@ -2316,7 +2343,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1796754697,
+  "seq": 1796756553,
   "help": [
     {
       "title": "Установка на Android",
