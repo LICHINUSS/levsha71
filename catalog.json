@@ -4,14 +4,35 @@
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
-    "version_code": 24,
-    "version_name": "4.3.1",
-    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.3.1/levsha-4.3.1.apk",
-    "sha256": "cf0c31d4ef5f429f065d8b22c5a06abbd8a9b04cc4bcdbdff73df58993f1dc41",
+    "version_code": 25,
+    "version_name": "4.3.2",
+    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.3.2/levsha-4.3.2.apk",
+    "sha256": "785f252bd75890ac7f1ee8f40405d9b721844b95e4e908c2d4ba5a1da9b329a8",
     "size": 2596929,
-    "changelog": "Исправлено: Обрезание изображений и кнопок превью в горизонтальном режиме; добавлен полноэкранный просмотр скриншотов и трейлера. Изменено: Заметная кнопка «Консоль» в шапке главного экрана вместо мелкого значка; Полноэкранный фон выбранной игры, яркие волны PS3 XMB и просмотр обложек, скриншотов и трейлера в обеих ориентациях (портрет и ландшафт).",
+    "changelog": "Добавлено: Облачная синхронизация настроек Лавки (тема, язык, консольный режим, избранное, недавние и достижения магазина) между устройствами; Учёт времени игры в профиле для порта Jacksmith.",
     "updated": "2026-12-08",
     "history": [
+      {
+        "version_name": "4.3.2",
+        "version_code": 25,
+        "date": "2026-12-08",
+        "changelog": "Добавлено: Облачная синхронизация настроек Лавки (тема, язык, консольный режим, избранное, недавние и достижения магазина) между устройствами; Учёт времени игры в профиле для порта Jacksmith.",
+        "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.3.2/levsha-4.3.2.apk",
+        "sha256": "785f252bd75890ac7f1ee8f40405d9b721844b95e4e908c2d4ba5a1da9b329a8",
+        "size": 2596929,
+        "changes": {
+          "added": [
+            "Облачная синхронизация настроек Лавки (тема, язык, консольный режим, избранное, недавние и достижения магазина) между устройствами",
+            "Учёт времени игры в профиле для порта Jacksmith"
+          ]
+        },
+        "changes_en": {
+          "added": [
+            "Cloud sync for Lavka store preferences (theme, language, Console mode settings, favorites, recent games, and store achievements) across devices",
+            "Playtime tracking in player profiles for the Jacksmith port"
+          ]
+        }
+      },
       {
         "version_name": "4.3.1",
         "version_code": 24,
@@ -2362,7 +2383,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1796760000,
+  "seq": 1796760400,
   "help": [
     {
       "title": "Установка на Android",
