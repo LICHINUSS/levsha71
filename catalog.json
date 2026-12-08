@@ -4,14 +4,33 @@
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
-    "version_code": 25,
-    "version_name": "4.3.2",
-    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.3.2/levsha-4.3.2.apk",
-    "sha256": "785f252bd75890ac7f1ee8f40405d9b721844b95e4e908c2d4ba5a1da9b329a8",
-    "size": 2596929,
-    "changelog": "Добавлено: Облачная синхронизация настроек Лавки (тема, язык, консольный режим, избранное, недавние и достижения магазина) между устройствами; Учёт времени игры в профиле для порта Jacksmith.",
+    "version_code": 26,
+    "version_name": "4.3.3",
+    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.3.3/levsha-4.3.3.apk",
+    "sha256": "333bcc338864fdf368d7d76b9fcdba3177646c7da5278c80b2a13e95ed2f3eba",
+    "size": 2596925,
+    "changelog": "Исправлено: Карточка Jacksmith в профиле игрока теперь показывает время игры вместо статистики и достижений «Кирпичной башни».",
     "updated": "2026-12-08",
     "history": [
+      {
+        "version_name": "4.3.3",
+        "version_code": 26,
+        "date": "2026-12-08",
+        "changelog": "Исправлено: Карточка Jacksmith в профиле игрока теперь показывает время игры вместо статистики и достижений «Кирпичной башни».",
+        "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.3.3/levsha-4.3.3.apk",
+        "sha256": "333bcc338864fdf368d7d76b9fcdba3177646c7da5278c80b2a13e95ed2f3eba",
+        "size": 2596925,
+        "changes": {
+          "fixed": [
+            "Карточка Jacksmith в профиле игрока теперь показывает время игры вместо статистики и достижений «Кирпичной башни»"
+          ]
+        },
+        "changes_en": {
+          "fixed": [
+            "Jacksmith game card in player profiles now shows playtime instead of Brick Tower stats and achievements"
+          ]
+        }
+      },
       {
         "version_name": "4.3.2",
         "version_code": 25,
@@ -2383,7 +2402,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1796761171,
+  "seq": 1796761726,
   "help": [
     {
       "title": "Установка на Android",
