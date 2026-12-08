@@ -1852,8 +1852,10 @@
       ],
       "tagline": "Аркадный бокс от Glu Mobile — порт для Android (RU / EN + Лавка)",
       "tagline_en": "Glu Mobile arcade boxing — Android port (EN / RU + Lavka Online)",
-      "description": "Порт классического аркадного бокса от Glu Mobile (2010), пересобранный в мастерской «Левша 71» для Android 5.0–17 без отдельного кэша. Включает полный русский перевод (меню, режимы, обучение, реплики всех 15 бойцов, достижения и галерея) с кириллицей во всех 4 шрифтах и переключатель RU / EN. В версии 2.9 добавлены онлайн-функции «Лавки Левши»: единый вход через профиль Лавки, облачные сохранения, 4 таблицы рекордов (Турниры, Выносливость, Аркада, Испытания), достижения Лавки и OpenFeint, отображение в ленте/профиле/друзьях/группах и обратная связь Мастеру со скриншотом из игры.",
-      "description_en": "A port of the classic 2010 arcade boxing game by Glu Mobile, rebuilt in the Levsha 71 workshop as a single self-contained APK for Android 5.0–17. Includes a full Russian translation with custom Cyrillic bitmap fonts and an in-app EN / RU switcher. Version 2.9 adds full Lavka online integration: seamless Lavka profile SSO, cloud save sync, 4 leaderboards (Circuit, Endurance, Arcade, Challenge), Lavka & OpenFeint trophies, live profile/friends/groups/feed presence, and in-game feedback with an attached screenshot.",
+      "description": "Классический аркадный бокс в стиле Punch-Out! Выходите на ринг против 15 ярких и хитрых соперников в турнирах, аркадном режиме, выносливости и специальных испытаниях. Игра полностью переведена на русский язык, умеет сохранять прогресс в облаке и вести общую таблицу рекордов с друзьями в «Лавке Левши».",
+      "description_en": "Classic Punch-Out! style arcade boxing. Step into the ring against 15 quirky challengers across Circuit, Arcade, Endurance, and Challenge modes. Features full Russian & English localization, cloud save sync, trophies, and shared leaderboards with friends in Levsha's Shop.",
+      "dev_notes": "Порт игры Glu Mobile (2010) на Android 5.0–17 одним APK без кэша. Собственные 4 растровых шрифта с кириллицей, переключатель языка внутри игры, интеграция Lavka SSO, облачных сохранений, 4 таблиц рекордов, трофеев OpenFeint и отправки отзывов со скриншотом.",
+      "dev_notes_en": "Self-contained Android 5.0–17 port of Glu Mobile's 2010 boxing game with no extra OBB cache. Includes 4 custom Cyrillic bitmap fonts, in-game language switcher, Lavka SSO, cloud save sync, 4 leaderboards, OpenFeint trophy mapping, and screenshot bug reporting.",
       "version_code": 31,
       "version_name": "2.11",
       "min_sdk": 21,
@@ -2016,8 +2018,10 @@
       "category": "ports",
       "tagline": "Кузнечный симулятор и тактика от Flipline Studios — порт для Android 8.0+",
       "tagline_en": "Blacksmithing & tactics game by Flipline Studios — Android 8.0+ port",
-      "description": "Порт классической Flash-игры Jacksmith от Flipline Studios (2012) на Android через Ruffle в WebView, подготовленный в мастерской «Левша 71» для Android 8.0+ (minSdk 26, targetSdk 35). Куйте мечи, луки, щиты и другое оружие из разных металлов, собирайте детали и отправляйте воинов в бой. Работает полностью офлайн, сохранения хранятся локально и автоматически синхронизируются с профилем «Лавки Левши» вместе со временем игры (также есть встроенный экспорт/импорт резервной копии слота и полноэкранный режим 4:3 с мягким фоном по бокам). Версия выпуска: 1.0.0-rc.4 (релиз-кандидат; проверено на Samsung Galaxy S25 Ultra, совместимость на устройствах с 16 КиБ страницами памяти проверена только статически, после Continue экранная клавиатура может кратко показаться и скрыться сама).",
-      "description_en": "An Android port of the classic 2012 Flash game Jacksmith by Flipline Studios powered by Ruffle in WebView, packaged in the Levsha 71 workshop for Android 8.0+ (minSdk 26, targetSdk 35). Forge swords, bows, shields, and other weapons, assemble parts, and send warriors into battle. Works fully offline while automatically syncing local save slots and playtime with the Lavka Levshi profile (plus built-in backup export/import and aspect-preserving 4:3 fullscreen with ambient sidebars). Release version: 1.0.0-rc.4 (release candidate; verified on Samsung Galaxy S25 Ultra, 16 KB page-size compatibility checked statically only, soft keyboard may briefly flash and dismiss after Continue).",
+      "description": "Культовый кузнечный симулятор от создателей Papa's! Вы — осёл-кузнец Джекмит: плавьте руду, лейте мечи, луки, топоры и щиты, идеально подбирайте детали и вооружайте отряд воинов перед походом. Работает даже без интернета, а с интернетом сама сохраняет прогресс в облаке и считает время в вашем профиле.",
+      "description_en": "The beloved blacksmithing and strategy classic! Play as Jacksmith the donkey: smelt ores, pour swords, bows, axes, and shields, assemble parts with precision, and equip warriors before battle. Works completely offline, while automatically backing up saves and tracking playtime in your Lavka profile when online.",
+      "dev_notes": "Порт Flash-игры Jacksmith (Flipline Studios, 2012) через встроенный Ruffle WebView для Android 8.0+ (minSdk 26, targetSdk 35). Сохранение пропорций 4:3 с мягким фоном по бокам, экспорт/импорт слотов, интеграция входа и облачных сохранений Лавки. Релиз-кандидат 1.0.0-rc.4: проверено на Samsung Galaxy S25 Ultra, 16 КиБ страницы памяти проверены статически, после нажатия Continue клавиатура может кратко показаться и скрыться.",
+      "dev_notes_en": "Android 8.0+ port (minSdk 26, targetSdk 35) of Flipline Studios' 2012 Flash game powered by self-hosted Ruffle in WebView. Uses aspect-preserving 4:3 ambient framing, slot backup export/import, and Lavka cloud sync. Build 1.0.0-rc.4 verified on Samsung Galaxy S25 Ultra; 16 KB page-size checked statically; soft keyboard may briefly flash after Continue.",
       "version_code": 4,
       "version_name": "1.0.0-rc.4",
       "min_sdk": 26,
@@ -2134,13 +2138,6 @@
     },
     {
       "status": "idea",
-      "title": "Новая игра: куй оружие для своих бойцов — они идут на врагов и боссов",
-      "title_en": "New game: forge weapons for your fighters, who march on enemies and bosses",
-      "note": "идея игрока",
-      "note_en": "a player's idea"
-    },
-    {
-      "status": "idea",
       "title": "Новая игра: пиксельный файтинг на мечах",
       "title_en": "New game: a pixel sword-fighting game",
       "note": "идея игрока",
@@ -2157,6 +2154,20 @@
       "status": "idea",
       "title": "Карта «Кирпичной башни» «Замок»",
       "title_en": "A “Castle” map for Brick Tower"
+    },
+    {
+      "status": "done",
+      "title": "Консольный режим (Big Picture): оболочка PS3 XMB + PS5 и полка Switch с заставкой и геймпадом",
+      "title_en": "Console mode (Big Picture): PS3 XMB + PS5 shell and Switch shelf with boot intro and gamepad",
+      "note": "лавка 4.3–4.5",
+      "note_en": "shop 4.3–4.5"
+    },
+    {
+      "status": "done",
+      "title": "Игровой профиль в стиле Steam + PlayStation: баннер игры, уровень, витрина любимой игры и вкладки",
+      "title_en": "Steam + PlayStation gamer profile: game banner, level badge, favorite game showcase, and tabs",
+      "note": "лавка 4.4",
+      "note_en": "shop 4.4"
     },
     {
       "status": "done",
@@ -2178,6 +2189,14 @@
       "title_en": "Wave 4: Arena 2.0 — a timed fight, a deck of send cards, bricks over time",
       "note": "Кирпичная башня 3.4",
       "note_en": "Brick Tower 3.4"
+    },
+    {
+      "status": "done",
+      "idea": 5,
+      "title": "Новая игра: куй оружие для своих бойцов — они идут на врагов и боссов",
+      "title_en": "New game: forge weapons for your fighters, who march on enemies and bosses",
+      "note": "Jacksmith (раздел «Порты»)",
+      "note_en": "Jacksmith (Ports section)"
     },
     {
       "status": "done",
@@ -2448,7 +2467,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1796763827,
+  "seq": 1796767498,
   "help": [
     {
       "title": "Установка на Android",
