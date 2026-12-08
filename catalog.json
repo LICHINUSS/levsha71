@@ -4,14 +4,35 @@
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
-    "version_code": 22,
-    "version_name": "4.2.1",
-    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.2.1/levsha-4.2.1.apk",
-    "sha256": "b242e811c4ec7c3ef9622700c2e086cfc5d885282b6baf5d1f0f3d87fcb7f0bb",
-    "size": 2531393,
-    "changelog": "Добавлено: Раздел «Игры в профиле» прямо в настройках профиля и учёт активного времени даже до первого завершённого боя. Исправлено: Подпись «личный рекорд» вместо «ещё не играл» для сохранённых результатов без мирового места.",
-    "updated": "2026-12-02",
+    "version_code": 23,
+    "version_name": "4.3.0",
+    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.3.0/levsha-4.3.0.apk",
+    "sha256": "8515ca11dacf68bcaf0a7b5e2d718ae2170a1b1d2d6b32163f64591db9e7ad02",
+    "size": 2580545,
+    "changelog": "Добавлено: Консольный режим (Big Picture): оболочка PS3 XMB с живыми волнами и искрами, переключение на полку Switch, Центр управления PS5 и быстрое меню QAM; Поддержка геймпада и крестовины, заставка запуска Gameboot, выбор акцента темы, звукового пакета и защита OLED от выгорания.",
+    "updated": "2026-12-08",
     "history": [
+      {
+        "version_name": "4.3.0",
+        "version_code": 23,
+        "date": "2026-12-08",
+        "changelog": "Добавлено: Консольный режим (Big Picture): оболочка PS3 XMB с живыми волнами и искрами, переключение на полку Switch, Центр управления PS5 и быстрое меню QAM; Поддержка геймпада и крестовины, заставка запуска Gameboot, выбор акцента темы, звукового пакета и защита OLED от выгорания.",
+        "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.3.0/levsha-4.3.0.apk",
+        "sha256": "8515ca11dacf68bcaf0a7b5e2d718ae2170a1b1d2d6b32163f64591db9e7ad02",
+        "size": 2580545,
+        "changes": {
+          "added": [
+            "Консольный режим (Big Picture): оболочка PS3 XMB с живыми волнами и искрами, переключение на полку Switch, Центр управления PS5 и быстрое меню QAM",
+            "Поддержка геймпада и крестовины, заставка запуска Gameboot, выбор акцента темы, звукового пакета и защита OLED от выгорания"
+          ]
+        },
+        "changes_en": {
+          "added": [
+            "Console mode (Big Picture): PS3 XMB interface with live waves and sparks, Switch shelf layout, PS5 Control Center, and Quick Access Menu",
+            "Gamepad and D-pad navigation, Gameboot launch splash, custom accent colors, sound packs, and OLED idle dimmer"
+          ]
+        }
+      },
       {
         "version_name": "4.2.1",
         "version_code": 22,
@@ -2295,7 +2316,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1796686123,
+  "seq": 1796754697,
   "help": [
     {
       "title": "Установка на Android",
