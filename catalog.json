@@ -1932,11 +1932,11 @@
       "tagline_en": "Blacksmithing & tactics game by Flipline Studios — Android 8.0+ port",
       "description": "Порт классической Flash-игры Jacksmith от Flipline Studios (2012) на Android через Ruffle в WebView, подготовленный в мастерской «Левша 71» для Android 8.0+ (minSdk 26, targetSdk 35). Куйте мечи, луки, щиты и другое оружие из разных металлов, собирайте детали и отправляйте воинов в бой. Работает полностью офлайн, сохранения хранятся локально на устройстве (имеется встроенный экспорт/импорт резервной копии слота). Версия выпуска: 1.0.0-rc.1 (релиз-кандидат; проверено на Samsung Galaxy S25 Ultra, совместимость на устройствах с 16 КиБ страницами памяти проверена только статически, после Continue экранная клавиатура может кратко показаться и скрыться сама).",
       "description_en": "An Android port of the classic 2012 Flash game Jacksmith by Flipline Studios powered by Ruffle in WebView, packaged in the Levsha 71 workshop for Android 8.0+ (minSdk 26, targetSdk 35). Forge swords, bows, shields, and other weapons, assemble parts, and send warriors into battle. Works fully offline with local save slots and built-in backup export/import. Release version: 1.0.0-rc.1 (release candidate; verified on Samsung Galaxy S25 Ultra, 16 KB page-size compatibility checked statically only, soft keyboard may briefly flash and dismiss after Continue).",
-      "version_code": 3,
-      "version_name": "1.0.0-rc.3",
+      "version_code": 4,
+      "version_name": "1.0.0-rc.4",
       "min_sdk": 26,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/jacksmith-v1.0.0-rc.3/jacksmith-1.0.0-rc.3.apk",
-      "sha256": "94d1799713ccbf9c76d4d4f401f23910ef47f4d69317ac6b5c344e46eb63a06f",
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/jacksmith-v1.0.0-rc.4/jacksmith-1.0.0-rc.4.apk",
+      "sha256": "1fc58b90e41fce718ac5e11951b56ecfb15c85bc857b1136480ee49dbe26a72e",
       "size": 17410613,
       "icon": "apps/jacksmith/icon.png",
       "screenshots": [
@@ -1945,12 +1945,31 @@
         "apps/jacksmith/shot3.png",
         "apps/jacksmith/shot4.png"
       ],
-      "changelog": "Добавлено: Автоматический вход и облачная синхронизация сохранений с профилем «Лавки Левши» (плюс кнопка друзей и отзыва мастеру), полноэкранный режим без растягивания 4:3 с живым мягким фоном по бокам.",
+      "changelog": "Добавлено: Учёт времени игры и автоматическая синхронизация сессий с профилем «Лавки Левши».",
       "status": "ready",
       "developer": "Мастерская Левши (оригинал: Flipline Studios)",
       "added": "2026-12-08",
       "updated": "2026-12-08",
       "history": [
+        {
+          "version_name": "1.0.0-rc.4",
+          "version_code": 4,
+          "date": "2026-12-08",
+          "changelog": "Добавлено: Учёт времени игры и автоматическая синхронизация сессий с профилем «Лавки Левши».",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/jacksmith-v1.0.0-rc.4/jacksmith-1.0.0-rc.4.apk",
+          "sha256": "1fc58b90e41fce718ac5e11951b56ecfb15c85bc857b1136480ee49dbe26a72e",
+          "size": 17410613,
+          "changes": {
+            "added": [
+              "Учёт времени игры и автоматическая синхронизация сессий с профилем «Лавки Левши»"
+            ]
+          },
+          "changes_en": {
+            "added": [
+              "Playtime tracking and automatic session sync with the Lavka player profile"
+            ]
+          }
+        },
         {
           "version_name": "1.0.0-rc.3",
           "version_code": 3,
@@ -2343,7 +2362,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1796756553,
+  "seq": 1796760000,
   "help": [
     {
       "title": "Установка на Android",
