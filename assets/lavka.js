@@ -826,7 +826,9 @@ const App = {
     const chip = (k) => mine ? `<button class="badge pick" data-sc="${esc(k)}" aria-pressed="${shown.includes(k)}">🏅 ${esc(this.achName(k))}</button>`
       : `<span class="badge">🏅 ${esc(this.achName(k))}</span>`;
     const games = (p.games || []).map(g => {
-      const cells = g.game === "super-ko-boxing-2"
+      const cells = g.game === "jacksmith"
+        ? [[this.dur(g.seconds || 0), w("w_time")]]
+        : g.game === "super-ko-boxing-2"
         ? [[g.best_arcade != null ? ptsTxt(g.best_arcade) : null, w("bx_arcade")],
            [g.best_endurance != null ? winsTxt(g.best_endurance) : null, w("bx_endurance")],
            [g.best_circuit != null ? `${g.best_circuit}/17` : null, w("bx_circuit")],
