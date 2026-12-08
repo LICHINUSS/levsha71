@@ -4,14 +4,35 @@
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
-    "version_code": 26,
-    "version_name": "4.3.3",
-    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.3.3/levsha-4.3.3.apk",
-    "sha256": "333bcc338864fdf368d7d76b9fcdba3177646c7da5278c80b2a13e95ed2f3eba",
-    "size": 2596925,
-    "changelog": "Исправлено: Карточка Jacksmith в профиле игрока теперь показывает время игры вместо статистики и достижений «Кирпичной башни».",
+    "version_code": 27,
+    "version_name": "4.3.4",
+    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.3.4/levsha-4.3.4.apk",
+    "sha256": "083f9ad0510fc9b282201bd3f1160884f166d75ab40ce5ce86dab28e50cc841c",
+    "size": 2596929,
+    "changelog": "Добавлено: Автоматические запасные зеркала каталога и картинок (jsDelivr и GitHub Raw) при медленном мобильном интернете; Автоповторы сетевых запросов и автоматическое обновление витрины при восстановлении связи.",
     "updated": "2026-12-08",
     "history": [
+      {
+        "version_name": "4.3.4",
+        "version_code": 27,
+        "date": "2026-12-08",
+        "changelog": "Добавлено: Автоматические запасные зеркала каталога и картинок (jsDelivr и GitHub Raw) при медленном мобильном интернете; Автоповторы сетевых запросов и автоматическое обновление витрины при восстановлении связи.",
+        "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.3.4/levsha-4.3.4.apk",
+        "sha256": "083f9ad0510fc9b282201bd3f1160884f166d75ab40ce5ce86dab28e50cc841c",
+        "size": 2596929,
+        "changes": {
+          "added": [
+            "Автоматические запасные зеркала каталога и картинок (jsDelivr и GitHub Raw) при медленном мобильном интернете",
+            "Автоповторы сетевых запросов и автоматическое обновление витрины при восстановлении связи"
+          ]
+        },
+        "changes_en": {
+          "added": [
+            "Automatic fallback CDN mirrors (jsDelivr and GitHub Raw) for catalog and images on slow mobile networks",
+            "Automatic retries for transient network errors and auto-refresh when connectivity returns"
+          ]
+        }
+      },
       {
         "version_name": "4.3.3",
         "version_code": 26,
@@ -2402,7 +2423,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1796761726,
+  "seq": 1796762836,
   "help": [
     {
       "title": "Установка на Android",
