@@ -2018,11 +2018,11 @@
       "description_en": "Classic Punch-Out! style arcade boxing. Step into the ring against 15 quirky challengers across Circuit, Arcade, Endurance, and Challenge modes. Features full Russian & English localization, cloud save sync, trophies, and shared leaderboards with friends in Levsha's Shop.",
       "dev_notes": "Порт игры Glu Mobile (2010) на Android 5.0–17 одним APK без кэша. Собственные 4 растровых шрифта с кириллицей, переключатель языка внутри игры, интеграция Lavka SSO, облачных сохранений, 4 таблиц рекордов, трофеев OpenFeint и отправки отзывов со скриншотом.",
       "dev_notes_en": "Self-contained Android 5.0–17 port of Glu Mobile's 2010 boxing game with no extra OBB cache. Includes 4 custom Cyrillic bitmap fonts, in-game language switcher, Lavka SSO, cloud save sync, 4 leaderboards, OpenFeint trophy mapping, and screenshot bug reporting.",
-      "version_code": 31,
-      "version_name": "2.11",
+      "version_code": 32,
+      "version_name": "2.12",
       "min_sdk": 21,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/super-ko-boxing-2-v2.11/super-ko-boxing-2-2.11.apk",
-      "sha256": "ee9e2fb42c97dc63aac70eb7f281749b416fc980481adaf996a2169ba62be50b",
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/super-ko-boxing-2-v2.12/super-ko-boxing-2-2.12.apk",
+      "sha256": "d254b9b2172a935d89570e6dba4317a6c39013c52f89ff7e891feb8f4f792019",
       "size": 119298498,
       "icon": "apps/super-ko-boxing-2/icon.png",
       "screenshots": [
@@ -2031,12 +2031,47 @@
         "apps/super-ko-boxing-2/shot3.jpg",
         "apps/super-ko-boxing-2/shot4.jpg"
       ],
-      "changelog": "Добавлено: Автоматический вход через профиль «Лавки Левши» и синхронизация сохранений без нажатия кнопки входа. Исправлено: Полноэкранный режим FULL сохраняет оригинальные пропорции 3:2 без растягивания персонажей и заполняет боковые поля живым мягким фоном.",
+      "changelog": "Добавлено: Быстрая кнопка звука в верхней панели, единый аккуратный стиль кнопок с пружинистым нажатием и автоприглушением во время боя; Лёгкий тактильный отклик при нажатиях, более выразительная вибрация ударов и нокдаунов, а также обновлённый экран запуска. Изменено: Мгновенный перехват управления при быстрой игре двумя большими пальцами (удары и увороты больше не срывают друг друга); Снижена задержка звука ударов и уменьшена нагрузка бокового фона на графику и батарею; добавлен автоповтор облачной синхронизации при слабом мобильном интернете. Исправлено: Устранена возможная гонка аудиопотока при сворачивании и возврате в игру, уменьшен расход памяти при снятии скриншота для отзыва.",
       "status": "ready",
       "developer": "Мастерская Левши",
       "added": "2026-12-01",
-      "updated": "2026-12-08",
+      "updated": "2026-12-09",
       "history": [
+        {
+          "version_name": "2.12",
+          "version_code": 32,
+          "date": "2026-12-09",
+          "changelog": "Добавлено: Быстрая кнопка звука в верхней панели, единый аккуратный стиль кнопок с пружинистым нажатием и автоприглушением во время боя; Лёгкий тактильный отклик при нажатиях, более выразительная вибрация ударов и нокдаунов, а также обновлённый экран запуска. Изменено: Мгновенный перехват управления при быстрой игре двумя большими пальцами (удары и увороты больше не срывают друг друга); Снижена задержка звука ударов и уменьшена нагрузка бокового фона на графику и батарею; добавлен автоповтор облачной синхронизации при слабом мобильном интернете. Исправлено: Устранена возможная гонка аудиопотока при сворачивании и возврате в игру, уменьшен расход памяти при снятии скриншота для отзыва.",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/super-ko-boxing-2-v2.12/super-ko-boxing-2-2.12.apk",
+          "sha256": "d254b9b2172a935d89570e6dba4317a6c39013c52f89ff7e891feb8f4f792019",
+          "size": 119298498,
+          "changes": {
+            "added": [
+              "Быстрая кнопка звука в верхней панели, единый аккуратный стиль кнопок с пружинистым нажатием и автоприглушением во время боя",
+              "Лёгкий тактильный отклик при нажатиях, более выразительная вибрация ударов и нокдаунов, а также обновлённый экран запуска"
+            ],
+            "changed": [
+              "Мгновенный перехват управления при быстрой игре двумя большими пальцами (удары и увороты больше не срывают друг друга)",
+              "Снижена задержка звука ударов и уменьшена нагрузка бокового фона на графику и батарею; добавлен автоповтор облачной синхронизации при слабом мобильном интернете"
+            ],
+            "fixed": [
+              "Устранена возможная гонка аудиопотока при сворачивании и возврате в игру, уменьшен расход памяти при снятии скриншота для отзыва"
+            ]
+          },
+          "changes_en": {
+            "added": [
+              "One-tap Mute toggle in the top bar, unified rounded pill buttons with spring press animation and auto-dimming during fights",
+              "Crisp touch haptics, stronger punch/knockdown vibration dynamics, and a refreshed ring launch splash"
+            ],
+            "changed": [
+              "Instant two-thumb touch handoff so rapid dodge/punch/block transitions never cancel each other",
+              "Lower-latency punch audio, ~65% lighter GPU ambient sidebar updates, and automatic retry for cloud sync on mobile networks"
+            ],
+            "fixed": [
+              "Eliminated audio thread race on app pause/resume and halved temporary RAM allocation when capturing feedback screenshots"
+            ]
+          }
+        },
         {
           "version_name": "2.11",
           "version_code": 31,
@@ -2182,14 +2217,14 @@
       "tagline_en": "Blacksmithing & tactics game by Flipline Studios — Android 8.0+ port",
       "description": "Культовый кузнечный симулятор от создателей Papa's! Вы — осёл-кузнец Джекмит: плавьте руду, лейте мечи, луки, топоры и щиты, идеально подбирайте детали и вооружайте отряд воинов перед походом. Работает даже без интернета, а с интернетом сама сохраняет прогресс в облаке и считает время в вашем профиле.",
       "description_en": "The beloved blacksmithing and strategy classic! Play as Jacksmith the donkey: smelt ores, pour swords, bows, axes, and shields, assemble parts with precision, and equip warriors before battle. Works completely offline, while automatically backing up saves and tracking playtime in your Lavka profile when online.",
-      "dev_notes": "Порт Flash-игры Jacksmith (Flipline Studios, 2012) через встроенный Ruffle WebView для Android 8.0+ (minSdk 26, targetSdk 35). Сохранение пропорций 4:3 с мягким фоном по бокам, экспорт/импорт слотов, интеграция входа и облачных сохранений Лавки. Релиз-кандидат 1.0.0-rc.4: проверено на Samsung Galaxy S25 Ultra, 16 КиБ страницы памяти проверены статически, после нажатия Continue клавиатура может кратко показаться и скрыться.",
-      "dev_notes_en": "Android 8.0+ port (minSdk 26, targetSdk 35) of Flipline Studios' 2012 Flash game powered by self-hosted Ruffle in WebView. Uses aspect-preserving 4:3 ambient framing, slot backup export/import, and Lavka cloud sync. Build 1.0.0-rc.4 verified on Samsung Galaxy S25 Ultra; 16 KB page-size checked statically; soft keyboard may briefly flash after Continue.",
-      "version_code": 4,
-      "version_name": "1.0.0-rc.4",
+      "dev_notes": "Порт Flash-игры Jacksmith (Flipline Studios, 2012) через встроенный Ruffle WebView для Android 8.0+ (minSdk 26, targetSdk 35). Оптимизированный ambient-фон 4:3 (7 Гц, полная остановка в 4:3), дебаунс облачных сохранений, кольцо касания с отсечением случайных касаний, тактильный отклик, быстрая кнопка звука и защита от случайного выхода. Проверено на Samsung Galaxy S25 Ultra (ARM64).",
+      "dev_notes_en": "Android 8.0+ port (minSdk 26, targetSdk 35) of Flipline Studios' 2012 Flash game powered by self-hosted Ruffle in WebView. Features optimized 7 Hz ambient framing (halted in 4:3), debounced cloud sync, touch reticle with palm rejection, haptic feedback, quick mute toggle, and double-back exit guard. Verified on Samsung Galaxy S25 Ultra (ARM64).",
+      "version_code": 5,
+      "version_name": "1.0.0-rc.5",
       "min_sdk": 26,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/jacksmith-v1.0.0-rc.4/jacksmith-1.0.0-rc.4.apk",
-      "sha256": "1fc58b90e41fce718ac5e11951b56ecfb15c85bc857b1136480ee49dbe26a72e",
-      "size": 17410613,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/jacksmith-v1.0.0-rc.5/jacksmith-1.0.0-rc.5.apk",
+      "sha256": "83ccadf6f40fb98b77caeb49ffc6dad68f33d8a57733272ff4220b962ca90849",
+      "size": 17414777,
       "icon": "apps/jacksmith/icon.png",
       "screenshots": [
         "apps/jacksmith/shot1.png",
@@ -2197,12 +2232,47 @@
         "apps/jacksmith/shot3.png",
         "apps/jacksmith/shot4.png"
       ],
-      "changelog": "Добавлено: Учёт времени игры и автоматическая синхронизация сессий с профилем «Лавки Левши».",
+      "changelog": "Добавлено: Светящееся золотое кольцо под пальцем и мягкий виброотклик при ковке, заливке и сборке оружия; Быстрая кнопка включения и выключения звука в углу экрана, автоприглушение верхних кнопок во время игры и защита от случайного выхода по кнопке «Назад»; Новый экран запуска кузницы вместо технического текста. Изменено: Значительно снижена нагрузка бокового фона на графику и батарею (в режиме 4:3 он полностью отключается), убраны микрофризы при автосохранениях и экран больше не гаснет во время длинных волн боя. Исправлено: Случайные касания ладонью больше не сбивают ковку и литьё.",
       "status": "ready",
       "developer": "Мастерская Левши (оригинал: Flipline Studios)",
       "added": "2026-12-08",
-      "updated": "2026-12-08",
+      "updated": "2026-12-09",
       "history": [
+        {
+          "version_name": "1.0.0-rc.5",
+          "version_code": 5,
+          "date": "2026-12-09",
+          "changelog": "Добавлено: Светящееся золотое кольцо под пальцем и мягкий виброотклик при ковке, заливке и сборке оружия; Быстрая кнопка включения и выключения звука в углу экрана, автоприглушение верхних кнопок во время игры и защита от случайного выхода по кнопке «Назад»; Новый экран запуска кузницы вместо технического текста. Изменено: Значительно снижена нагрузка бокового фона на графику и батарею (в режиме 4:3 он полностью отключается), убраны микрофризы при автосохранениях и экран больше не гаснет во время длинных волн боя. Исправлено: Случайные касания ладонью больше не сбивают ковку и литьё.",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/jacksmith-v1.0.0-rc.5/jacksmith-1.0.0-rc.5.apk",
+          "sha256": "83ccadf6f40fb98b77caeb49ffc6dad68f33d8a57733272ff4220b962ca90849",
+          "size": 17414777,
+          "changes": {
+            "added": [
+              "Светящееся золотое кольцо под пальцем и мягкий виброотклик при ковке, заливке и сборке оружия",
+              "Быстрая кнопка включения и выключения звука в углу экрана, автоприглушение верхних кнопок во время игры и защита от случайного выхода по кнопке «Назад»",
+              "Новый экран запуска кузницы вместо технического текста"
+            ],
+            "changed": [
+              "Значительно снижена нагрузка бокового фона на графику и батарею (в режиме 4:3 он полностью отключается), убраны микрофризы при автосохранениях и экран больше не гаснет во время длинных волн боя"
+            ],
+            "fixed": [
+              "Случайные касания ладонью больше не сбивают ковку и литьё"
+            ]
+          },
+          "changes_en": {
+            "added": [
+              "Subtle golden touch reticle and gentle haptic feedback while forging, pouring, and assembling weapons",
+              "One-tap Mute toggle in the corner bar, automatic bar dimming during play, and double-back exit guard",
+              "Polished dark-gold forge splash screen on launch"
+            ],
+            "changed": [
+              "Slashed GPU/battery load of ambient sidebars (fully stopped in 4:3 mode), debounced cloud-save snapshots to eliminate micro-stutters, and kept the screen awake during battle waves"
+            ],
+            "fixed": [
+              "Accidental palm/secondary touches no longer interrupt dragging during smithing"
+            ]
+          }
+        },
         {
           "version_name": "1.0.0-rc.4",
           "version_code": 4,
@@ -2629,7 +2699,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1796845492,
+  "seq": 1796846629,
   "help": [
     {
       "title": "Установка на Android",
