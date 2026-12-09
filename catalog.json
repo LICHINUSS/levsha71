@@ -4,14 +4,41 @@
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
-    "version_code": 34,
-    "version_name": "5.0.0",
-    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.0.0/levsha-5.0.0.apk",
-    "sha256": "5fbc2ec747bbfabc9d01a585d2d8099bac53e600362ac545ce7b0894b0b61593",
-    "size": 3413161,
-    "changelog": "Добавлено: Юбилейная заставка запуска 5.0: сияние кузницы, золотые угольки, Левша с прыгающей блохой, удар клейма «71» с золотой ударной волной, салютом искр и микро-отскоком экрана; Живой интерактивный Левша с блохой: мягкое дыхание и свечение, пружинистый прыжок с салютом искр при касании, сальто блохи со следом из искорок и живые реплики в шапке. Изменено: Отклик и плавность в духе Nintendo Switch: пружинистые нажатия, плавные переходы между вкладками, подпрыгивающая золотая пилюля в нижнем меню с виброотдачей и шкала прогресса подков во вкладке «Мои».",
+    "version_code": 35,
+    "version_name": "5.1.0",
+    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.1.0/levsha-5.1.0.apk",
+    "sha256": "dfcc7dd2bc1a8915ee9690e73a23faa67225679bc60523635e173f0b4f2ceefd",
+    "size": 3478697,
+    "changelog": "Добавлено: Полноценная консольная оболочка внутри Консольного режима: подробности об игре, профиль (игры, трофеи, друзья и смена рамок), системные настройки, поиск и лента теперь открываются прямо внутри горизонтального консольного режима без возврата в обычную вертикальную Лавку; У каждого поколения PlayStation (PS1 BIOS, PS2 Crystal, PS3 XMB, PS4 Blue Flow, PS5 Glass Hub) — свой уникальный дизайн и логика для всех этих экранов. Изменено: Переход в обычную вертикальную Лавку теперь происходит только по явной кнопке «Выйти» или из консольных настроек.",
     "updated": "2026-12-09",
     "history": [
+      {
+        "version_name": "5.1.0",
+        "version_code": 35,
+        "date": "2026-12-09",
+        "changelog": "Добавлено: Полноценная консольная оболочка внутри Консольного режима: подробности об игре, профиль (игры, трофеи, друзья и смена рамок), системные настройки, поиск и лента теперь открываются прямо внутри горизонтального консольного режима без возврата в обычную вертикальную Лавку; У каждого поколения PlayStation (PS1 BIOS, PS2 Crystal, PS3 XMB, PS4 Blue Flow, PS5 Glass Hub) — свой уникальный дизайн и логика для всех этих экранов. Изменено: Переход в обычную вертикальную Лавку теперь происходит только по явной кнопке «Выйти» или из консольных настроек.",
+        "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.1.0/levsha-5.1.0.apk",
+        "sha256": "dfcc7dd2bc1a8915ee9690e73a23faa67225679bc60523635e173f0b4f2ceefd",
+        "size": 3478697,
+        "changes": {
+          "added": [
+            "Полноценная консольная оболочка внутри Консольного режима: подробности об игре, профиль (игры, трофеи, друзья и смена рамок), системные настройки, поиск и лента теперь открываются прямо внутри горизонтального консольного режима без возврата в обычную вертикальную Лавку",
+            "У каждого поколения PlayStation (PS1 BIOS, PS2 Crystal, PS3 XMB, PS4 Blue Flow, PS5 Glass Hub) — свой уникальный дизайн и логика для всех этих экранов"
+          ],
+          "changed": [
+            "Переход в обычную вертикальную Лавку теперь происходит только по явной кнопке «Выйти» или из консольных настроек"
+          ]
+        },
+        "changes_en": {
+          "added": [
+            "Complete self-contained Console OS: Game Hub, Player Profile (games, trophies, friends, avatar frames), System Settings, Search, and Feed now stay inside fullscreen landscape Console mode without dropping back to vertical phone mode",
+            "Every PlayStation generation (PS1 BIOS, PS2 Crystal, PS3 XMB, PS4 Blue Flow, PS5 Glass Hub) has its own authentic visual design and layout across all screens"
+          ],
+          "changed": [
+            "Returning to standard vertical phone Shop now only happens via explicit Exit or Console Settings"
+          ]
+        }
+      },
       {
         "version_name": "5.0.0",
         "version_code": 34,
@@ -2699,7 +2726,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1796846629,
+  "seq": 1796848540,
   "help": [
     {
       "title": "Установка на Android",
