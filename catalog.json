@@ -4,14 +4,41 @@
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
-    "version_code": 29,
-    "version_name": "4.5.0",
-    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.5.0/levsha-4.5.0.apk",
-    "sha256": "3527c30d5207629a13943167eb249823120e8933336cb9da79d3aa0678eec0f8",
-    "size": 2701717,
-    "changelog": "Добавлено: Консольная заставка с музыкой и плавной анимацией при входе в Консольный режим; Отдельный сворачиваемый блок «Заметки разработчика» и понятные описания игр для игроков. Исправлено: Зависание «Зовём друзей…» (параллельная загрузка, кэш и кнопка повтора), мгновенная смена рамок аватара и живой прогресс кнопки «Подковать» на главном экране. Изменено: Улучшена вёрстка и превью в Консольном режиме (без обрезки картинок), обновлены карточки игр и ускорена проверка уведомлений об обновлениях (каждые 2 часа).",
+    "version_code": 30,
+    "version_name": "4.6.0",
+    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.6.0/levsha-4.6.0.apk",
+    "sha256": "2acb2d7d8f245b51456ae7b183901076929e16dbd7ed7210994f8f2f01b9b9b3",
+    "size": 3190757,
+    "changelog": "Добавлено: Автоматический переход в горизонтальный полноэкранный режим при включении Консольного режима (и возврат обратно при выходе); 5 поколений PlayStation (PS1, PS2, PS3 XMB, PS4, PS5): фирменные анимированные заставки со звуком и меню каждого поколения. Изменено: Переключение эпох в одно нажатие прямо в консольном режиме (с кнопкой повтора заставки).",
     "updated": "2026-12-09",
     "history": [
+      {
+        "version_name": "4.6.0",
+        "version_code": 30,
+        "date": "2026-12-09",
+        "changelog": "Добавлено: Автоматический переход в горизонтальный полноэкранный режим при включении Консольного режима (и возврат обратно при выходе); 5 поколений PlayStation (PS1, PS2, PS3 XMB, PS4, PS5): фирменные анимированные заставки со звуком и меню каждого поколения. Изменено: Переключение эпох в одно нажатие прямо в консольном режиме (с кнопкой повтора заставки).",
+        "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.6.0/levsha-4.6.0.apk",
+        "sha256": "2acb2d7d8f245b51456ae7b183901076929e16dbd7ed7210994f8f2f01b9b9b3",
+        "size": 3190757,
+        "changes": {
+          "added": [
+            "Автоматический переход в горизонтальный полноэкранный режим при включении Консольного режима (и возврат обратно при выходе)",
+            "5 поколений PlayStation (PS1, PS2, PS3 XMB, PS4, PS5): фирменные анимированные заставки со звуком и меню каждого поколения"
+          ],
+          "changed": [
+            "Переключение эпох в одно нажатие прямо в консольном режиме (с кнопкой повтора заставки)"
+          ]
+        },
+        "changes_en": {
+          "added": [
+            "Automatic fullscreen landscape orientation lock when entering Console mode (and portrait return on exit)",
+            "5 PlayStation generations (PS1, PS2, PS3 XMB, PS4, PS5) with animated startup intros, custom chimes, and widescreen menus"
+          ],
+          "changed": [
+            "One-tap console generation switcher with instant intro replay right inside Console mode"
+          ]
+        }
+      },
       {
         "version_name": "4.5.0",
         "version_code": 29,
@@ -2500,7 +2527,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1796768080,
+  "seq": 1796840711,
   "help": [
     {
       "title": "Установка на Android",
