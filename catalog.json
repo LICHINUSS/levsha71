@@ -4,14 +4,35 @@
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
-    "version_code": 30,
-    "version_name": "4.6.0",
-    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.6.0/levsha-4.6.0.apk",
-    "sha256": "2acb2d7d8f245b51456ae7b183901076929e16dbd7ed7210994f8f2f01b9b9b3",
-    "size": 3190757,
-    "changelog": "Добавлено: Автоматический переход в горизонтальный полноэкранный режим при включении Консольного режима (и возврат обратно при выходе); 5 поколений PlayStation (PS1, PS2, PS3 XMB, PS4, PS5): фирменные анимированные заставки со звуком и меню каждого поколения. Изменено: Переключение эпох в одно нажатие прямо в консольном режиме (с кнопкой повтора заставки).",
+    "version_code": 31,
+    "version_name": "4.7.0",
+    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.7.0/levsha-4.7.0.apk",
+    "sha256": "f80c3072f59b09a9eac64c543e49fd5dc095c0f199bfe2402768fcee873b06a7",
+    "size": 3396777,
+    "changelog": "Добавлено: 5 полностью разных консольных систем PlayStation (PS1, PS2, PS3 XMB, PS4, PS5) — у каждой своё уникальное меню, навигация, фон и эффекты; Аутентичные многофазные заставки для каждого поколения (PS1 1995 → PS5 2020) и 20 фирменных звуков (свои стартовые мелодии и звуки нажатий для каждой консоли).",
     "updated": "2026-12-09",
     "history": [
+      {
+        "version_name": "4.7.0",
+        "version_code": 31,
+        "date": "2026-12-09",
+        "changelog": "Добавлено: 5 полностью разных консольных систем PlayStation (PS1, PS2, PS3 XMB, PS4, PS5) — у каждой своё уникальное меню, навигация, фон и эффекты; Аутентичные многофазные заставки для каждого поколения (PS1 1995 → PS5 2020) и 20 фирменных звуков (свои стартовые мелодии и звуки нажатий для каждой консоли).",
+        "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v4.7.0/levsha-4.7.0.apk",
+        "sha256": "f80c3072f59b09a9eac64c543e49fd5dc095c0f199bfe2402768fcee873b06a7",
+        "size": 3396777,
+        "changes": {
+          "added": [
+            "5 полностью разных консольных систем PlayStation (PS1, PS2, PS3 XMB, PS4, PS5) — у каждой своё уникальное меню, навигация, фон и эффекты",
+            "Аутентичные многофазные заставки для каждого поколения (PS1 1995 → PS5 2020) и 20 фирменных звуков (свои стартовые мелодии и звуки нажатий для каждой консоли)"
+          ]
+        },
+        "changes_en": {
+          "added": [
+            "5 completely distinct PlayStation-inspired console OS experiences (PS1 BIOS & Memory Card, PS2 7-Orbs & Crystal Browser, PS3 XMB Cross, PS4 Blue Flow, PS5 Full-Bleed Art & Activity Cards)",
+            "Authentic multi-phase startup intros for every generation plus 20 custom audio assets (distinct boot chimes and move/confirm/back UI SFX per console)"
+          ]
+        }
+      },
       {
         "version_name": "4.6.0",
         "version_code": 30,
@@ -2527,7 +2548,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1796840711,
+  "seq": 1796842412,
   "help": [
     {
       "title": "Установка на Android",
