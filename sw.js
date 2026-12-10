@@ -2,8 +2,10 @@
 // Игры (play/<игра>/): тяжёлые файлы (движок .wasm, данные .pck, .js) — в отдельном кэше «game-<игра>-<версия>»
 // по версии из каталога: второй запуск на iPhone не качает 10+ МБ заново, а новая версия берёт новые файлы целиком
 // (старые и новые части не смешиваются). Страница игры — всегда из сети и заодно освежает каталог.
-const CACHE = "lavka-v14";
+const CACHE = "lavka-v15";
 const GAME_FILE = /\/play\/([a-z0-9-]+)\/(index\.(wasm|pck|js)|index\.audio\.(position\.)?worklet\.js|[a-z_]+\.pck|music\/[a-z_]+\.ogg)$/;
+let catalogFresh = false;
+let catalogPending = null;
 
 /** Версия игры из сохранённого каталога (или null — тогда просто сеть). */
 async function gameVersion(id) {
@@ -14,10 +16,11 @@ async function gameVersion(id) {
 }
 
 async function gameFile(req, id) {
+  if (!catalogFresh) await refreshCatalog();
   const v = await gameVersion(id);
   if (!v) return fetch(req);
-  // «-b2»: 18.10 каталог 3.0.0 вышел раньше файлов игры — кэш мог взять файлы 2.2.0 под именем 3.0.0; новое имя — всё заново
-  const name = `game-${id}-${v}-b2`, c = await caches.open(name);
+  // «-b3»: обновляем каталог до чтения файлов игры, чтобы новый index.html никогда не смешивался со старым .pck/.wasm
+  const name = `game-${id}-${v}-b3`, c = await caches.open(name);
   const hit = await c.match(req, { ignoreSearch: true });
   if (hit) return hit;
   const resp = await fetch(req);
@@ -30,8 +33,14 @@ async function gameFile(req, id) {
 }
 
 function refreshCatalog() {
-  return fetch(new Request("catalog.json", { cache: "no-cache" })).then(r => { if (r.ok) return caches.open(CACHE).then(c => c.put("catalog.json", r)); })
-    .catch(() => {});
+  if (catalogPending) return catalogPending;
+  catalogPending = fetch(new Request("catalog.json", { cache: "no-cache" })).then(r => {
+    if (r.ok) {
+      catalogFresh = true;
+      return caches.open(CACHE).then(c => c.put("catalog.json", r));
+    }
+  }).catch(() => {}).finally(() => { catalogPending = null; });
+  return catalogPending;
 }
 const SHELL = ["./", "index.html", "app.html", "install.html", "roadmap.html", "privacy.html", "join.html", "me.html", "help.html", "people.html", "ideas.html",
   "assets/site.css", "assets/site.js", "assets/lavka.css", "assets/lavka.js", "assets/ideas.js", "assets/qr.js", "assets/accounts.js", "assets/apppage.js", "assets/look.js", "assets/look.json",

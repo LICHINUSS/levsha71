@@ -72,19 +72,20 @@ body { color: white; background-color: #1a6ae0; overflow: hidden; touch-action: 
 
 		<script src="index.js"></script>
 		<script>
-// 3.0.2: экран с плотностью ×3 (iPhone) рисуем как ×2 — буферы кадра в 2,25 раза меньше; на глаз почти не видно,
-// а память у вкладки на iPhone ограничена (~300–500 МБ), и Safari молча перезагружает тяжёлую страницу.
+// 3.12: на iPhone/iPad память вкладки Safari строго ограничена (~300–450 МБ), поэтому ограничиваем плотность
+// до ×1,5 (в бережном режиме ×1,0) — буферы кадра в 4 раза легче, чем на ×3 Retina; на ПК/Android — до ×2 (×1,5).
 (function () {
 	const real = window.devicePixelRatio || 1;
-	// игра уже закрывалась сама (её память кончилась) — ещё бережнее: ×1,5 (ставит игра, scripts/game.gd)
+	const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
+		|| (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 	let low = false;
 	try { low = localStorage.getItem('bt_lowmem') === '1'; } catch (e) { /* без хранилища */ }
-	const cap = low ? 1.5 : 2;
+	const cap = isIOS ? (low ? 1.0 : 1.5) : (low ? 1.5 : 2);
 	if (real > cap) {
 		try { Object.defineProperty(window, 'devicePixelRatio', { get: () => cap, configurable: true }); } catch (e) { /* как есть */ }
 	}
 }());
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5283376,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5359444,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -177,6 +178,13 @@ const engine = new Engine(GODOT_CONFIG);
 		} else {
 			setStatusNotice(E.fail);
 		}
+		if (!statusNotice.querySelector('button')) {
+			const b = document.createElement('button');
+			b.textContent = E.again;
+			b.style.cssText = 'display:block;margin:14px auto 0;font:800 17px Arial,sans-serif;padding:10px 24px;border:0;border-radius:10px;background:#f2cd37;color:#1b2a34;cursor:pointer';
+			b.onclick = function () { location.reload(); };
+			statusNotice.appendChild(b);
+		}
 		setStatusMode('notice');
 		document.getElementById('bt-hint').style.display = 'none';   // «первый запуск…» тут только путает
 		initializing = false;
@@ -233,15 +241,25 @@ const engine = new Engine(GODOT_CONFIG);
 	} else {
 		setStatusMode('progress');
 		setProgress(0);
-		engine.startGame({
-			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					setProgress(Math.min(1, current / total));
+		function boot(attempt) {
+			engine.startGame({
+				'onProgress': function (current, total) {
+					if (current > 0 && total > 0) {
+						setProgress(Math.min(1, current / total));
+					}
+				},
+			}).then(() => {
+				setStatusMode('hidden');
+			}, (err) => {
+				// временный обрыв сети при загрузке .pck/.wasm — пробуем ещё раз автоматически
+				if (attempt < 1 && /fetch|network|load|aborted|failed/i.test(String(err && err.message || err))) {
+					setTimeout(() => boot(attempt + 1), 1500);
+					return;
 				}
-			},
-		}).then(() => {
-			setStatusMode('hidden');
-		}, displayFailureNotice);
+				displayFailureNotice(err);
+			});
+		}
+		boot(0);
 	}
 }());
 		</script>
