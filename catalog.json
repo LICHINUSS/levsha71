@@ -938,12 +938,12 @@
       "category": "games",
       "tagline": "Защити башню из кирпичиков от волн врагов",
       "description": "3D-мир из деталей-кирпичиков. Герой стреляет туда, где ваш палец, враги разваливаются на детали. Карты улучшений после каждой волны, этажи башни, вызовы, боссы, бесконечный режим и мастерская чертежей.",
-      "version_code": 32,
-      "version_name": "3.11.0",
+      "version_code": 33,
+      "version_name": "3.12.0",
       "min_sdk": 24,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/brick-tower-v3.11.0/brick-tower-3.11.0.apk",
-      "sha256": "ffaa4a7520d42534ee8109aea3738211928821b27de359d96f1d1d653e64e44c",
-      "size": 71829145,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/brick-tower-v3.12.0/brick-tower-3.12.0.apk",
+      "sha256": "265e1bade3588615ab9f8bc385f3b6e6c2739f2b95425818d17f4ab5abedce83",
+      "size": 71909845,
       "icon": "apps/brick-tower/icon.png",
       "screenshots": [
         "apps/brick-tower/shot1.jpg",
@@ -951,12 +951,53 @@
         "apps/brick-tower/shot3.jpg",
         "apps/brick-tower/shot4.jpg"
       ],
-      "changelog": "Добавлено: Новый шрифт интерфейса — округлый и жирный, хорошо читается на телефоне (Rubik, свободная лицензия OFL). Изменено: Кнопки стали выпуклыми «пластмассовыми»: белые буквы с обводкой, блик, толстая кромка и тень, круглые шипы сверху; Окна — тёплые кремовые, с толстой рамкой и тенью; заголовки крупные, с обводкой; «Победа!» — золотыми буквами; Полоски здоровья башни и босса — скруглённые, с рамкой; Портреты врагов в Бестиарии перерисованы под новые фигурки.",
+      "changelog": "Добавлено: Фигурки из кирпичиков для 9 оставшихся врагов и боссов (танк, летун, невидимка, призрак, болотник, снеговик, йети, леший, уголёк) и обновлённые портреты в Бестиарии; Ещё 12 находок, 2 набора («Гроза» и «Подрывник») и 4 стихийные реакции («Перегрузка», «Разряд льда», «Ржавчина», «Кипение»); Режимы камеры в настройках: «Классика», «Крупнее» и «От башни» (вид через плечо); Ежедневные награды и 7-дневная серия входов + еженедельные события мастерской (кнопка-подарок в главном меню); Карта «Замок» теперь доступна и в Бесконечном режиме (после Пролога). Исправлено: Стабильность браузерной версии на iPhone и ПК: тени и буфер экрана в 4 раза легче по памяти, чистый кэш обновлений и автоповтор при обрыве загрузки; Автоматическая синхронизация облачных сохранений между устройствами при запуске и сворачивании игры. Изменено: Подкручен баланс поздних краёв (Зима, Замок, Вулкан), подмоги в походе и карт Арены (щиты, подрывники, подмога «Вдвоём»).",
       "status": "ready",
       "developer": "Мастерская Левши",
       "added": "2026-10-10",
-      "updated": "2026-10-26",
+      "updated": "2026-12-10",
       "history": [
+        {
+          "version_name": "3.12.0",
+          "version_code": 33,
+          "date": "2026-12-10",
+          "changelog": "Добавлено: Фигурки из кирпичиков для 9 оставшихся врагов и боссов (танк, летун, невидимка, призрак, болотник, снеговик, йети, леший, уголёк) и обновлённые портреты в Бестиарии; Ещё 12 находок, 2 набора («Гроза» и «Подрывник») и 4 стихийные реакции («Перегрузка», «Разряд льда», «Ржавчина», «Кипение»); Режимы камеры в настройках: «Классика», «Крупнее» и «От башни» (вид через плечо); Ежедневные награды и 7-дневная серия входов + еженедельные события мастерской (кнопка-подарок в главном меню); Карта «Замок» теперь доступна и в Бесконечном режиме (после Пролога). Исправлено: Стабильность браузерной версии на iPhone и ПК: тени и буфер экрана в 4 раза легче по памяти, чистый кэш обновлений и автоповтор при обрыве загрузки; Автоматическая синхронизация облачных сохранений между устройствами при запуске и сворачивании игры. Изменено: Подкручен баланс поздних краёв (Зима, Замок, Вулкан), подмоги в походе и карт Арены (щиты, подрывники, подмога «Вдвоём»).",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/brick-tower-v3.12.0/brick-tower-3.12.0.apk",
+          "sha256": "265e1bade3588615ab9f8bc385f3b6e6c2739f2b95425818d17f4ab5abedce83",
+          "size": 71909845,
+          "changes": {
+            "added": [
+              "Фигурки из кирпичиков для 9 оставшихся врагов и боссов (танк, летун, невидимка, призрак, болотник, снеговик, йети, леший, уголёк) и обновлённые портреты в Бестиарии",
+              "Ещё 12 находок, 2 набора («Гроза» и «Подрывник») и 4 стихийные реакции («Перегрузка», «Разряд льда», «Ржавчина», «Кипение»)",
+              "Режимы камеры в настройках: «Классика», «Крупнее» и «От башни» (вид через плечо)",
+              "Ежедневные награды и 7-дневная серия входов + еженедельные события мастерской (кнопка-подарок в главном меню)",
+              "Карта «Замок» теперь доступна и в Бесконечном режиме (после Пролога)"
+            ],
+            "fixed": [
+              "Стабильность браузерной версии на iPhone и ПК: тени и буфер экрана в 4 раза легче по памяти, чистый кэш обновлений и автоповтор при обрыве загрузки",
+              "Автоматическая синхронизация облачных сохранений между устройствами при запуске и сворачивании игры"
+            ],
+            "changed": [
+              "Подкручен баланс поздних краёв (Зима, Замок, Вулкан), подмоги в походе и карт Арены (щиты, подрывники, подмога «Вдвоём»)"
+            ]
+          },
+          "changes_en": {
+            "added": [
+              "Brick-built minifigures for 9 more enemies and bosses (Tank, Flyer, Ghost, Wraith, Bog, Snowman, Yeti, Leshy, Ember) plus refreshed Bestiary portraits",
+              "12 new finds, 2 new sets (Thunderstorm & Demolition), and 4 new elemental reactions (Overload, Frost Shock, Rust, Scalding Steam)",
+              "Selectable camera modes in Settings: Classic, Close-Up, and Tower View (over the shoulder)",
+              "Daily login rewards with 7-day streaks and weekly workshop events (gift button in the main menu)",
+              "Castle map is now playable in Endless mode (unlocks after the Prologue)"
+            ],
+            "fixed": [
+              "Web stability on iPhone and PC: 4x lighter shadow/screen memory on iOS, version-safe update cache, and automatic download retry",
+              "Automatic cross-device cloud save sync on launch and app pause"
+            ],
+            "changed": [
+              "Tuned late-region Journey balance (Winter, Castle, Volcano), stronger Journey backup, and Arena card & co-op balance"
+            ]
+          }
+        },
         {
           "version_name": "3.11.0",
           "version_code": 32,
@@ -2437,32 +2478,10 @@
   "roadmap": [
     {
       "status": "soon",
-      "title": "Доделки волн 2–4: фигурки остальных врагов, больше находок и реакций, режимы камеры",
-      "title_en": "Waves 2–4 follow-ups: brick figures for the other enemies, more finds and reactions, camera modes"
-    },
-    {
-      "status": "soon",
-      "title": "Подкрутка баланса по вашим боям и походам: подмога, арена, поздние края",
-      "title_en": "Balance tuning from your battles and journeys: backup, arena, late lands"
-    },
-    {
-      "status": "idea",
       "title": "Новая игра: пиксельный файтинг на мечах",
       "title_en": "New game: a pixel sword-fighting game",
-      "note": "идея игрока",
-      "note_en": "a player's idea"
-    },
-    {
-      "status": "idea",
-      "title": "Ежедневные награды и серии, недельные события",
-      "title_en": "Daily rewards and streaks, weekly events",
-      "note": "мастер решает, делать ли",
-      "note_en": "the master is deciding"
-    },
-    {
-      "status": "idea",
-      "title": "Карта «Кирпичной башни» «Замок»",
-      "title_en": "A “Castle” map for Brick Tower"
+      "note": "идея игрока — делаем следующей",
+      "note_en": "a player's idea — up next"
     },
     {
       "status": "done",
@@ -2501,11 +2520,39 @@
     },
     {
       "status": "done",
+      "title": "Доделки волн 2–4: фигурки остальных врагов, больше находок и реакций, режимы камеры",
+      "title_en": "Waves 2–4 follow-ups: brick figures for the other enemies, more finds and reactions, camera modes",
+      "note": "Кирпичная башня 3.12.0",
+      "note_en": "Brick Tower 3.12.0"
+    },
+    {
+      "status": "done",
+      "title": "Подкрутка баланса по вашим боям и походам: подмога, арена, поздние края",
+      "title_en": "Balance tuning from your battles and journeys: backup, arena, late lands",
+      "note": "Кирпичная башня 3.12.0",
+      "note_en": "Brick Tower 3.12.0"
+    },
+    {
+      "status": "done",
       "idea": 5,
       "title": "Новая игра: куй оружие для своих бойцов — они идут на врагов и боссов",
       "title_en": "New game: forge weapons for your fighters, who march on enemies and bosses",
       "note": "Jacksmith (раздел «Порты»)",
       "note_en": "Jacksmith (Ports section)"
+    },
+    {
+      "status": "done",
+      "title": "Ежедневные награды и серии, недельные события",
+      "title_en": "Daily rewards and streaks, weekly events",
+      "note": "Кирпичная башня 3.12.0",
+      "note_en": "Brick Tower 3.12.0"
+    },
+    {
+      "status": "done",
+      "title": "Карта «Кирпичной башни» «Замок»",
+      "title_en": "A “Castle” map for Brick Tower",
+      "note": "Кирпичная башня 3.10–3.12",
+      "note_en": "Brick Tower 3.10–3.12"
     },
     {
       "status": "done",
@@ -2776,7 +2823,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1796929386,
+  "seq": 1796932513,
   "help": [
     {
       "title": "Установка на Android",
