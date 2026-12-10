@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
@@ -2240,18 +2240,18 @@
       "name": "Jacksmith",
       "name_en": "Jacksmith",
       "category": "ports",
-      "tagline": "Кузнечный симулятор и тактика от Flipline Studios — порт для Android 8.0+",
-      "tagline_en": "Blacksmithing & tactics game by Flipline Studios — Android 8.0+ port",
-      "description": "Культовый кузнечный симулятор от создателей Papa's! Вы — осёл-кузнец Джекмит: плавьте руду, лейте мечи, луки, топоры и щиты, идеально подбирайте детали и вооружайте отряд воинов перед походом. Работает даже без интернета, а с интернетом сама сохраняет прогресс в облаке и считает время в вашем профиле.",
-      "description_en": "The beloved blacksmithing and strategy classic! Play as Jacksmith the donkey: smelt ores, pour swords, bows, axes, and shields, assemble parts with precision, and equip warriors before battle. Works completely offline, while automatically backing up saves and tracking playtime in your Lavka profile when online.",
-      "dev_notes": "Порт Flash-игры Jacksmith (Flipline Studios, 2012) через встроенный Ruffle WebView для Android 8.0+ (minSdk 26, targetSdk 35). Оптимизированный ambient-фон 4:3 (7 Гц, полная остановка в 4:3), дебаунс облачных сохранений, кольцо касания с отсечением случайных касаний, тактильный отклик, быстрая кнопка звука и защита от случайного выхода. Проверено на Samsung Galaxy S25 Ultra (ARM64).",
-      "dev_notes_en": "Android 8.0+ port (minSdk 26, targetSdk 35) of Flipline Studios' 2012 Flash game powered by self-hosted Ruffle in WebView. Features optimized 7 Hz ambient framing (halted in 4:3), debounced cloud sync, touch reticle with palm rejection, haptic feedback, quick mute toggle, and double-back exit guard. Verified on Samsung Galaxy S25 Ultra (ARM64).",
-      "version_code": 5,
-      "version_name": "1.0.0-rc.5",
+      "tagline": "Кузнечный симулятор и тактика от Flipline Studios — полностью на русском языке",
+      "tagline_en": "Blacksmithing & tactics game by Flipline Studios — full Russian localization for Android 8.0+",
+      "description": "Культовый кузнечный симулятор от создателей Papa's теперь полностью на русском языке! Вы — осёл-кузнец Джекмит: плавьте руду, лейте мечи, луки, топоры и щиты, идеально подбирайте детали и вооружайте отряд воинов перед походом. Работает даже без интернета, а с интернетом сама сохраняет прогресс в облаке и считает время в вашем профиле.",
+      "description_en": "The beloved blacksmithing and strategy classic, now fully localized into Russian! Play as Jacksmith the donkey: smelt ores, pour swords, bows, axes, and shields, assemble parts with precision, and equip warriors before battle. Works completely offline, while automatically backing up saves and tracking playtime in your Lavka profile when online.",
+      "dev_notes": "Порт Flash-игры Jacksmith (Flipline Studios, 2012) через встроенный Ruffle WebView для Android 8.0+ (minSdk 26, targetSdk 35). Полная русская локализация: вшиты векторные кириллические шрифты во все 20 шрифтовых тегов SWF (включая сказочный Kurale, комиксный BalsamiqSans и RussoOne), переведены все 378 статических надписей, 38 динамических полей и 549 строк кода (сюжет, обучение, книга помощи, 80 значков, 137 врагов, ~70 эпических чертежей, звания, пушечные ядра и поддержка кириллицы при вводе имени). Все старые сохранения полностью совместимы.",
+      "dev_notes_en": "Android 8.0+ port (minSdk 26, targetSdk 35) of Flipline Studios' 2012 Flash game powered by self-hosted Ruffle in WebView. Full Russian localization with vector Cyrillic glyphs injected into all 20 SWF DefineFont3 tags (Kurale, BalsamiqSans-Bold, RussoOne, Arial family), 378 DefineText tags, 38 DefineEditText fields, and 549 DoABC strings (story, tutorials, Help book, 80 badges, 137 enemies, ~70 epic weapon designs, ranks, cannonballs, and Cyrillic player names). 100% compatible with existing saves.",
+      "version_code": 6,
+      "version_name": "1.0.0-rc.6",
       "min_sdk": 26,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/jacksmith-v1.0.0-rc.5/jacksmith-1.0.0-rc.5.apk",
-      "sha256": "83ccadf6f40fb98b77caeb49ffc6dad68f33d8a57733272ff4220b962ca90849",
-      "size": 17414777,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/jacksmith-v1.0.0-rc.6/jacksmith-1.0.0-rc.6.apk",
+      "sha256": "e719e7bcc45409011913d4dfbdef5f12026100044a9cc446f6a2ffc4578b55fe",
+      "size": 17640057,
       "icon": "apps/jacksmith/icon.png",
       "screenshots": [
         "apps/jacksmith/shot1.png",
@@ -2259,12 +2259,41 @@
         "apps/jacksmith/shot3.png",
         "apps/jacksmith/shot4.png"
       ],
-      "changelog": "Добавлено: Светящееся золотое кольцо под пальцем и мягкий виброотклик при ковке, заливке и сборке оружия; Быстрая кнопка включения и выключения звука в углу экрана, автоприглушение верхних кнопок во время игры и защита от случайного выхода по кнопке «Назад»; Новый экран запуска кузницы вместо технического текста. Изменено: Значительно снижена нагрузка бокового фона на графику и батарею (в режиме 4:3 он полностью отключается), убраны микрофризы при автосохранениях и экран больше не гаснет во время длинных волн боя. Исправлено: Случайные касания ладонью больше не сбивают ковку и литьё.",
+      "changelog": "Добавлено: Полная русская локализация всей игры — меню, сюжетная книга, обучение в кузнице, книга «Помощь», все 80 значков, 137 врагов и боссов, около 70 эпических чертежей оружия, металлы, звания кузнеца и описания пушечных ядер; Фирменные русские шрифты, подобранные в стиле оригинала (сказочный для истории, комиксный для подсказок и чёткие заголовки кнопок), и поддержка русских букв при вводе имени игрока. Изменено: Все ваши прежние сохранения полностью сохраняются и продолжают работать на русском языке.",
       "status": "ready",
       "developer": "Мастерская Левши (оригинал: Flipline Studios)",
       "added": "2026-12-08",
-      "updated": "2026-12-09",
+      "updated": "2026-12-10",
       "history": [
+        {
+          "version_name": "1.0.0-rc.6",
+          "version_code": 6,
+          "date": "2026-12-10",
+          "changelog": "Добавлено: Полная русская локализация всей игры — меню, сюжетная книга, обучение в кузнице, книга «Помощь», все 80 значков, 137 врагов и боссов, около 70 эпических чертежей оружия, металлы, звания кузнеца и описания пушечных ядер; Фирменные русские шрифты, подобранные в стиле оригинала (сказочный для истории, комиксный для подсказок и чёткие заголовки кнопок), и поддержка русских букв при вводе имени игрока. Изменено: Все ваши прежние сохранения полностью сохраняются и продолжают работать на русском языке.",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/jacksmith-v1.0.0-rc.6/jacksmith-1.0.0-rc.6.apk",
+          "sha256": "e719e7bcc45409011913d4dfbdef5f12026100044a9cc446f6a2ffc4578b55fe",
+          "size": 17640057,
+          "changes": {
+            "added": [
+              "Полная русская локализация всей игры: меню, сюжетная книга, обучение в кузнице, книга «Помощь», все 80 значков, 137 врагов и боссов, около 70 эпических чертежей оружия, металлы, звания кузнеца и описания пушечных ядер",
+              "Фирменные русские шрифты, подобранные в стиле оригинала (сказочный для истории, комиксный для подсказок и чёткие заголовки кнопок)",
+              "Поддержка русских букв при вводе имени игрока в слоте сохранения"
+            ],
+            "changed": [
+              "Все прежние сохранения полностью совместимы и продолжают работать уже на русском языке"
+            ]
+          },
+          "changes_en": {
+            "added": [
+              "Complete Russian localization of the entire game: menus, storybook intro/outro, forge tutorials, Help book, all 80 badges, 137 enemies & bosses, ~70 epic weapon designs, metals, blacksmith ranks, and cannonballs",
+              "Style-matched vector Russian fonts (storybook calligraphy, comic speech bubbles, and bold UI headings) with automatic layout fitting",
+              "Cyrillic character support when entering your player name"
+            ],
+            "changed": [
+              "100% compatible with existing local and cloud save slots"
+            ]
+          }
+        },
         {
           "version_name": "1.0.0-rc.5",
           "version_code": 5,
@@ -2726,7 +2755,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1796848540,
+  "seq": 1796906581,
   "help": [
     {
       "title": "Установка на Android",
