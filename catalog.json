@@ -2366,12 +2366,12 @@
       "description_en": "The beloved blacksmithing and strategy classic, now fully localized into Russian! Play as Jacksmith the donkey: smelt ores, pour swords, bows, axes, and shields, assemble parts with precision, and equip warriors before battle. Works completely offline, while automatically backing up saves and tracking playtime in your Lavka profile when online.",
       "dev_notes": "Порт Flash-игры Jacksmith (Flipline Studios, 2012) через встроенный Ruffle WebView для Android 8.0+ (minSdk 26, targetSdk 35). Полная русская локализация: вшиты векторные кириллические шрифты во все 20 шрифтовых тегов SWF (включая сказочный Kurale, комиксный BalsamiqSans и RussoOne), переведены все 378 статических надписей, 38 динамических полей и 549 строк кода (сюжет, обучение, книга помощи, 80 значков, 137 врагов, ~70 эпических чертежей, звания, пушечные ядра и поддержка кириллицы при вводе имени). Все старые сохранения полностью совместимы.",
       "dev_notes_en": "Android 8.0+ port (minSdk 26, targetSdk 35) of Flipline Studios' 2012 Flash game powered by self-hosted Ruffle in WebView. Full Russian localization with vector Cyrillic glyphs injected into all 20 SWF DefineFont3 tags (Kurale, BalsamiqSans-Bold, RussoOne, Arial family), 378 DefineText tags, 38 DefineEditText fields, and 549 DoABC strings (story, tutorials, Help book, 80 badges, 137 enemies, ~70 epic weapon designs, ranks, cannonballs, and Cyrillic player names). 100% compatible with existing saves.",
-      "version_code": 7,
-      "version_name": "1.0.0-rc.7",
+      "version_code": 8,
+      "version_name": "1.1.0",
       "min_sdk": 26,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/jacksmith-v1.0.0-rc.7/jacksmith-1.0.0-rc.7.apk",
-      "sha256": "dec1c99748ae907decabdb2350b1b897bc888d1afea2aed7a6f3b1d1238df711",
-      "size": 17640057,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/jacksmith-v1.1.0/jacksmith-1.1.0.apk",
+      "sha256": "1acc7d7fac0189944c5b5235a185552e585ac7e12698080c9bb359ec8ca8ebf7",
+      "size": 17762738,
       "icon": "apps/jacksmith/icon.png",
       "screenshots": [
         "apps/jacksmith/shot1.png",
@@ -2379,12 +2379,43 @@
         "apps/jacksmith/shot3.png",
         "apps/jacksmith/shot4.png"
       ],
-      "changelog": "Исправлено: Ложное срабатывание таймера запуска через 60 секунд после входа в игру, из-за которого на быстрых телефонах игра могла закрываться с ошибкой «Не удалось открыть локальный Flash-файл» во время вступительной заставки; Возможное залипание касания, если увести палец за край игрового поля на боковой фон.",
+      "changelog": "Улучшено: Повышена чёткость векторной графики, оптимизирована фоновая подсветка и переработана верхняя панель «Лавки» в компактный 2-строчный вид — плашки больше не залезают на экран игры; Добавлено: 3 режима экрана (ПОЛЯ / ШИРОК. / 4:3), улучшенная HD-иконка 512×512 и версия для браузера и iPhone на сайте.",
       "status": "ready",
       "developer": "Мастерская Левши (оригинал: Flipline Studios)",
       "added": "2026-12-08",
-      "updated": "2026-12-10",
+      "updated": "2026-12-12",
       "history": [
+        {
+          "version_name": "1.1.0",
+          "version_code": 8,
+          "date": "2026-12-12",
+          "changelog": "Улучшено: Повышена чёткость векторной графики, оптимизирована фоновая подсветка и переработана верхняя панель «Лавки» в компактный 2-строчный вид — плашки больше не залезают на экран игры; Добавлено: 3 режима экрана (ПОЛЯ / ШИРОК. / 4:3), улучшенная HD-иконка 512×512 и версия для браузера и iPhone на сайте.",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/jacksmith-v1.1.0/jacksmith-1.1.0.apk",
+          "sha256": "1acc7d7fac0189944c5b5235a185552e585ac7e12698080c9bb359ec8ca8ebf7",
+          "size": 17762738,
+          "changes": {
+            "added": [
+              "3 режима экрана (ПОЛЯ / ШИРОК. / 4:3) и более высокая чёткость векторной графики",
+              "Версия для браузера на ПК и iPhone прямо на сайте «Лавки Левши»"
+            ],
+            "changed": [
+              "Верхняя плашка профиля и настроек переведена в компактный 2-строчный вид строго в правом поле (не налазит на игру)",
+              "Оптимизирована боковая подсветка для меньшего нагрева и экономии заряда",
+              "Улучшена оригинальная иконка игры до чёткого HD 512×512"
+            ]
+          },
+          "changes_en": {
+            "added": [
+              "3 display modes (Fields / Wide / 4:3) and crisp high-quality vector rendering",
+              "Browser & iPhone playable version right on the Lavka Levshi website"
+            ],
+            "changed": [
+              "Compact 2-row top-right Lavka bar stays strictly inside the right margin with zero game overlap",
+              "Optimized ambient sidebars for lower GPU and battery usage",
+              "Upgraded original game icon to sharp 512x512 HD"
+            ]
+          }
+        },
         {
           "version_name": "1.0.0-rc.7",
           "version_code": 7,
@@ -2550,7 +2581,8 @@
             ]
           }
         }
-      ]
+      ],
+      "web": "play/jacksmith/"
     },
     {
       "id": "superfighters",
@@ -2564,12 +2596,12 @@
       "description_en": "The cult pixel action-fighter with gunfights, melee combos, bullet time, grenades, and destructible arenas — now on Android with full Russian localization! Play solo against bots (VS Mode, Stage Mode, Survival), 2 players on one screen, with Bluetooth gamepads, or online with a friend via a 4-digit room code. Works offline and syncs saves & playtime with your Lavka profile.",
       "dev_notes": "Порт оригинальной Flash-игры Superfighters v1.3 (MythoLogic Interactive) для Android 8.0+ (minSdk 26, targetSdk 35) на базе встроенного Ruffle 0.8.0 (wgpu-webgl). Полная русская локализация SWF (14 шрифтов DefineFont3 с PixelifySans, 123 DefineText и 60 пиксельных битмапов меню, оружия и баннеров). Сенсорный 8-направленный геймпад с мультитачем, кнопкой быстрого спринта, режимом 2P на одном экране и поддержкой 1–2 Bluetooth-геймпадов. Онлайн-мультиплеер по 4-значному коду комнаты через Supabase Realtime + WebRTC (живой стрим видео/звука 30 FPS + DataChannel управления Игрока 2). Проверено на Samsung Galaxy S25 Ultra.",
       "dev_notes_en": "Android 8.0+ port (minSdk 26, targetSdk 35) of the original Flash game Superfighters v1.3 (MythoLogic Interactive) powered by self-hosted Ruffle 0.8.0 (wgpu-webgl). Full Russian SWF localization (14 DefineFont3 tags with PixelifySans, 123 DefineText tags, 60 pixel-art UI/weapon/banner bitmaps). Multi-touch 8-way gamepad with sprint helper, local 2P split layout, and 1–2 Bluetooth gamepads. Online 2-player rooms by 4-digit code via Supabase Realtime + WebRTC (30 FPS live video/audio stream + low-latency P2 DataChannel). Verified on Samsung Galaxy S25 Ultra.",
-      "version_code": 1,
-      "version_name": "1.0.0",
+      "version_code": 2,
+      "version_name": "1.1.0",
       "min_sdk": 26,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/superfighters-v1.0.0/superfighters-1.0.0.apk",
-      "sha256": "c2c0c1b15ffd02518d3690bcc5394634254bb80a16036c200aaa4c25c5257952",
-      "size": 13649983,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/superfighters-v1.1.0/superfighters-1.1.0.apk",
+      "sha256": "e92ce75bede9cfc60ece65a19b5464815cee82c89cd0fc462ebf5492605635fb",
+      "size": 13801535,
       "icon": "apps/superfighters/icon.png",
       "screenshots": [
         "apps/superfighters/shot1.png",
@@ -2577,12 +2609,49 @@
         "apps/superfighters/shot3.png",
         "apps/superfighters/shot4.png"
       ],
-      "changelog": "Добавлено: Первый официальный релиз порта Superfighters 1.0.0 на Android — полная русская локализация, экранный геймпад (1 игрок и 2 игрока на одном экране), поддержка Bluetooth-геймпадов, онлайн-мультиплеер по 4-значному коду комнаты, облачные сохранения и учёт времени в «Лавке Левши».",
+      "changelog": "Изменено: Полностью переработанные тактические кнопки управления в стиле игры (отдельная кнопка ПРЫЖОК, прицеливание движением по кнопкам ОГОНЬ и ГРАНАТА, авто-спринт на стике, свободное перетаскивание кнопок, настройка вибрации) — кнопки и плашки строго в боковых полях и не налазят на игру; Добавлено: 3 режима экрана (ПОЛЯ / ШИРОК. / 4:3), резервный TURN-сервер для онлайна через любой мобильный интернет, чёткая HD-иконка и версия для браузера и iPhone на сайте «Лавки Левши».",
       "status": "ready",
       "developer": "Мастерская Левши (оригинал: MythoLogic Interactive)",
       "added": "2026-12-12",
       "updated": "2026-12-12",
       "history": [
+        {
+          "version_name": "1.1.0",
+          "version_code": 2,
+          "date": "2026-12-12",
+          "changelog": "Изменено: Полностью переработанные тактические кнопки управления в стиле игры (отдельная кнопка ПРЫЖОК, прицеливание движением по кнопкам ОГОНЬ и ГРАНАТА, авто-спринт на стике, свободное перетаскивание кнопок, настройка вибрации) — кнопки и плашки строго в боковых полях и не налазят на игру; Добавлено: 3 режима экрана (ПОЛЯ / ШИРОК. / 4:3), резервный TURN-сервер для онлайна через любой мобильный интернет, чёткая HD-иконка и версия для браузера и iPhone на сайте «Лавки Левши».",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/superfighters-v1.1.0/superfighters-1.1.0.apk",
+          "sha256": "e92ce75bede9cfc60ece65a19b5464815cee82c89cd0fc462ebf5492605635fb",
+          "size": 13801535,
+          "changes": {
+            "added": [
+              "Отдельная кнопка ПРЫЖОК справа и прицеливание сдвигом пальца прямо на кнопках ОГОНЬ и ГРАНАТА",
+              "Выбор схемы слева: стик с авто-спринтом по краю или раздельные кнопки ◀ ▼ ▶",
+              "Свободное перетаскивание кнопок по экрану, настройка вибрации и опция «Поля под кнопки»",
+              "3 режима экрана (ПОЛЯ / ШИРОК. / 4:3) и резкое пиксельное масштабирование",
+              "Резервные TURN-серверы для стабильного онлайна через мобильный интернет",
+              "Версия для браузера и iPhone прямо на сайте «Лавки Левши»"
+            ],
+            "changed": [
+              "Новый тактический стиль кнопок с чёткими иконками — кнопки и плашки больше не налазят на игру",
+              "Обновлена иконка приложения до чёткой HD-версии без пиксельной каши"
+            ]
+          },
+          "changes_en": {
+            "added": [
+              "Dedicated JUMP button on the right and slide-to-aim directly on SHOOT and GRENADE buttons",
+              "Choice of auto-sprint stick or discrete arrow keys on the left",
+              "Drag-and-drop button layout editor, vibration intensity setting, and reserved button margins",
+              "3 display modes (Fields / Wide / 4:3) with crisp pixel scaling",
+              "TURN relay servers for reliable online rooms over mobile networks",
+              "Browser & iPhone playable version right on the Lavka Levshi website"
+            ],
+            "changed": [
+              "Redesigned tactical arcade controls that stay strictly inside side margins without overlapping the arena",
+              "Upgraded app icon to crisp 512x512 HD artwork"
+            ]
+          }
+        },
         {
           "version_name": "1.0.0",
           "version_code": 1,
@@ -2612,7 +2681,8 @@
             ]
           }
         }
-      ]
+      ],
+      "web": "play/superfighters/"
     }
   ],
   "featured": "brick-tower",
@@ -2971,7 +3041,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1797036638,
+  "seq": 1797105174,
   "help": [
     {
       "title": "Установка на Android",

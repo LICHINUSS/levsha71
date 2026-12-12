@@ -1,0 +1,181 @@
+"use strict";
+
+const stage = document.querySelector("#stage");
+const status = document.querySelector("#status");
+const config = window.flashOfflineConfig;
+let api;
+let playerEl;
+let activityActive = window.flashOfflineForeground === true;
+let loaded = false;
+let playing = false;
+let muted = false;
+let guestSuspended = false;
+let startupTimer;
+let startupReady = false;
+let startupFailed = false;
+
+function applyMute() {
+  if (!api) return;
+  try {
+    api.volume = (muted || guestSuspended) ? 0 : 1;
+  } catch (_) {}
+  const rvid = document.querySelector("#remote-video");
+  if (rvid) rvid.muted = muted;
+}
+
+window.flashSetMuted = (nextMuted) => {
+  muted = Boolean(nextMuted);
+  applyMute();
+};
+
+window.sfSetGuestStreamMode = (active) => {
+  guestSuspended = Boolean(active);
+  syncPlayback();
+  applyMute();
+};
+
+window.sfFocusPlayer = () => {
+  if (!playerEl) return;
+  try {
+    playerEl.focus({ preventScroll: true });
+    const c = playerEl.shadowRoot?.querySelector("canvas");
+    if (c && typeof c.focus === "function") c.focus({ preventScroll: true });
+  } catch (_) {}
+};
+
+function syncStartupWatchdog(active) {
+  if (!active || startupReady || loaded || startupFailed) {
+    window.clearTimeout(startupTimer);
+    startupTimer = undefined;
+  } else if (startupTimer === undefined) {
+    startupTimer = window.setTimeout(() => {
+      startupTimer = undefined;
+      if (!startupReady && !loaded && !startupFailed
+          && activityActive && document.visibilityState === "visible") {
+        showFailure(new Error("Flash startup timed out"));
+      }
+    }, 60000);
+  }
+}
+
+function syncPlayback() {
+  const shouldPlay = activityActive && document.visibilityState === "visible" && !guestSuspended;
+  syncStartupWatchdog(shouldPlay);
+  if (!loaded) return;
+  if (playing === shouldPlay) return;
+  playing = shouldPlay;
+  try {
+    if (playing) {
+      api.resume();
+      applyMute();
+    } else {
+      api.suspend();
+    }
+  } catch (_) {}
+  console.info("[offline-player] playback " + (playing ? "running" : "paused"));
+}
+
+window.flashOfflineActive = (active) => {
+  activityActive = Boolean(active);
+  syncPlayback();
+};
+
+document.addEventListener("visibilitychange", syncPlayback);
+stage.addEventListener("contextmenu", (event) => event.preventDefault());
+
+function clickPreloaderPlay() {
+  try {
+    const c = window.__sfFindCanvas?.() || playerEl;
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    if (r.width <= 0 || r.height <= 0) return;
+    // Stage is 800x600; PLAY / ИГРАТЬ button is at stage (392, 524)
+    const cx = r.left + (392 / 800) * r.width;
+    const cy = r.top + (524 / 600) * r.height;
+    const opts = { bubbles: true, cancelable: true, clientX: cx, clientY: cy, button: 0, buttons: 1, pointerId: 1, pointerType: "mouse", isPrimary: true };
+    c.dispatchEvent(new PointerEvent("pointermove", opts));
+    c.dispatchEvent(new MouseEvent("mousemove", opts));
+    window.setTimeout(() => {
+      c.dispatchEvent(new PointerEvent("pointerdown", opts));
+      c.dispatchEvent(new MouseEvent("mousedown", opts));
+      window.setTimeout(() => {
+        const upOpts = Object.assign({}, opts, { buttons: 0 });
+        c.dispatchEvent(new PointerEvent("pointerup", upOpts));
+        c.dispatchEvent(new MouseEvent("mouseup", upOpts));
+        c.dispatchEvent(new MouseEvent("click", upOpts));
+        window.sfFocusPlayer();
+      }, 60);
+    }, 60);
+  } catch (_) {}
+}
+
+function showReady(start) {
+  if (startupReady || startupFailed) return;
+  startupReady = true;
+  window.clearTimeout(startupTimer);
+  startupTimer = undefined;
+  status.style.opacity = "0";
+  window.setTimeout(() => {
+    status.hidden = true;
+    window.sfFocusPlayer();
+  }, 240);
+  console.info("[offline-player] movie-ready-ms " + Math.round(performance.now() - start));
+}
+
+function showFailure(error) {
+  if (startupFailed || startupReady || loaded) return;
+  startupFailed = true;
+  window.clearTimeout(startupTimer);
+  startupTimer = undefined;
+  loaded = false;
+  stage.replaceChildren();
+  status.style.opacity = "1";
+  status.hidden = false;
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.textContent = "Открыть снова";
+  retry.style.cssText = "padding:10px 18px;border-radius:12px;border:0;background:#35e86c;color:#08160c;font-weight:700;";
+  retry.addEventListener("click", () => window.location.reload());
+  status.replaceChildren("Не удалось открыть локальный Flash-файл.", retry);
+  console.error("[offline-player] local-load-error " + String(error && error.message || error));
+}
+
+async function loadMovie() {
+  const start = performance.now();
+  syncStartupWatchdog(activityActive && document.visibilityState === "visible");
+  const engine = window.RufflePlayer?.newest();
+  if (!engine) throw new Error("Missing packaged Ruffle engine");
+
+  playerEl = engine.createPlayer();
+  playerEl.setAttribute("tabindex", "0");
+  stage.appendChild(playerEl);
+  api = playerEl.ruffle();
+  await api.load({
+    url: new URL(config.movie, document.baseURI).href,
+    allowNetworking: "internal",
+    allowScriptAccess: false,
+    allowFullscreen: false,
+    openUrlMode: "deny",
+    showSwfDownload: false,
+    contextMenu: "off",
+    autoplay: "on",
+    unmuteOverlay: "hidden",
+    splashScreen: false,
+    forceScale: true,
+    scale: "showAll",
+    letterbox: "on",
+    ...(config.renderer ? { preferredRenderer: config.renderer } : {}),
+  });
+  if (startupFailed) return;
+  applyMute();
+  loaded = true;
+  playing = !api.suspended;
+  syncPlayback();
+  console.info("[offline-player] engine-start-ms " + Math.round(performance.now() - start));
+  showReady(start);
+  // Try auto-entering past preloader once its timer finishes (user can also tap ИГРАТЬ directly)
+  window.setTimeout(clickPreloaderPlay, 5400);
+  window.setTimeout(clickPreloaderPlay, 6200);
+}
+
+loadMovie().catch(showFailure);

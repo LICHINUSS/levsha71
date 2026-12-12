@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Superfighters — Лавка Левши</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="../../apps/superfighters/icon.png">
+  <link rel="apple-touch-icon" href="../../apps/superfighters/icon.png">
+
+  <link rel="stylesheet" href="player.css">
+  <script defer src="pack.js"></script>
+  <script defer src="ambient-fullscreen.js"></script>
+  <script defer src="../ruffle/ruffle.js"></script>
+  <script defer src="web-shell.js"></script>
+  <script defer src="controls.js"></script>
+  <script defer src="online.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <main id="stage" aria-label="Superfighters"></main>
+
+  <div id="remote-video-wrap" hidden>
+    <video id="remote-video" autoplay playsinline hidden></video>
+  </div>
+
+  <div id="status" role="status">
+    <div class="sf-splash-badge">
+      <svg viewBox="0 0 16 16" width="32" height="32" fill="#6bff97"><path d="M2 5h10v3H9v1H7v4H4V8H2V5zm10 1h2v2h-2V6z"/></svg>
+    </div>
+    <div class="sf-splash-title">SUPERFIGHTERS</div>
+    <div class="sf-splash-sub">Загружаем арену…</div>
+    <div class="sf-splash-bar"><span class="sf-splash-fill"></span></div>
+  </div>
+
+  <div id="web-bar" style="position:fixed;top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));z-index:22;display:flex;flex-direction:column;align-items:flex-end;gap:4px;opacity:0.84">
+    <a class="sf-pill" href="../../app.html#superfighters" style="text-decoration:none;color:#ffd447">← ЛАВКА</a>
+    <div style="display:flex;gap:4px"><button type="button" class="sf-pill" id="wb-ratio">ПОЛЯ</button><button type="button" class="sf-pill" id="wb-fs">⛶</button><button type="button" class="sf-pill" id="wb-mute">🔊</button></div>
+  </div>
+  <!-- Top-left quick bar (strictly inside left margin) -->
+  <div id="sf-topbar">
+    <button type="button" class="sf-pill" id="sf-btn-mode">1P</button>
+    <button type="button" class="sf-pill" id="sf-btn-cfg" aria-label="Настройки">⚙</button>
+    <button type="button" class="sf-pill" id="sf-btn-online">ОНЛАЙН</button>
+  </div>
+
+  <div id="sf-guest-badge" hidden>ИГРОК 2 · ОНЛАЙН</div>
+
+  <!-- Drag Layout Editor Banner -->
+  <div id="sf-edit-bar" hidden>
+    <span>Перетащите кнопки куда удобно</span>
+    <button type="button" class="sf-cta secondary" id="sf-edit-reset" style="padding:5px 9px;font-size:11px">СБРОСИТЬ</button>
+    <button type="button" class="sf-cta" id="sf-edit-done" style="padding:5px 10px;font-size:11px">ГОТОВО</button>
+  </div>
+
+  <!-- Tactical Pixel-Arcade Gamepad Layer -->
+  <div id="gamepad-layer" data-mode="1p" data-move="stick">
+    <!-- 1-Player / Online Guest Layout -->
+    <div id="gp-1p">
+      <div class="sf-zone-left">
+        <div class="sf-util-row" data-drag-id="1p_util_l">
+          <div class="sf-btn mini-key" data-act="back">↩ НАЗАД</div>
+          <div class="sf-btn mini-key" data-act="sprint">⚡ БЕГ</div>
+        </div>
+
+        <!-- Option A: Smart Auto-Sprint Stick -->
+        <div class="sf-dpad sf-move-stick" id="dpad-1p" data-drag-id="1p_stick">
+          <div class="sf-dir up" data-dir="up">▲</div>
+          <div class="sf-dir down" data-dir="down">▼</div>
+          <div class="sf-dir left" data-dir="left">◀</div>
+          <div class="sf-dir right" data-dir="right">▶</div>
+          <div class="sf-dpad-nub"></div>
+        </div>
+
+        <!-- Option B: Crisp Discrete Tactical Keys -->
+        <div class="sf-move-keys" data-drag-id="1p_keys">
+          <div></div>
+          <div class="sf-btn" data-act="up">▲</div>
+          <div></div>
+          <div class="sf-btn" data-act="left">◀</div>
+          <div class="sf-btn" data-act="down">▼</div>
+          <div class="sf-btn" data-act="right">▶</div>
+        </div>
+      </div>
+
+      <div class="sf-zone-right">
+        <div class="sf-util-row" data-drag-id="1p_util_r">
+          <div class="sf-btn mini-key accept" data-act="accept">✓ ОК / ПРОБЕЛ</div>
+        </div>
+        <div class="sf-action-grid" data-drag-id="1p_actions">
+          <div class="sf-btn grenade" data-act="grenade" data-aim="1">
+            <span class="sf-aim-ind top">▲</span>
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M7 2h3v2H9v1h2v2h1v4h-1v2H9v1H7v-1H5v-2H4V7h1V5h2V4H6V2h1zm-1 5v4h4V7H6z"/></svg>
+            <span>ГРАНАТА</span>
+            <span class="sf-aim-ind bot">▼</span>
+          </div>
+          <div class="sf-btn powerup" data-act="powerup">
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2h8v2h-1v2l-2 2 2 2v2h1v2H4v-2h1v-2l2-2-2-2V4H4V2zm2 2v1l2 2 2-2V4H6zm2 5-2 2v1h4v-1l-2-2z"/></svg>
+            <span>СЛОУ-МО</span>
+          </div>
+          <div class="sf-btn melee" data-act="melee">
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M12 2h2v3h-1v1h-1v1h-1v1h-1v1H9v1H8v1h1v1H7v1H5v-1H4v-2h1v-1H4V8h1v1h1V8h1V7h1V6h1V5h1V4h1V3h1V2z"/></svg>
+            <span>УДАР</span>
+          </div>
+          <div class="sf-btn shoot" data-act="shoot" data-aim="1">
+            <span class="sf-aim-ind top">▲</span>
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 5h11v3H9v1H7v4H4V8H2V5zm11 1h2v1h-2V6z"/></svg>
+            <span>ОГОНЬ</span>
+            <span class="sf-aim-ind bot">▼</span>
+          </div>
+          <div class="sf-btn jump" data-act="up" style="grid-column: span 2">
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 2l5 5h-3v6H6V7H3l5-5z"/></svg>
+            <span>ПРЫЖОК</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2-Player Local Split Layout (strictly inside side margins, ZERO arena overlap!) -->
+    <div id="gp-2p">
+      <div class="sf-2p-side sf-2p-left">
+        <div class="sf-2p-head">
+          <div class="sf-2p-tag p1">ИГРОК 1</div>
+          <div class="sf-btn mini-key" data-player="1" data-act="back">↩</div>
+        </div>
+        <div class="sf-action-grid compact" data-drag-id="2p_p1_act">
+          <div class="sf-btn compact grenade" data-player="1" data-act="grenade" data-aim="1"><span class="sf-aim-ind top">▲</span><span>ГР</span><span class="sf-aim-ind bot">▼</span></div>
+          <div class="sf-btn compact powerup" data-player="1" data-act="powerup"><span>СМ</span></div>
+          <div class="sf-btn compact melee"   data-player="1" data-act="melee"><span>УДАР</span></div>
+          <div class="sf-btn compact shoot"   data-player="1" data-act="shoot" data-aim="1"><span class="sf-aim-ind top">▲</span><span>ОГОНЬ</span><span class="sf-aim-ind bot">▼</span></div>
+          <div class="sf-btn compact jump"    data-player="1" data-act="up" style="grid-column: span 2"><span>▲ ПРЫЖОК</span></div>
+        </div>
+        <div class="sf-dpad compact" id="dpad-2p-p1" data-drag-id="2p_p1_stick">
+          <div class="sf-dir up" data-dir="up">▲</div>
+          <div class="sf-dir down" data-dir="down">▼</div>
+          <div class="sf-dir left" data-dir="left">◀</div>
+          <div class="sf-dir right" data-dir="right">▶</div>
+          <div class="sf-dpad-nub"></div>
+        </div>
+      </div>
+
+      <div class="sf-2p-side sf-2p-right">
+        <div class="sf-2p-head">
+          <div class="sf-btn mini-key accept" data-player="1" data-act="accept">✓ ОК</div>
+          <div class="sf-2p-tag p2">ИГРОК 2</div>
+        </div>
+        <div class="sf-action-grid compact" data-drag-id="2p_p2_act">
+          <div class="sf-btn compact grenade" data-player="2" data-act="grenade" data-aim="1"><span class="sf-aim-ind top">▲</span><span>ГР</span><span class="sf-aim-ind bot">▼</span></div>
+          <div class="sf-btn compact powerup" data-player="2" data-act="powerup"><span>СМ</span></div>
+          <div class="sf-btn compact melee"   data-player="2" data-act="melee"><span>УДАР</span></div>
+          <div class="sf-btn compact shoot"   data-player="2" data-act="shoot" data-aim="1"><span class="sf-aim-ind top">▲</span><span>ОГОНЬ</span><span class="sf-aim-ind bot">▼</span></div>
+          <div class="sf-btn compact jump"    data-player="2" data-act="up" style="grid-column: span 2"><span>▲ ПРЫЖОК</span></div>
+        </div>
+        <div class="sf-dpad compact p2-accent" id="dpad-2p-p2" data-drag-id="2p_p2_stick">
+          <div class="sf-dir up" data-dir="up">▲</div>
+          <div class="sf-dir down" data-dir="down">▼</div>
+          <div class="sf-dir left" data-dir="left">◀</div>
+          <div class="sf-dir right" data-dir="right">▶</div>
+          <div class="sf-dpad-nub"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Online Room Modal -->
+  <div class="sf-modal-bg" id="online-modal" hidden>
+    <div class="sf-modal">
+      <div class="sf-modal-head">
+        <div class="sf-modal-title">Онлайн-комната (2 игрока)</div>
+        <button type="button" class="sf-close-btn" id="sf-online-close">✕</button>
+      </div>
+      <div class="sf-status-line" id="sf-net-status">Выберите: создать комнату или войти по коду друга.</div>
+
+      <div id="sf-online-choose-box" class="sf-online-cols">
+        <div class="sf-card">
+          <h3>Создать комнату (Игрок 1)</h3>
+          <p>Игра идёт на вашем устройстве, друг подключается по 4-значному коду (работает через Wi-Fi и мобильный интернет). Доступны Бой VS, Этапы и Выживание!</p>
+          <button type="button" class="sf-cta" id="sf-btn-host">СОЗДАТЬ КОМНАТУ</button>
+        </div>
+
+        <div class="sf-card">
+          <h3>Войти по коду (Игрок 2)</h3>
+          <input type="text" id="sf-join-code" class="sf-code-input" maxlength="4" readonly placeholder="0000">
+          <div class="sf-numpad">
+            <button type="button" data-digit="1">1</button>
+            <button type="button" data-digit="2">2</button>
+            <button type="button" data-digit="3">3</button>
+            <button type="button" data-digit="4">4</button>
+            <button type="button" data-digit="5">5</button>
+            <button type="button" data-digit="6">6</button>
+            <button type="button" data-digit="7">7</button>
+            <button type="button" data-digit="8">8</button>
+            <button type="button" data-digit="9">9</button>
+            <button type="button" data-digit="0">0</button>
+            <button type="button" data-digit="del" style="grid-column: span 2">⌫ СТЕРЕТЬ</button>
+          </div>
+          <button type="button" class="sf-cta" id="sf-btn-join">ПОДКЛЮЧИТЬСЯ</button>
+        </div>
+      </div>
+
+      <div id="sf-online-active-box" class="sf-card" hidden>
+        <div class="sf-big-code" id="sf-room-code-big">----</div>
+        <p id="sf-room-role-hint"></p>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="sf-cta secondary" id="sf-btn-copy" style="flex:1">КОПИРОВАТЬ КОД</button>
+          <button type="button" class="sf-cta danger" id="sf-btn-leave" style="flex:1">ОТКЛЮЧИТЬСЯ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls Settings Modal -->
+  <div class="sf-modal-bg" id="settings-modal" hidden>
+    <div class="sf-modal">
+      <div class="sf-modal-head">
+        <div class="sf-modal-title">Настройка управления</div>
+        <button type="button" class="sf-close-btn" id="sf-cfg-close">✕</button>
+      </div>
+
+      <div class="sf-opt-row">
+        <span>Режим кнопок</span>
+        <div class="sf-seg">
+          <button type="button" data-set-mode="1p">1 Игрок</button>
+          <button type="button" data-set-mode="2p">2 на экране</button>
+          <button type="button" data-set-mode="off">Скрыть</button>
+        </div>
+      </div>
+
+      <div class="sf-opt-row">
+        <span>Движение слева</span>
+        <div class="sf-seg">
+          <button type="button" data-set-move="stick">Стик (авто-бег)</button>
+          <button type="button" data-set-move="keys">Кнопки ◀ ▼ ▶</button>
+        </div>
+      </div>
+
+      <div class="sf-opt-row">
+        <span>Вибрация при нажатии</span>
+        <div class="sf-seg">
+          <button type="button" data-set-haptic="0">Выкл</button>
+          <button type="button" data-set-haptic="1">Слабая</button>
+          <button type="button" data-set-haptic="2">Сильная</button>
+        </div>
+      </div>
+
+      <div class="sf-opt-row">
+        <span>Размер кнопок</span>
+        <div class="sf-seg">
+          <button type="button" data-set-scale="0.85">Мелкие</button>
+          <button type="button" data-set-scale="1">Средние</button>
+          <button type="button" data-set-scale="1.15">Крупные</button>
+        </div>
+      </div>
+
+      <div class="sf-opt-row">
+        <span>Прозрачность: <b id="sf-opt-opacity-val">84%</b></span>
+        <input type="range" id="sf-opt-opacity" min="35" max="100" value="84" style="width:140px">
+      </div>
+
+      <div class="sf-opt-row">
+        <span>Поля под кнопки (не налазить на игру)</span>
+        <input type="checkbox" id="sf-opt-margins" checked style="width:20px;height:20px">
+      </div>
+
+      <div class="sf-opt-row">
+        <span>Bluetooth-геймпад → Игрок 2</span>
+        <input type="checkbox" id="sf-opt-pad2" style="width:20px;height:20px">
+      </div>
+
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button type="button" class="sf-cta" id="sf-btn-edit-layout" style="flex:1">ПОДВИГАТЬ КНОПКИ НА ЭКРАНЕ</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

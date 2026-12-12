@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Jacksmith — Лавка Левши</title>
+  <link rel="icon" href="../../apps/jacksmith/icon.png">
+  <link rel="apple-touch-icon" href="../../apps/jacksmith/icon.png">
+  <link rel="stylesheet" href="player.css">
+  <style>
+    .wb-pill{appearance:none;border:1.5px solid rgba(255,212,71,.48);background:rgba(18,12,8,.84);color:#fbe2b8;font:800 10px system-ui,sans-serif;padding:4px 7px;border-radius:6px;cursor:pointer;text-decoration:none}
+    .wb-pill:active{transform:scale(.94)}
+  </style>
+  <script defer src="pack.js"></script>
+  <script defer src="ambient-fullscreen.js"></script>
+  <script defer src="../ruffle/ruffle.js"></script>
+  <script defer src="continue-focus.js"></script>
+  <script defer src="touch-assist.js"></script>
+  <script defer src="web-shell.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <main id="stage" aria-label="Jacksmith"></main>
+  <div id="web-bar" style="position:fixed;top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));z-index:22;display:flex;flex-direction:column;align-items:flex-end;gap:4px;opacity:0.84">
+    <a class="wb-pill" href="../../app.html#jacksmith" style="color:#ffd447">← ЛАВКА</a>
+    <div style="display:flex;gap:4px">
+      <button type="button" class="wb-pill" id="wb-ratio">ПОЛЯ</button>
+      <button type="button" class="wb-pill" id="wb-fs">⛶</button>
+      <button type="button" class="wb-pill" id="wb-mute">🔊</button>
+    </div>
+  </div>
+  <div id="status" role="status">
+    <div class="forge-badge">⚒</div>
+    <div class="forge-title">Разогреваем горн…</div>
+    <div class="forge-bar"><span class="forge-fill"></span></div>
+  </div>
+</body>
+</html>

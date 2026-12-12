@@ -1,0 +1,111 @@
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0d0805;
+  color: #fff;
+  overscroll-behavior: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#stage, ruffle-player {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#status {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 45%, #341a0c 0%, #140a05 62%, #080402 100%);
+  font: 600 1rem system-ui, -apple-system, sans-serif;
+  color: #fbe2b8;
+  transition: opacity 240ms ease;
+}
+
+#status[hidden] {
+  display: none;
+}
+
+.forge-badge {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  background: rgba(242, 181, 49, 0.16);
+  border: 1.5px solid rgba(242, 181, 49, 0.65);
+  box-shadow: 0 0 28px rgba(242, 181, 49, 0.25);
+  animation: forgePulse 1.3s ease-in-out infinite;
+}
+
+.forge-title {
+  letter-spacing: 0.4px;
+  color: #ffd873;
+}
+
+.forge-bar {
+  width: 180px;
+  height: 6px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.forge-fill {
+  display: block;
+  width: 45%;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #b87a12, #f2b531, #ffd873);
+  animation: forgeSlide 1.1s ease-in-out infinite;
+}
+
+@keyframes forgePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+@keyframes forgeSlide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(320%); }
+}
+
+#touch-ring {
+  position: fixed;
+  left: -16px;
+  top: -16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 216, 115, 0.85);
+  background: radial-gradient(circle, rgba(255, 216, 115, 0.24) 0%, rgba(255, 216, 115, 0) 72%);
+  box-shadow: 0 0 10px rgba(242, 181, 49, 0.35);
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 150ms ease;
+}
+
+#touch-ring.visible {
+  opacity: 1;
+}
