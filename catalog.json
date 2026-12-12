@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
@@ -2551,16 +2551,78 @@
           }
         }
       ]
+    },
+    {
+      "id": "superfighters",
+      "package": "ru.levsha71.superfighters",
+      "name": "Superfighters",
+      "name_en": "Superfighters",
+      "category": "ports",
+      "tagline": "Культовый пиксельный экшен-файтинг с оружием, взрывами, 2 игроками и онлайном — на русском!",
+      "tagline_en": "Cult pixel action-fighter with guns, explosions, local 2P & online rooms — in Russian!",
+      "description": "Легендарный пиксельный экшен-файтинг с перестрелками, драками, замедлением времени, гранатами и разрушаемыми аренами — теперь на Android и полностью на русском языке! Играй в одиночку против ботов (Бой VS, Этапы, Выживание), вдвоём на одном экране, с Bluetooth-геймпадами или по сети с другом по 4-значному коду комнаты. Офлайн работает без интернета, а профиль «Лавки Левши» сам сохраняет прогресс в облаке и считает время в игре.",
+      "description_en": "The cult pixel action-fighter with gunfights, melee combos, bullet time, grenades, and destructible arenas — now on Android with full Russian localization! Play solo against bots (VS Mode, Stage Mode, Survival), 2 players on one screen, with Bluetooth gamepads, or online with a friend via a 4-digit room code. Works offline and syncs saves & playtime with your Lavka profile.",
+      "dev_notes": "Порт оригинальной Flash-игры Superfighters v1.3 (MythoLogic Interactive) для Android 8.0+ (minSdk 26, targetSdk 35) на базе встроенного Ruffle 0.8.0 (wgpu-webgl). Полная русская локализация SWF (14 шрифтов DefineFont3 с PixelifySans, 123 DefineText и 60 пиксельных битмапов меню, оружия и баннеров). Сенсорный 8-направленный геймпад с мультитачем, кнопкой быстрого спринта, режимом 2P на одном экране и поддержкой 1–2 Bluetooth-геймпадов. Онлайн-мультиплеер по 4-значному коду комнаты через Supabase Realtime + WebRTC (живой стрим видео/звука 30 FPS + DataChannel управления Игрока 2). Проверено на Samsung Galaxy S25 Ultra.",
+      "dev_notes_en": "Android 8.0+ port (minSdk 26, targetSdk 35) of the original Flash game Superfighters v1.3 (MythoLogic Interactive) powered by self-hosted Ruffle 0.8.0 (wgpu-webgl). Full Russian SWF localization (14 DefineFont3 tags with PixelifySans, 123 DefineText tags, 60 pixel-art UI/weapon/banner bitmaps). Multi-touch 8-way gamepad with sprint helper, local 2P split layout, and 1–2 Bluetooth gamepads. Online 2-player rooms by 4-digit code via Supabase Realtime + WebRTC (30 FPS live video/audio stream + low-latency P2 DataChannel). Verified on Samsung Galaxy S25 Ultra.",
+      "version_code": 1,
+      "version_name": "1.0.0",
+      "min_sdk": 26,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/superfighters-v1.0.0/superfighters-1.0.0.apk",
+      "sha256": "c2c0c1b15ffd02518d3690bcc5394634254bb80a16036c200aaa4c25c5257952",
+      "size": 13649983,
+      "icon": "apps/superfighters/icon.png",
+      "screenshots": [
+        "apps/superfighters/shot1.png",
+        "apps/superfighters/shot2.png",
+        "apps/superfighters/shot3.png",
+        "apps/superfighters/shot4.png"
+      ],
+      "changelog": "Добавлено: Первый официальный релиз порта Superfighters 1.0.0 на Android — полная русская локализация, экранный геймпад (1 игрок и 2 игрока на одном экране), поддержка Bluetooth-геймпадов, онлайн-мультиплеер по 4-значному коду комнаты, облачные сохранения и учёт времени в «Лавке Левши».",
+      "status": "ready",
+      "developer": "Мастерская Левши (оригинал: MythoLogic Interactive)",
+      "added": "2026-12-12",
+      "updated": "2026-12-12",
+      "history": [
+        {
+          "version_name": "1.0.0",
+          "version_code": 1,
+          "date": "2026-12-12",
+          "changelog": "Добавлено: Первый официальный релиз порта Superfighters 1.0.0 — полный русский перевод, экранный геймпад (1P и 2P локально), Bluetooth-геймпады, онлайн-комнаты по коду и облачные сохранения «Лавки Левши».",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/superfighters-v1.0.0/superfighters-1.0.0.apk",
+          "sha256": "c2c0c1b15ffd02518d3690bcc5394634254bb80a16036c200aaa4c25c5257952",
+          "size": 13649983,
+          "changes": {
+            "added": [
+              "Полный порт оригинальной Superfighters v1.3 для Android 8.0+ (работает офлайн)",
+              "Полная русская локализация: меню, режимы, оружие, обучение и все 18 советов",
+              "Удобный экранный геймпад с мультитачем, настройкой размера/прозрачности и кнопкой спринта",
+              "Режим на 2 игроков локально на одном экране + поддержка 1–2 Bluetooth-геймпадов",
+              "Онлайн-мультиплеер по 4-значному коду комнаты (Бой VS, Этапы и Выживание вдвоём)",
+              "Автосинхронизация профиля «Лавки Левши», облачные сохранения и учёт времени игры"
+            ]
+          },
+          "changes_en": {
+            "added": [
+              "Full Android 8.0+ port of original Superfighters v1.3 (works offline)",
+              "Full Russian localization: menus, modes, weapons, tutorial, and all 18 loading tips",
+              "Multi-touch on-screen gamepad with size/opacity customization and sprint helper",
+              "Local 2-player split controls + 1–2 Bluetooth gamepad support",
+              "Online 2-player rooms via 4-digit code (VS Mode, Stage Co-op, and Survival Co-op)",
+              "Automatic Lavka Levshi profile sync, cloud saves, and playtime tracking"
+            ]
+          }
+        }
+      ]
     }
   ],
   "featured": "brick-tower",
   "roadmap": [
     {
-      "status": "soon",
-      "title": "Новая игра: пиксельный файтинг на мечах",
-      "title_en": "New game: a pixel sword-fighting game",
-      "note": "идея игрока — делаем следующей",
-      "note_en": "a player's idea — up next"
+      "status": "done",
+      "title": "Порт Superfighters на Android: русский перевод, экранный геймпад, 2 игрока и онлайн-комнаты",
+      "title_en": "Superfighters Android port: full Russian localization, touch gamepad, local 2P & online rooms",
+      "note": "Superfighters 1.0.0 (раздел «Порты»)",
+      "note_en": "Superfighters 1.0.0 (Ports section)"
     },
     {
       "status": "done",
@@ -2618,6 +2680,13 @@
       "title_en": "New game: forge weapons for your fighters, who march on enemies and bosses",
       "note": "Jacksmith (раздел «Порты»)",
       "note_en": "Jacksmith (Ports section)"
+    },
+    {
+      "status": "soon",
+      "title": "Новая игра: пиксельный файтинг на мечах",
+      "title_en": "New game: a pixel sword-fighting game",
+      "note": "идея игрока — делаем следующей",
+      "note_en": "a player's idea — up next"
     },
     {
       "status": "done",
@@ -2902,7 +2971,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1796938543,
+  "seq": 1797036638,
   "help": [
     {
       "title": "Установка на Android",
