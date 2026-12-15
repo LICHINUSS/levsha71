@@ -25,6 +25,7 @@ function applyMute() {
 
 window.flashSetMuted = (nextMuted) => {
   muted = Boolean(nextMuted);
+  window.__sfMuted = muted;
   applyMute();
 };
 

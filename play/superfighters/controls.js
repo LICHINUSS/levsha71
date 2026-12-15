@@ -1,8 +1,14 @@
 "use strict";
 
 (() => {
-  const PREF_KEY = "sf_ui_controls_v3";
-  const LEGACY_KEY = "sf_ui_controls_v2";
+  const CLOUD_KEY = "sf_cloud_controls_v1";
+  const LEGACY_V3_KEY = "sf_ui_controls_v3";
+
+  const ACTION_BITS = [
+    "up", "down", "left", "right",
+    "melee", "shoot", "grenade", "powerup",
+    "accept", "back", "sprint"
+  ];
 
   const KEY_MAPS = {
     1: {
@@ -31,72 +37,134 @@
     },
   };
 
-  let prefs = {
-    mode: "1p",           // "1p" | "2p" | "off"
-    layout: "modern",     // "modern" | "classic" | "claw"
-    skin: "metal",        // "metal" | "glass" | "pixel"
-    extraActions: true,   // show sprint, roll, swap helpers
-    floatingStick: true,  // floating left-zone thumbstick (Dead Cells / Terraria style)
-    opacity: 0.88,
-    scale: 1.0,
-    haptic: 1,            // 0 = off, 1 = soft, 2 = strong
+  function makeDefaultSlot(layout = "modern", skin = "pixel") {
+    return {
+      layout,
+      skin,
+      extraActions: true,
+      floatingStick: true,
+      opacity: 0.88,
+      scale: 1.0,
+      btns: {}, // { [btnId]: { x, y, s, o, h } }
+    };
+  }
+
+  let store = {
+    v: 4,
+    uiTheme: "sf",          // "sf" | "modern"
+    mode: "1p",             // "1p" | "2p" | "off"
+    haptic: 1,              // 0 | 1 | 2
     reserveMargins: true,
     padForP2: false,
-    offsets: {},          // { dragId: { x, y } }
+    snapGrid: true,
+    activeSlot: 0,
+    slots: [
+      makeDefaultSlot("modern", "pixel"),
+      makeDefaultSlot("classic", "pixel"),
+      makeDefaultSlot("claw", "metal"),
+    ],
   };
 
-  try {
-    let saved = JSON.parse(window.localStorage.getItem(PREF_KEY) || "null");
-    if (!saved) {
-      const leg = JSON.parse(window.localStorage.getItem(LEGACY_KEY) || "null");
-      if (leg && typeof leg === "object") {
-        saved = Object.assign({}, leg, {
-          layout: leg.moveStyle === "keys" ? "classic" : "modern",
-          skin: "metal",
-          extraActions: true,
-        });
+  function sanitizeSlot(raw, fallbackLayout, fallbackSkin) {
+    const base = makeDefaultSlot(fallbackLayout, fallbackSkin);
+    if (!raw || typeof raw !== "object") return base;
+    if (["modern", "classic", "claw"].includes(raw.layout)) base.layout = raw.layout;
+    if (["pixel", "metal", "glass"].includes(raw.skin)) base.skin = raw.skin;
+    if (typeof raw.extraActions === "boolean") base.extraActions = raw.extraActions;
+    if (typeof raw.floatingStick === "boolean") base.floatingStick = raw.floatingStick;
+    if (typeof raw.opacity === "number") base.opacity = Math.min(1, Math.max(0.3, raw.opacity));
+    if (typeof raw.scale === "number") base.scale = Math.min(1.2, Math.max(0.75, raw.scale));
+    if (raw.btns && typeof raw.btns === "object") {
+      const clean = {};
+      for (const [id, cfg] of Object.entries(raw.btns)) {
+        if (!cfg || typeof cfg !== "object") continue;
+        const entry = {};
+        if (typeof cfg.x === "number" && isFinite(cfg.x)) entry.x = Math.round(Math.max(-900, Math.min(900, cfg.x)));
+        if (typeof cfg.y === "number" && isFinite(cfg.y)) entry.y = Math.round(Math.max(-600, Math.min(600, cfg.y)));
+        if (typeof cfg.s === "number" && isFinite(cfg.s)) entry.s = Math.max(0.65, Math.min(1.5, Number(cfg.s.toFixed(2))));
+        if (typeof cfg.o === "number" && isFinite(cfg.o)) entry.o = Math.max(0.25, Math.min(1.0, Number(cfg.o.toFixed(2))));
+        if (cfg.h === true) entry.h = true;
+        if (Object.keys(entry).length > 0) clean[id] = entry;
       }
+      base.btns = clean;
     }
-    if (saved && typeof saved === "object") {
-      if (["1p", "2p", "off"].includes(saved.mode)) prefs.mode = saved.mode;
-      if (["modern", "classic", "claw"].includes(saved.layout)) prefs.layout = saved.layout;
-      if (["metal", "glass", "pixel"].includes(saved.skin)) prefs.skin = saved.skin;
-      if (typeof saved.extraActions === "boolean") prefs.extraActions = saved.extraActions;
-      if (typeof saved.floatingStick === "boolean") prefs.floatingStick = saved.floatingStick;
-      if (typeof saved.opacity === "number") prefs.opacity = Math.min(1, Math.max(0.3, saved.opacity));
-      if (typeof saved.scale === "number") prefs.scale = Math.min(1.2, Math.max(0.75, saved.scale));
-      if ([0, 1, 2].includes(saved.haptic)) prefs.haptic = saved.haptic;
-      if (typeof saved.reserveMargins === "boolean") prefs.reserveMargins = saved.reserveMargins;
-      if (typeof saved.padForP2 === "boolean") prefs.padForP2 = saved.padForP2;
-      if (saved.offsets && typeof saved.offsets === "object") prefs.offsets = saved.offsets;
-    }
-  } catch (_) {}
+    return base;
+  }
 
-  function savePrefs() {
-    try { window.localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (_) {}
+  function loadStore() {
+    try {
+      const cloudRaw = window.localStorage.getItem(CLOUD_KEY);
+      if (cloudRaw) {
+        const parsed = JSON.parse(cloudRaw);
+        if (parsed && typeof parsed === "object") {
+          if (["sf", "modern"].includes(parsed.uiTheme)) store.uiTheme = parsed.uiTheme;
+          if (["1p", "2p", "off"].includes(parsed.mode)) store.mode = parsed.mode;
+          if ([0, 1, 2].includes(parsed.haptic)) store.haptic = parsed.haptic;
+          if (typeof parsed.reserveMargins === "boolean") store.reserveMargins = parsed.reserveMargins;
+          if (typeof parsed.padForP2 === "boolean") store.padForP2 = parsed.padForP2;
+          if (typeof parsed.snapGrid === "boolean") store.snapGrid = parsed.snapGrid;
+          if ([0, 1, 2].includes(parsed.activeSlot)) store.activeSlot = parsed.activeSlot;
+          if (Array.isArray(parsed.slots)) {
+            store.slots = [
+              sanitizeSlot(parsed.slots[0], "modern", "pixel"),
+              sanitizeSlot(parsed.slots[1], "classic", "pixel"),
+              sanitizeSlot(parsed.slots[2], "claw", "metal"),
+            ];
+          }
+          return;
+        }
+      }
+      // Migrate from v3 if present
+      const v3Raw = window.localStorage.getItem(LEGACY_V3_KEY);
+      if (v3Raw) {
+        const v3 = JSON.parse(v3Raw);
+        if (v3 && typeof v3 === "object") {
+          if (["1p", "2p", "off"].includes(v3.mode)) store.mode = v3.mode;
+          if ([0, 1, 2].includes(v3.haptic)) store.haptic = v3.haptic;
+          if (typeof v3.reserveMargins === "boolean") store.reserveMargins = v3.reserveMargins;
+          if (typeof v3.padForP2 === "boolean") store.padForP2 = v3.padForP2;
+          store.slots[0] = sanitizeSlot(v3, "modern", "pixel");
+        }
+      }
+    } catch (_) {}
+  }
+
+  loadStore();
+
+  function curSlot() {
+    return store.slots[store.activeSlot] || store.slots[0];
+  }
+
+  function saveStore() {
+    try {
+      window.localStorage.setItem(CLOUD_KEY, JSON.stringify(store));
+    } catch (_) {}
   }
 
   function haptic() {
-    if (prefs.haptic <= 0) return;
+    if (store.haptic <= 0) return;
     try {
       if (window.LavkaHapticBridge?.tickLevel) {
-        window.LavkaHapticBridge.tickLevel(prefs.haptic);
+        window.LavkaHapticBridge.tickLevel(store.haptic);
       } else if (window.LavkaHapticBridge?.tick) {
         window.LavkaHapticBridge.tick();
       } else if (typeof navigator.vibrate === "function") {
-        navigator.vibrate(prefs.haptic === 2 ? 18 : 8);
+        navigator.vibrate(store.haptic === 2 ? 18 : 8);
       }
     } catch (_) {}
   }
 
   // Reference-counted key state so D-pad + Jump + Aim + Smart Macros never fight each other
   const holdSources = { 1: Object.create(null), 2: Object.create(null) };
+  const guestSources = Object.create(null);
   const sprintTimers = { 1: 0, 2: 0 };
   const autoSprintActive = { 1: false, 2: false };
   const lastHorizDir = { 1: "right", 2: "left" };
   const swapBusy = { 1: false, 2: false };
   const macroTimers = { 1: [], 2: [] };
+  let remoteP2Mask = 0;
   let editMode = false;
+  let selectedBtnId = null;
 
   function emitKey(def, down) {
     if (!def) return;
@@ -157,7 +225,6 @@
     const isDown = set.size > 0;
 
     if (wasDown === isDown) return;
-    // While Weapon Pickup/Swap macro is running, suppress horizontal keys so the game never rolls!
     if (swapBusy[player] && (action === "left" || action === "right")) return;
     if (isDown && autoSprintActive[player] && (action === "left" || action === "right")) {
       triggerSprintPulse(player, action);
@@ -166,15 +233,57 @@
     emitKey(def, isDown);
   }
 
+  function computeGuestMask() {
+    let mask = 0;
+    for (let i = 0; i < ACTION_BITS.length; i++) {
+      const act = ACTION_BITS[i];
+      if (guestSources[act] && guestSources[act].size > 0) {
+        mask |= (1 << i);
+      }
+    }
+    return mask;
+  }
+
   function setAction(player, action, pressed, sourceId = "touch") {
+    if (pressed) {
+      window.sfOnline?.unlockGuestAudio?.();
+    }
     if (window.sfOnline?.isGuestConnected()) {
-      window.sfOnline.sendInput(action, pressed);
+      if (window.sfOnline?.isSpectator?.()) return;
+      if (pressed && (action === "left" || action === "right")) {
+        lastHorizDir[player] = action;
+      }
+      let set = guestSources[action];
+      if (!set) {
+        set = new Set();
+        guestSources[action] = set;
+      }
+      const wasDown = set.size > 0;
+      if (pressed) set.add(sourceId);
+      else set.delete(sourceId);
+      const isDown = set.size > 0;
+      if (wasDown !== isDown) {
+        window.sfOnline.sendInputMask?.(computeGuestMask(), action, isDown);
+      }
       return;
     }
     setLocalAction(player, action, pressed, sourceId);
   }
 
-  // Smart 1-tap Combat Roll / Dive: moving + Down (if standing, starts dir 35ms before Down so it never just crouches)
+  function applyRemoteP2Mask(mask) {
+    const m = mask & 0x7FF;
+    const diff = m ^ remoteP2Mask;
+    if (diff === 0) return;
+    remoteP2Mask = m;
+    for (let i = 0; i < ACTION_BITS.length; i++) {
+      const bit = 1 << i;
+      if (diff & bit) {
+        setLocalAction(2, ACTION_BITS[i], Boolean(m & bit), "remote");
+      }
+    }
+  }
+
+  // Smart 1-tap Combat Roll / Dive
   function triggerRollMacro(player, pressed) {
     if (!pressed) {
       setAction(player, "down", false, "macro_roll_d");
@@ -182,9 +291,11 @@
       setAction(player, "right", false, "macro_roll_r");
       return;
     }
-    const moving = Boolean(holdSources[player].left?.size || holdSources[player].right?.size);
-    const dir = holdSources[player].left?.size ? "left"
-      : holdSources[player].right?.size ? "right"
+    const isGuest = Boolean(window.sfOnline?.isGuestConnected());
+    const srcMap = isGuest ? guestSources : holdSources[player];
+    const moving = Boolean(srcMap.left?.size || srcMap.right?.size);
+    const dir = srcMap.left?.size ? "left"
+      : srcMap.right?.size ? "right"
       : lastHorizDir[player];
     if (moving) {
       setAction(player, "down", true, "macro_roll_d");
@@ -206,38 +317,44 @@
     }
   }
 
-  // Exact Superfighters Weapon Pickup/Replace: stop moving -> crouch (Down) -> Melee (N) -> release
+  // Exact Superfighters Weapon Pickup / Replace: stop moving -> crouch (Down) -> Melee (N)
   function triggerSwapMacro(player, pressed) {
     if (!pressed || swapBusy[player]) return;
     swapBusy[player] = true;
     const isGuest = Boolean(window.sfOnline?.isGuestConnected());
 
-    // Step 0: pause horizontal motion so Down never triggers a roll/dive!
     if (isGuest) {
-      window.sfOnline.sendInput("left", false);
-      window.sfOnline.sendInput("right", false);
-    } else {
-      if (holdSources[player].left?.size) emitKey(KEY_MAPS[player].left, false);
-      if (holdSources[player].right?.size) emitKey(KEY_MAPS[player].right, false);
+      // Mask out left/right during pickup so host never sees moving+down
+      const savedL = guestSources.left ? new Set(guestSources.left) : null;
+      const savedR = guestSources.right ? new Set(guestSources.right) : null;
+      if (guestSources.left) guestSources.left.clear();
+      if (guestSources.right) guestSources.right.clear();
+      window.sfOnline.sendInputMask?.(computeGuestMask(), "left", false);
+      const t1 = window.setTimeout(() => setAction(player, "down", true, "macro_swap_d"), 35);
+      const t2 = window.setTimeout(() => setAction(player, "melee", true, "macro_swap_m"), 85);
+      const t3 = window.setTimeout(() => setAction(player, "melee", false, "macro_swap_m"), 145);
+      const t4 = window.setTimeout(() => {
+        setAction(player, "down", false, "macro_swap_d");
+        swapBusy[player] = false;
+        if (savedL && savedL.size) guestSources.left = savedL;
+        if (savedR && savedR.size) guestSources.right = savedR;
+        window.sfOnline.sendInputMask?.(computeGuestMask(), "sync", false);
+      }, 180);
+      macroTimers[player].push(t1, t2, t3, t4);
+      return;
     }
 
-    const t1 = window.setTimeout(() => {
-      setAction(player, "down", true, "macro_swap_d");
-    }, 35);
-    const t2 = window.setTimeout(() => {
-      setAction(player, "melee", true, "macro_swap_m");
-    }, 85);
-    const t3 = window.setTimeout(() => {
-      setAction(player, "melee", false, "macro_swap_m");
-    }, 145);
+    if (holdSources[player].left?.size) emitKey(KEY_MAPS[player].left, false);
+    if (holdSources[player].right?.size) emitKey(KEY_MAPS[player].right, false);
+
+    const t1 = window.setTimeout(() => setAction(player, "down", true, "macro_swap_d"), 35);
+    const t2 = window.setTimeout(() => setAction(player, "melee", true, "macro_swap_m"), 85);
+    const t3 = window.setTimeout(() => setAction(player, "melee", false, "macro_swap_m"), 145);
     const t4 = window.setTimeout(() => {
       setAction(player, "down", false, "macro_swap_d");
       swapBusy[player] = false;
-      // Restore held movement if thumb is still steering
-      if (!isGuest) {
-        if (holdSources[player].left?.size) emitKey(KEY_MAPS[player].left, true);
-        if (holdSources[player].right?.size) emitKey(KEY_MAPS[player].right, true);
-      }
+      if (holdSources[player].left?.size) emitKey(KEY_MAPS[player].left, true);
+      if (holdSources[player].right?.size) emitKey(KEY_MAPS[player].right, true);
     }, 180);
     macroTimers[player].push(t1, t2, t3, t4);
   }
@@ -245,6 +362,7 @@
   function releaseAllFor(player) {
     autoSprintActive[player] = false;
     swapBusy[player] = false;
+    if (player === 2) remoteP2Mask = 0;
     if (sprintTimers[player]) {
       window.clearTimeout(sprintTimers[player]);
       sprintTimers[player] = 0;
@@ -264,6 +382,12 @@
   function releaseAll() {
     releaseAllFor(1);
     releaseAllFor(2);
+    for (const act of Object.keys(guestSources)) {
+      if (guestSources[act]) guestSources[act].clear();
+    }
+    if (window.sfOnline?.isGuestConnected()) {
+      window.sfOnline.sendInputMask?.(0, "reset", false);
+    }
     document.querySelectorAll(".sf-btn.pressed, .sf-dir.pressed, .sf-cross-arm.pressed, .sf-stick.sprinting, .sf-stick.active, .sf-cross.sprinting").forEach((el) => {
       el.classList.remove("pressed", "sprinting", "active", "aim-up", "aim-down");
     });
@@ -273,42 +397,116 @@
     setRemoteP2(action, pressed) {
       setLocalAction(2, action, Boolean(pressed), "remote");
     },
+    applyRemoteP2Mask,
     releaseRemoteP2() {
       releaseAllFor(2);
     },
+    getGuestMask: computeGuestMask,
     releaseAll,
-    getMode() { return prefs.mode; },
+    getMode() { return store.mode; },
+    getUiTheme() { return store.uiTheme; },
     setMode(m) {
       if (!["1p", "2p", "off"].includes(m)) return;
-      prefs.mode = m;
-      savePrefs();
+      store.mode = m;
+      saveStore();
       applyUiState();
     },
+    reloadCloudControls() {
+      loadStore();
+      applyUiState();
+    },
+    exitEditMode() { if (editMode) setEditMode(false); },
     refreshUi() { applyUiState(); },
   };
 
   // -------------------------------------------------------------------------
-  // Drag-and-drop position offsets for Layout Editor
+  // Per-Button Individual Layout Editor (PUBG / CODM style)
   // -------------------------------------------------------------------------
-  function applyOffsets() {
-    document.querySelectorAll("[data-drag-id]").forEach((el) => {
-      const id = el.dataset.dragId;
-      const off = prefs.offsets[id];
-      if (off && (off.x || off.y)) {
-        el.style.setProperty("--dx", off.x + "px");
-        el.style.setProperty("--dy", off.y + "px");
+  function applyBtnConfigs() {
+    const btns = curSlot().btns || {};
+    document.querySelectorAll("[data-btn-id]").forEach((el) => {
+      const id = el.dataset.btnId;
+      const cfg = btns[id];
+      if (cfg && (cfg.x || cfg.y)) {
+        el.style.setProperty("--bx", (cfg.x || 0) + "px");
+        el.style.setProperty("--by", (cfg.y || 0) + "px");
       } else {
-        el.style.removeProperty("--dx");
-        el.style.removeProperty("--dy");
+        el.style.removeProperty("--bx");
+        el.style.removeProperty("--by");
       }
+      if (cfg && typeof cfg.s === "number" && cfg.s !== 1) {
+        el.style.setProperty("--bs", String(cfg.s));
+      } else {
+        el.style.removeProperty("--bs");
+      }
+      if (cfg && typeof cfg.o === "number" && cfg.o !== 1) {
+        el.style.setProperty("--bo", String(cfg.o));
+      } else {
+        el.style.removeProperty("--bo");
+      }
+      el.classList.toggle("sf-user-hidden", Boolean(cfg && cfg.h));
+      el.classList.toggle("sf-btn-selected", editMode && id === selectedBtnId);
     });
   }
 
-  function bindDraggable(el) {
-    const id = el.dataset.dragId;
+  function updateEditorPropsBar() {
+    const selLabel = document.getElementById("sf-edit-sel-name");
+    const propsRow = document.getElementById("sf-edit-props");
+    const scaleInput = document.getElementById("sf-eb-scale");
+    const scaleVal = document.getElementById("sf-eb-scale-val");
+    const opInput = document.getElementById("sf-eb-op");
+    const opVal = document.getElementById("sf-eb-op-val");
+    const hideBtn = document.getElementById("sf-eb-hide");
+
+    document.querySelectorAll("[data-edit-slot]").forEach((b) => {
+      b.classList.toggle("active", Number(b.dataset.editSlot) === store.activeSlot);
+    });
+    const snapBtn = document.getElementById("sf-edit-snap");
+    if (snapBtn) snapBtn.classList.toggle("active", store.snapGrid);
+    const gridEl = document.getElementById("sf-edit-grid");
+    if (gridEl) gridEl.hidden = !(editMode && store.snapGrid);
+
+    if (!selectedBtnId) {
+      if (selLabel) selLabel.textContent = "НАЖМИТЕ НА КНОПКУ";
+      if (propsRow) propsRow.classList.add("disabled");
+      return;
+    }
+    const el = document.querySelector(`[data-btn-id="${selectedBtnId}"]`);
+    const cfg = (curSlot().btns && curSlot().btns[selectedBtnId]) || {};
+    const s = typeof cfg.s === "number" ? cfg.s : 1;
+    const o = typeof cfg.o === "number" ? cfg.o : 1;
+    const h = Boolean(cfg.h);
+
+    if (selLabel) selLabel.textContent = "[ " + (el?.dataset.btnName || selectedBtnId) + " ]";
+    if (propsRow) propsRow.classList.remove("disabled");
+    if (scaleInput) scaleInput.value = String(Math.round(s * 100));
+    if (scaleVal) scaleVal.textContent = Math.round(s * 100) + "%";
+    if (opInput) opInput.value = String(Math.round(o * 100));
+    if (opVal) opVal.textContent = Math.round(o * 100) + "%";
+    if (hideBtn) {
+      hideBtn.textContent = h ? "👁 ПОКАЗАТЬ" : "👁 СКРЫТЬ";
+      hideBtn.classList.toggle("active", h);
+    }
+  }
+
+  function ensureBtnCfg(id) {
+    const slot = curSlot();
+    if (!slot.btns) slot.btns = {};
+    if (!slot.btns[id]) slot.btns[id] = {};
+    return slot.btns[id];
+  }
+
+  function selectBtnForEdit(id) {
+    selectedBtnId = id;
+    applyBtnConfigs();
+    updateEditorPropsBar();
+  }
+
+  function bindEditableButton(el) {
+    const id = el.dataset.btnId;
     if (!id) return;
     let dragPid = null;
-    let sx = 0, sy = 0, ox = 0, oy = 0;
+    let sx = 0, sy = 0, ox = 0, oy = 0, zoneScale = 1;
 
     el.addEventListener("pointerdown", (e) => {
       if (!editMode) return;
@@ -316,11 +514,22 @@
       e.stopImmediatePropagation();
       dragPid = e.pointerId;
       try { el.setPointerCapture(e.pointerId); } catch (_) {}
-      const cur = prefs.offsets[id] || { x: 0, y: 0 };
+      selectBtnForEdit(id);
+      haptic();
+      window.sfSfx?.click();
+
+      const cfg = (curSlot().btns && curSlot().btns[id]) || {};
       sx = e.clientX;
       sy = e.clientY;
-      ox = cur.x;
-      oy = cur.y;
+      ox = cfg.x || 0;
+      oy = cfg.y || 0;
+      // Measure actual scale of parent zone so finger tracks button 1:1
+      const zone = el.closest(".sf-zone-left, .sf-zone-right, .sf-2p-left, .sf-2p-right");
+      if (zone && zone.offsetWidth > 0) {
+        zoneScale = Math.max(0.45, zone.getBoundingClientRect().width / zone.offsetWidth);
+      } else {
+        zoneScale = 1;
+      }
       el.classList.add("dragging");
     }, { capture: true, passive: false });
 
@@ -328,21 +537,62 @@
       if (!editMode || e.pointerId !== dragPid) return;
       e.preventDefault();
       e.stopImmediatePropagation();
-      const nx = Math.round(ox + (e.clientX - sx));
-      const ny = Math.round(oy + (e.clientY - sy));
-      prefs.offsets[id] = { x: nx, y: ny };
-      el.style.setProperty("--dx", nx + "px");
-      el.style.setProperty("--dy", ny + "px");
+      let nx = ox + (e.clientX - sx) / zoneScale;
+      let ny = oy + (e.clientY - sy) / zoneScale;
+      if (store.snapGrid) {
+        nx = Math.round(nx / 12) * 12;
+        ny = Math.round(ny / 12) * 12;
+      } else {
+        nx = Math.round(nx);
+        ny = Math.round(ny);
+      }
+      const cfg = ensureBtnCfg(id);
+      cfg.x = nx;
+      cfg.y = ny;
+      el.style.setProperty("--bx", nx + "px");
+      el.style.setProperty("--by", ny + "px");
     }, { capture: true, passive: false });
 
     const stop = (e) => {
       if (e.pointerId !== dragPid) return;
       dragPid = null;
       el.classList.remove("dragging");
-      savePrefs();
+      saveStore();
     };
     el.addEventListener("pointerup", stop, { capture: true });
     el.addEventListener("pointercancel", stop, { capture: true });
+  }
+
+  function exportSlotCode() {
+    try {
+      const json = JSON.stringify(curSlot());
+      const bytes = new TextEncoder().encode(json);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return "SF1-" + btoa(bin);
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function importSlotCode(codeRaw) {
+    try {
+      const trimmed = String(codeRaw || "").trim();
+      if (!trimmed.startsWith("SF1-")) return false;
+      const bin = atob(trimmed.slice(4));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const json = new TextDecoder().decode(bytes);
+      const parsed = JSON.parse(json);
+      if (!parsed || typeof parsed !== "object") return false;
+      store.slots[store.activeSlot] = sanitizeSlot(parsed, curSlot().layout, curSlot().skin);
+      saveStore();
+      applyUiState();
+      updateEditorPropsBar();
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   // -------------------------------------------------------------------------
@@ -423,7 +673,7 @@
       if (!hostEl) return;
       hostEl.addEventListener("pointerdown", (e) => {
         if (editMode) return;
-        if (isFloat && !prefs.floatingStick) return;
+        if (isFloat && !curSlot().floatingStick) return;
         e.preventDefault();
         if (activePointerId !== null) return;
         activePointerId = e.pointerId;
@@ -543,7 +793,7 @@
   }
 
   // -------------------------------------------------------------------------
-  // Multi-touch Action Button (with Aim Slider + Smart 1-Tap Roll / Swap)
+  // Multi-touch Action Button (with Aim Release Order Fix + Smart Macros)
   // -------------------------------------------------------------------------
   function bindButton(btnEl, player, action) {
     if (!btnEl) return;
@@ -576,7 +826,6 @@
       if (hadAim) aimPid = null;
       if (pointers.size === 0) {
         btnEl.classList.remove("pressed");
-        // Release Shoot / Grenade BEFORE releasing Up/Down aim so the shot keeps the aimed angle!
         dispatchAct(false);
       }
       if (hadAim) {
@@ -634,7 +883,7 @@
     if (connected.length === 0) return;
 
     connected.slice(0, 2).forEach((pad, idx) => {
-      const player = (connected.length === 1 && prefs.padForP2) ? 2 : (idx + 1);
+      const player = (connected.length === 1 && store.padForP2) ? 2 : (idx + 1);
       const b = pad.buttons || [];
       const axX = pad.axes?.[0] || 0;
       const axY = pad.axes?.[1] || 0;
@@ -669,79 +918,101 @@
   // -------------------------------------------------------------------------
   function setEditMode(active) {
     editMode = Boolean(active);
-    if (editMode) releaseAll();
+    if (editMode) {
+      releaseAll();
+      selectedBtnId = null;
+    }
     const layer = document.getElementById("gamepad-layer");
     const bar = document.getElementById("sf-edit-bar");
+    const grid = document.getElementById("sf-edit-grid");
     if (layer) layer.classList.toggle("editing", editMode);
     if (bar) bar.hidden = !editMode;
+    if (grid) grid.hidden = !(editMode && store.snapGrid);
+    applyBtnConfigs();
+    updateEditorPropsBar();
   }
 
   function applyUiState() {
+    const slot = curSlot();
+    document.body.dataset.uiTheme = store.uiTheme;
+    try { window.LavkaDisplayBridge?.setUiTheme?.(store.uiTheme); } catch (_) {}
+
     const layer = document.getElementById("gamepad-layer");
     const isGuest = Boolean(window.sfOnline?.isGuestConnected());
-    const effectiveMode = isGuest ? "1p" : prefs.mode;
+    const isSpec = Boolean(window.sfOnline?.isSpectator?.());
+    const effectiveMode = isSpec ? "off" : (isGuest ? "1p" : store.mode);
 
     if (layer) {
       layer.dataset.mode = effectiveMode;
-      layer.dataset.layout = prefs.layout;
-      layer.dataset.skin = prefs.skin;
-      layer.dataset.extra = prefs.extraActions ? "1" : "0";
-      layer.dataset.floatStick = prefs.floatingStick ? "1" : "0";
-      layer.style.setProperty("--gp-opacity", String(prefs.opacity));
-      layer.style.setProperty("--gp-scale", String(prefs.scale));
+      layer.dataset.layout = slot.layout;
+      layer.dataset.skin = slot.skin;
+      layer.dataset.extra = slot.extraActions ? "1" : "0";
+      layer.dataset.floatStick = slot.floatingStick ? "1" : "0";
+      layer.style.setProperty("--gp-opacity", String(slot.opacity));
+      layer.style.setProperty("--gp-scale", String(slot.scale));
       layer.hidden = (effectiveMode === "off");
     }
 
-    window.sfSetReserveMargins?.(prefs.reserveMargins);
-    applyOffsets();
+    window.sfSetReserveMargins?.(store.reserveMargins);
+    applyBtnConfigs();
+    if (editMode) updateEditorPropsBar();
 
     const guestTag = document.getElementById("sf-guest-badge");
-    if (guestTag) guestTag.hidden = !isGuest;
+    if (guestTag) {
+      guestTag.hidden = !isGuest;
+      if (isGuest) guestTag.textContent = isSpec ? "👁 РЕЖИМ ЗРИТЕЛЯ" : "ИГРОК 2 · ОНЛАЙН";
+    }
 
     const modeBtn = document.getElementById("sf-btn-mode");
     if (modeBtn) {
-      modeBtn.textContent = isGuest ? "ИГРОК 2" : (prefs.mode === "2p" ? "2P ЛОК." : prefs.mode === "off" ? "СКРЫТО" : "1P");
-      modeBtn.classList.toggle("accent", prefs.mode === "2p" || isGuest);
+      modeBtn.textContent = isSpec ? "ЗРИТ." : isGuest ? "ИГРОК 2" : (store.mode === "2p" ? "2P ЛОК." : store.mode === "off" ? "СКРЫТО" : "1P");
+      modeBtn.classList.toggle("accent", store.mode === "2p" || isGuest);
     }
 
+    document.querySelectorAll("[data-set-theme]").forEach((el) => {
+      el.classList.toggle("active", el.dataset.setTheme === store.uiTheme);
+    });
     document.querySelectorAll("[data-set-screen]").forEach((el) => {
       const cur = window.sfGetDisplayMode?.() || "wide";
       const match = el.dataset.setScreen === cur || (el.dataset.setScreen === "fields" && cur === "4:3");
       el.classList.toggle("active", match);
     });
+    document.querySelectorAll("[data-set-slot]").forEach((el) => {
+      el.classList.toggle("active", Number(el.dataset.setSlot) === store.activeSlot);
+    });
     document.querySelectorAll("[data-set-mode]").forEach((el) => {
-      el.classList.toggle("active", el.dataset.setMode === prefs.mode);
+      el.classList.toggle("active", el.dataset.setMode === store.mode);
     });
     document.querySelectorAll("[data-set-layout]").forEach((el) => {
-      el.classList.toggle("active", el.dataset.setLayout === prefs.layout);
+      el.classList.toggle("active", el.dataset.setLayout === slot.layout);
     });
     document.querySelectorAll("[data-set-skin]").forEach((el) => {
-      el.classList.toggle("active", el.dataset.setSkin === prefs.skin);
+      el.classList.toggle("active", el.dataset.setSkin === slot.skin);
     });
     document.querySelectorAll("[data-set-haptic]").forEach((el) => {
-      el.classList.toggle("active", Number(el.dataset.setHaptic) === prefs.haptic);
+      el.classList.toggle("active", Number(el.dataset.setHaptic) === store.haptic);
     });
     document.querySelectorAll("[data-set-scale]").forEach((el) => {
-      el.classList.toggle("active", Math.abs(Number(el.dataset.setScale) - prefs.scale) < 0.05);
+      el.classList.toggle("active", Math.abs(Number(el.dataset.setScale) - slot.scale) < 0.05);
     });
 
     const opRange = document.getElementById("sf-opt-opacity");
     const opVal = document.getElementById("sf-opt-opacity-val");
-    if (opRange) opRange.value = String(Math.round(prefs.opacity * 100));
-    if (opVal) opVal.textContent = Math.round(prefs.opacity * 100) + "%";
+    if (opRange) opRange.value = String(Math.round(slot.opacity * 100));
+    if (opVal) opVal.textContent = Math.round(slot.opacity * 100) + "%";
 
     const extraToggle = document.getElementById("sf-opt-extra");
-    if (extraToggle) extraToggle.checked = prefs.extraActions;
+    if (extraToggle) extraToggle.checked = slot.extraActions;
     const floatToggle = document.getElementById("sf-opt-float");
-    if (floatToggle) floatToggle.checked = prefs.floatingStick;
+    if (floatToggle) floatToggle.checked = slot.floatingStick;
     const resToggle = document.getElementById("sf-opt-margins");
-    if (resToggle) resToggle.checked = prefs.reserveMargins;
+    if (resToggle) resToggle.checked = store.reserveMargins;
     const p2Toggle = document.getElementById("sf-opt-pad2");
-    if (p2Toggle) p2Toggle.checked = prefs.padForP2;
+    if (p2Toggle) p2Toggle.checked = store.padForP2;
   }
 
   function init() {
-    document.querySelectorAll("[data-drag-id]").forEach(bindDraggable);
+    document.querySelectorAll("[data-btn-id]").forEach(bindEditableButton);
 
     bindStick(document.getElementById("dpad-1p-stick"), 1, document.getElementById("sf-float-zone"));
     bindCrossDpad(document.getElementById("dpad-1p-cross"), 1);
@@ -762,12 +1033,13 @@
     if (modeBtn) {
       modeBtn.addEventListener("click", () => {
         haptic();
+        window.sfSfx?.click();
         if (window.sfOnline?.isGuestConnected()) return;
         const order = ["1p", "2p", "off"];
-        const next = order[(order.indexOf(prefs.mode) + 1) % order.length];
+        const next = order[(order.indexOf(store.mode) + 1) % order.length];
         releaseAll();
-        prefs.mode = next;
-        savePrefs();
+        store.mode = next;
+        saveStore();
         applyUiState();
       });
     }
@@ -775,17 +1047,26 @@
     const cfgBtn = document.getElementById("sf-btn-cfg");
     const cfgModal = document.getElementById("settings-modal");
     const cfgClose = document.getElementById("sf-cfg-close");
-    if (cfgBtn && cfgModal) cfgBtn.addEventListener("click", () => { haptic(); cfgModal.hidden = false; });
-    if (cfgClose && cfgModal) cfgClose.addEventListener("click", () => { haptic(); cfgModal.hidden = true; window.sfFocusPlayer?.(); });
+    if (cfgBtn && cfgModal) cfgBtn.addEventListener("click", () => { haptic(); window.sfSfx?.click(); if (editMode) setEditMode(false); cfgModal.hidden = false; });
+    if (cfgClose && cfgModal) cfgClose.addEventListener("click", () => { haptic(); window.sfSfx?.back(); cfgModal.hidden = true; window.sfFocusPlayer?.(); });
     if (cfgModal) {
       cfgModal.addEventListener("click", (e) => {
-        if (e.target === cfgModal) { cfgModal.hidden = true; window.sfFocusPlayer?.(); }
+        if (e.target === cfgModal) { window.sfSfx?.back(); cfgModal.hidden = true; window.sfFocusPlayer?.(); }
       });
     }
 
+    document.querySelectorAll("[data-set-theme]").forEach((el) => {
+      el.addEventListener("click", () => {
+        haptic(); window.sfSfx?.toggle();
+        store.uiTheme = el.dataset.setTheme;
+        saveStore();
+        applyUiState();
+      });
+    });
+
     document.querySelectorAll("[data-set-screen]").forEach((el) => {
       el.addEventListener("click", () => {
-        haptic();
+        haptic(); window.sfSfx?.toggle();
         const nextScreen = el.dataset.setScreen;
         window.flashSetDisplayMode?.(nextScreen);
         try { window.LavkaDisplayBridge?.setMode?.(nextScreen); } catch (_) {}
@@ -793,67 +1074,177 @@
       });
     });
 
+    document.querySelectorAll("[data-set-slot], [data-edit-slot]").forEach((el) => {
+      el.addEventListener("click", () => {
+        haptic(); window.sfSfx?.confirm();
+        const idx = Number(el.dataset.setSlot ?? el.dataset.editSlot);
+        if ([0, 1, 2].includes(idx)) {
+          store.activeSlot = idx;
+          selectedBtnId = null;
+          saveStore();
+          applyUiState();
+        }
+      });
+    });
+
     document.querySelectorAll("[data-set-mode]").forEach((el) => {
-      el.addEventListener("click", () => { haptic(); releaseAll(); prefs.mode = el.dataset.setMode; savePrefs(); applyUiState(); });
+      el.addEventListener("click", () => { haptic(); window.sfSfx?.toggle(); releaseAll(); store.mode = el.dataset.setMode; saveStore(); applyUiState(); });
     });
     document.querySelectorAll("[data-set-layout]").forEach((el) => {
       el.addEventListener("click", () => {
-        haptic();
+        haptic(); window.sfSfx?.toggle();
         releaseAll();
-        prefs.layout = el.dataset.setLayout;
-        if (prefs.mode === "off") prefs.mode = "1p";
-        savePrefs();
+        curSlot().layout = el.dataset.setLayout;
+        if (store.mode === "off") store.mode = "1p";
+        saveStore();
         applyUiState();
       });
     });
     document.querySelectorAll("[data-set-skin]").forEach((el) => {
-      el.addEventListener("click", () => { haptic(); prefs.skin = el.dataset.setSkin; savePrefs(); applyUiState(); });
+      el.addEventListener("click", () => { haptic(); window.sfSfx?.toggle(); curSlot().skin = el.dataset.setSkin; saveStore(); applyUiState(); });
     });
     document.querySelectorAll("[data-set-haptic]").forEach((el) => {
-      el.addEventListener("click", () => { prefs.haptic = Number(el.dataset.setHaptic); savePrefs(); haptic(); applyUiState(); });
+      el.addEventListener("click", () => { store.haptic = Number(el.dataset.setHaptic); saveStore(); haptic(); window.sfSfx?.toggle(); applyUiState(); });
     });
     document.querySelectorAll("[data-set-scale]").forEach((el) => {
-      el.addEventListener("click", () => { haptic(); prefs.scale = Number(el.dataset.setScale); savePrefs(); applyUiState(); });
+      el.addEventListener("click", () => { haptic(); window.sfSfx?.toggle(); curSlot().scale = Number(el.dataset.setScale); saveStore(); applyUiState(); });
     });
 
     const extraToggle = document.getElementById("sf-opt-extra");
-    if (extraToggle) extraToggle.addEventListener("change", () => { prefs.extraActions = extraToggle.checked; savePrefs(); applyUiState(); });
+    if (extraToggle) extraToggle.addEventListener("change", () => { window.sfSfx?.toggle(); curSlot().extraActions = extraToggle.checked; saveStore(); applyUiState(); });
 
     const floatToggle = document.getElementById("sf-opt-float");
-    if (floatToggle) floatToggle.addEventListener("change", () => { prefs.floatingStick = floatToggle.checked; savePrefs(); applyUiState(); });
+    if (floatToggle) floatToggle.addEventListener("change", () => { window.sfSfx?.toggle(); curSlot().floatingStick = floatToggle.checked; saveStore(); applyUiState(); });
 
     const opRange = document.getElementById("sf-opt-opacity");
-    if (opRange) opRange.addEventListener("input", () => { prefs.opacity = Number(opRange.value) / 100; savePrefs(); applyUiState(); });
+    if (opRange) opRange.addEventListener("input", () => { curSlot().opacity = Number(opRange.value) / 100; saveStore(); applyUiState(); });
 
     const resToggle = document.getElementById("sf-opt-margins");
-    if (resToggle) resToggle.addEventListener("change", () => { prefs.reserveMargins = resToggle.checked; savePrefs(); applyUiState(); });
+    if (resToggle) resToggle.addEventListener("change", () => { window.sfSfx?.toggle(); store.reserveMargins = resToggle.checked; saveStore(); applyUiState(); });
 
     const p2Toggle = document.getElementById("sf-opt-pad2");
-    if (p2Toggle) p2Toggle.addEventListener("change", () => { prefs.padForP2 = p2Toggle.checked; savePrefs(); });
+    if (p2Toggle) p2Toggle.addEventListener("change", () => { window.sfSfx?.toggle(); store.padForP2 = p2Toggle.checked; saveStore(); });
 
+    // Editor toolbar controls
     const editStartBtn = document.getElementById("sf-btn-edit-layout");
     const editDoneBtn = document.getElementById("sf-edit-done");
     const editResetBtn = document.getElementById("sf-edit-reset");
+    const snapBtn = document.getElementById("sf-edit-snap");
+    const ebScale = document.getElementById("sf-eb-scale");
+    const ebOp = document.getElementById("sf-eb-op");
+    const ebHide = document.getElementById("sf-eb-hide");
+    const ebResetOne = document.getElementById("sf-eb-reset-one");
+
     if (editStartBtn) {
       editStartBtn.addEventListener("click", () => {
-        haptic();
+        haptic(); window.sfSfx?.confirm();
         if (cfgModal) cfgModal.hidden = true;
-        if (prefs.mode === "off") { prefs.mode = "1p"; savePrefs(); applyUiState(); }
+        if (store.mode === "off") { store.mode = "1p"; saveStore(); applyUiState(); }
         setEditMode(true);
       });
     }
-    if (editDoneBtn) editDoneBtn.addEventListener("click", () => { haptic(); setEditMode(false); window.sfFocusPlayer?.(); });
+    if (editDoneBtn) editDoneBtn.addEventListener("click", () => { haptic(); window.sfSfx?.confirm(); saveStore(); setEditMode(false); window.sfFocusPlayer?.(); });
     if (editResetBtn) {
       editResetBtn.addEventListener("click", () => {
-        haptic();
-        prefs.offsets = {};
-        savePrefs();
-        applyOffsets();
+        haptic(); window.sfSfx?.back();
+        curSlot().btns = {};
+        selectedBtnId = null;
+        saveStore();
+        applyBtnConfigs();
+        updateEditorPropsBar();
+      });
+    }
+    if (snapBtn) {
+      snapBtn.addEventListener("click", () => {
+        haptic(); window.sfSfx?.toggle();
+        store.snapGrid = !store.snapGrid;
+        saveStore();
+        updateEditorPropsBar();
+      });
+    }
+    if (ebScale) {
+      ebScale.addEventListener("input", () => {
+        if (!selectedBtnId) return;
+        const val = Number(ebScale.value) / 100;
+        ensureBtnCfg(selectedBtnId).s = Number(val.toFixed(2));
+        applyBtnConfigs();
+        updateEditorPropsBar();
+      });
+      ebScale.addEventListener("change", saveStore);
+    }
+    if (ebOp) {
+      ebOp.addEventListener("input", () => {
+        if (!selectedBtnId) return;
+        const val = Number(ebOp.value) / 100;
+        ensureBtnCfg(selectedBtnId).o = Number(val.toFixed(2));
+        applyBtnConfigs();
+        updateEditorPropsBar();
+      });
+      ebOp.addEventListener("change", saveStore);
+    }
+    if (ebHide) {
+      ebHide.addEventListener("click", () => {
+        if (!selectedBtnId) return;
+        haptic(); window.sfSfx?.toggle();
+        const cfg = ensureBtnCfg(selectedBtnId);
+        cfg.h = !cfg.h;
+        saveStore();
+        applyBtnConfigs();
+        updateEditorPropsBar();
+      });
+    }
+    if (ebResetOne) {
+      ebResetOne.addEventListener("click", () => {
+        if (!selectedBtnId) return;
+        haptic(); window.sfSfx?.back();
+        if (curSlot().btns) delete curSlot().btns[selectedBtnId];
+        saveStore();
+        applyBtnConfigs();
+        updateEditorPropsBar();
       });
     }
 
-    document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") releaseAll(); });
-    window.addEventListener("blur", releaseAll);
+    // Layout Code Modal
+    const codeBtn = document.getElementById("sf-edit-code");
+    const codeModal = document.getElementById("sf-code-modal");
+    const codeClose = document.getElementById("sf-code-close");
+    const codeText = document.getElementById("sf-layout-code-text");
+    const codeCopy = document.getElementById("sf-code-copy");
+    const codeApply = document.getElementById("sf-code-apply");
+    if (codeBtn && codeModal && codeText) {
+      codeBtn.addEventListener("click", () => {
+        haptic(); window.sfSfx?.click();
+        codeText.value = exportSlotCode();
+        codeModal.hidden = false;
+      });
+    }
+    if (codeClose && codeModal) codeClose.addEventListener("click", () => { window.sfSfx?.back(); codeModal.hidden = true; });
+    if (codeModal) codeModal.addEventListener("click", (e) => { if (e.target === codeModal) codeModal.hidden = true; });
+    if (codeCopy && codeText) {
+      codeCopy.addEventListener("click", () => {
+        haptic(); window.sfSfx?.confirm();
+        try { navigator.clipboard?.writeText(codeText.value); } catch (_) {}
+        codeCopy.textContent = "СКОПИРОВАНО ✓";
+        window.setTimeout(() => { codeCopy.textContent = "📋 КОПИРОВАТЬ"; }, 1400);
+      });
+    }
+    if (codeApply && codeText) {
+      codeApply.addEventListener("click", () => {
+        haptic();
+        if (importSlotCode(codeText.value)) {
+          window.sfSfx?.confirm();
+          codeApply.textContent = "ПРИМЕНЕНО ✓";
+          window.setTimeout(() => {
+            codeApply.textContent = "✓ ПРИМЕНИТЬ КОД";
+            if (codeModal) codeModal.hidden = true;
+          }, 900);
+        } else {
+          window.sfSfx?.back();
+          codeApply.textContent = "НЕВЕРНЫЙ КОД";
+          window.setTimeout(() => { codeApply.textContent = "✓ ПРИМЕНИТЬ КОД"; }, 1400);
+        }
+      });
+    }
 
     window.addEventListener("sf:layout", () => {
       const cur = window.sfGetDisplayMode?.() || "wide";
@@ -862,6 +1253,9 @@
         el.classList.toggle("active", match);
       });
     });
+
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") releaseAll(); });
+    window.addEventListener("blur", releaseAll);
 
     applyUiState();
     window.requestAnimationFrame(pollGamepads);

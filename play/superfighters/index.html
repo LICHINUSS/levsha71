@@ -6,6 +6,7 @@
   <title>Superfighters</title>
   <link rel="stylesheet" href="player.css">
   <script defer src="pack.js"></script>
+  <script defer src="sfx.js"></script>
   <script defer src="ambient-fullscreen.js"></script>
   <script defer src="runtime/ruffle.js"></script>
   <script defer src="lavka-sync.js"></script>
@@ -13,40 +14,116 @@
   <script defer src="online.js"></script>
   <script defer src="player.js"></script>
 </head>
-<body>
+<body data-ui-theme="sf">
   <main id="stage" aria-label="Superfighters"></main>
 
   <div id="remote-video-wrap" hidden>
     <video id="remote-video" autoplay playsinline hidden></video>
   </div>
 
+  <!-- Loading Splash -->
   <div id="status" role="status">
-    <div class="sf-splash-badge" style="padding:4px;overflow:hidden;background:#000">
-      <img src="sf-logo.png" alt="SF" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated">
+    <div class="sf-splash-badge">
+      <img src="sf-logo.png" alt="SF">
     </div>
     <div class="sf-splash-title">SUPERFIGHTERS</div>
     <div class="sf-splash-sub">Загружаем арену…</div>
     <div class="sf-splash-bar"><span class="sf-splash-fill"></span></div>
   </div>
 
-  <!-- Top-left quick bar (strictly inside left margin) -->
+  <!-- Top-left quick bar -->
   <div id="sf-topbar">
     <button type="button" class="sf-pill" id="sf-btn-mode">1P</button>
     <button type="button" class="sf-pill" id="sf-btn-cfg" aria-label="Настройки">⚙</button>
     <button type="button" class="sf-pill" id="sf-btn-online">ОНЛАЙН</button>
   </div>
 
-  <div id="sf-guest-badge" hidden>ИГРОК 2 · ОНЛАЙН</div>
+  <!-- Online Active Match HUD (authentic Superfighters style) -->
+  <div id="sf-online-hud" hidden>
+    <div class="sf-hud-score">
+      <span class="sf-hud-name p1" id="sf-hud-p1">P1</span>
+      <button type="button" class="sf-hud-num p1" id="sf-score-p1" title="+1 Игроку 1">0</button>
+      <span class="sf-hud-sep">:</span>
+      <button type="button" class="sf-hud-num p2" id="sf-score-p2" title="+1 Игроку 2">0</button>
+      <span class="sf-hud-name p2" id="sf-hud-p2">P2</span>
+      <button type="button" class="sf-hud-mini" id="sf-score-reset" title="Сбросить счёт">↺</button>
+    </div>
+    <div class="sf-hud-tools">
+      <span class="sf-hud-sig" id="sf-hud-sig">● --мс</span>
+      <button type="button" class="sf-hud-tool" id="sf-btn-mic" title="Голосовой чат">🎙</button>
+      <button type="button" class="sf-hud-tool" id="sf-btn-emote" title="Эмоции">☺</button>
+    </div>
+    <div class="sf-emote-picker" id="sf-emote-picker" hidden>
+      <button type="button" data-emote="fire">🔥 КРАСИВО!</button>
+      <button type="button" data-emote="haha">😂 ХА-ХА!</button>
+      <button type="button" data-emote="oops">😱 ОЙ!</button>
+      <button type="button" data-emote="rematch">🤜 РЕВАНШ!</button>
+    </div>
+  </div>
 
-  <!-- Drag Layout Editor Banner -->
+  <div id="sf-guest-badge" hidden>ИГРОК 2 · ОНЛАЙН</div>
+  <button type="button" id="sf-sound-unlock" hidden>🔊 ВКЛЮЧИТЬ ЗВУК БОЯ</button>
+
+  <!-- VS Match Intro Banner -->
+  <div id="sf-vs-banner" hidden>
+    <div class="sf-vs-inner">
+      <span class="sf-vs-p1" id="sf-vs-p1">ИГРОК 1</span>
+      <span class="sf-vs-mid">VS</span>
+      <span class="sf-vs-p2" id="sf-vs-p2">ИГРОК 2</span>
+    </div>
+  </div>
+
+  <!-- Pixel Emote Speech Bubble -->
+  <div id="sf-emote-toast" hidden></div>
+
+  <!-- Host Paused Overlay (for Guest / Spectators) -->
+  <div id="sf-host-pause" hidden>
+    <div class="sf-pause-box">
+      <div class="sf-pause-title">⏸ ХОСТ НА ПАУЗЕ</div>
+      <div class="sf-pause-sub">Ждём возвращения Игрока 1…</div>
+    </div>
+  </div>
+
+  <!-- Incoming Friend Invite Toast -->
+  <div id="sf-invite-toast" hidden>
+    <div class="sf-inv-text" id="sf-inv-text">★ ДРУГ ЗОВЁТ В БОЙ!</div>
+    <div class="sf-inv-btns">
+      <button type="button" class="sf-cta" id="sf-inv-accept">▶ В БОЙ</button>
+      <button type="button" class="sf-cta secondary" id="sf-inv-decline">✕</button>
+    </div>
+  </div>
+
+  <!-- Per-Button Layout Editor Grid & Toolbar (PUBG/CODM level) -->
+  <div id="sf-edit-grid" hidden></div>
   <div id="sf-edit-bar" hidden>
-    <span>Перетащите кнопки куда удобно</span>
-    <button type="button" class="sf-cta secondary" id="sf-edit-reset" style="padding:5px 9px;font-size:11px">СБРОСИТЬ</button>
-    <button type="button" class="sf-cta" id="sf-edit-done" style="padding:5px 10px;font-size:11px">ГОТОВО</button>
+    <div class="sf-edit-row">
+      <span class="sf-edit-sel" id="sf-edit-sel-name">НАЖМИТЕ НА КНОПКУ</span>
+      <div class="sf-edit-slots">
+        <button type="button" class="sf-mini-pill" data-edit-slot="0">1</button>
+        <button type="button" class="sf-mini-pill" data-edit-slot="1">2</button>
+        <button type="button" class="sf-mini-pill" data-edit-slot="2">3</button>
+      </div>
+      <button type="button" class="sf-mini-pill active" id="sf-edit-snap">🧲 СЕТКА</button>
+      <button type="button" class="sf-mini-pill" id="sf-edit-code">📋 КОД</button>
+      <button type="button" class="sf-cta" id="sf-edit-done" style="padding:4px 10px;font-size:11px">✓ ГОТОВО</button>
+    </div>
+    <div class="sf-edit-row sf-edit-props" id="sf-edit-props">
+      <label class="sf-edit-slider">
+        <span>РАЗМЕР <b id="sf-eb-scale-val">100%</b></span>
+        <input type="range" id="sf-eb-scale" min="65" max="150" value="100">
+      </label>
+      <label class="sf-edit-slider">
+        <span>ПРОЗР. <b id="sf-eb-op-val">100%</b></span>
+        <input type="range" id="sf-eb-op" min="25" max="100" value="100">
+      </label>
+      <button type="button" class="sf-mini-pill" id="sf-eb-hide">👁 СКРЫТЬ</button>
+      <button type="button" class="sf-mini-pill" id="sf-eb-reset-one">↺ КНОПКА</button>
+      <button type="button" class="sf-mini-pill danger" id="sf-edit-reset">↺ ВСЁ</button>
+    </div>
   </div>
 
   <!-- Adaptive Multi-Style Gamepad Layer -->
-  <div id="gamepad-layer" data-mode="1p" data-layout="modern" data-skin="metal" data-extra="1">
+  <div id="gamepad-layer" data-mode="1p" data-layout="modern" data-skin="pixel" data-extra="1" data-float-stick="1">
 
     <!-- ===================== 1P / ONLINE GUEST ===================== -->
     <div id="gp-1p">
@@ -55,12 +132,12 @@
       <div class="sf-layout-modern">
         <div id="sf-float-zone" aria-hidden="true"></div>
         <div class="sf-zone-left">
-          <div class="sf-util-row" data-drag-id="mod_util_l">
-            <div class="sf-btn mini-key" data-act="back">↩</div>
-            <div class="sf-btn mini-key sprint sf-extra-act" data-act="sprint">⚡ БЕГ</div>
-            <div class="sf-btn mini-key roll sf-extra-act" data-act="roll">↻ КУВЫРОК</div>
+          <div class="sf-util-row">
+            <div class="sf-btn mini-key" data-act="back" data-btn-id="mod_back" data-btn-name="НАЗАД ↩">↩</div>
+            <div class="sf-btn mini-key sprint sf-extra-act" data-act="sprint" data-btn-id="mod_sprint" data-btn-name="БЕГ ⚡">⚡ БЕГ</div>
+            <div class="sf-btn mini-key roll sf-extra-act" data-act="roll" data-btn-id="mod_roll" data-btn-name="КУВЫРОК ↻">↻ КУВЫРОК</div>
           </div>
-          <div class="sf-stick" id="dpad-1p-stick" data-drag-id="mod_stick">
+          <div class="sf-stick" id="dpad-1p-stick" data-btn-id="mod_stick" data-btn-name="СТИК">
             <div class="sf-stick-ring"></div>
             <div class="sf-dir up" data-dir="up">▲</div>
             <div class="sf-dir down" data-dir="down">▼</div>
@@ -71,30 +148,30 @@
         </div>
 
         <div class="sf-zone-right">
-          <div class="sf-util-row" data-drag-id="mod_util_r">
-            <div class="sf-btn mini-key swap sf-extra-act" data-act="swap">⇄ ВЗЯТЬ</div>
-            <div class="sf-btn mini-key accept" data-act="accept">✓ ОК</div>
+          <div class="sf-util-row">
+            <div class="sf-btn mini-key swap sf-extra-act" data-act="swap" data-btn-id="mod_swap" data-btn-name="ВЗЯТЬ ⇄">⇄ ВЗЯТЬ</div>
+            <div class="sf-btn mini-key accept" data-act="accept" data-btn-id="mod_accept" data-btn-name="ОК ✓">✓ ОК</div>
           </div>
-          <div class="sf-radial-cluster" data-drag-id="mod_cluster">
-            <div class="sf-btn circle jump pos-mod-jump" data-act="up">
+          <div class="sf-radial-cluster">
+            <div class="sf-btn circle jump pos-mod-jump" data-act="up" data-btn-id="mod_jump" data-btn-name="ПРЫЖОК">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
               <span class="sf-lbl">ПРЫЖОК</span>
             </div>
-            <div class="sf-btn circle melee pos-mod-melee" data-act="melee">
+            <div class="sf-btn circle melee pos-mod-melee" data-act="melee" data-btn-id="mod_melee" data-btn-name="УДАР">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 4a1.5 1.5 0 0 1 1.5 1.5V10h1V4.5a1.5 1.5 0 0 1 3 0V10h1V5.5a1.5 1.5 0 0 1 3 0V11h.5a1.5 1.5 0 0 1 1.5 1.5v3.2a5.8 5.8 0 0 1-5.8 5.8H11a5.5 5.5 0 0 1-5.1-3.4l-1.5-3.6a1.5 1.5 0 0 1 2.4-1.7L8 14V5.5A1.5 1.5 0 0 1 9.5 4z"/></svg>
               <span class="sf-lbl">УДАР</span>
             </div>
-            <div class="sf-btn circle grenade pos-mod-grenade" data-act="grenade" data-aim="1">
+            <div class="sf-btn circle grenade pos-mod-grenade" data-act="grenade" data-aim="1" data-btn-id="mod_grenade" data-btn-name="ГРАНАТА">
               <span class="sf-aim-ind top">▲</span>
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 2h5v2h-2v1.3c1.8.4 3.2 1.8 3.7 3.7H18v2h-1v4a5 5 0 0 1-10 0v-4H6V9h1.3c.5-1.9 1.9-3.3 3.7-3.7V4H10V2zm-1 9v2h6v-2H9zm0 3.5v.5a3 3 0 0 0 6 0v-.5H9z"/></svg>
               <span class="sf-lbl">ГРАНАТА</span>
               <span class="sf-aim-ind bot">▼</span>
             </div>
-            <div class="sf-btn circle powerup pos-mod-slowmo" data-act="powerup">
+            <div class="sf-btn circle powerup pos-mod-slowmo" data-act="powerup" data-btn-id="mod_slowmo" data-btn-name="СЛОУ">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M8 3v3.5c0 1.8 1.4 3.3 4 5.5 2.6-2.2 4-3.7 4-5.5V3M8 21v-3.5c0-1.8 1.4-3.3 4-5.5 2.6 2.2 4 3.7 4 5.5V21"/></svg>
               <span class="sf-lbl">СЛОУ</span>
             </div>
-            <div class="sf-btn circle shoot hero pos-mod-shoot" data-act="shoot" data-aim="1">
+            <div class="sf-btn circle shoot hero pos-mod-shoot" data-act="shoot" data-aim="1" data-btn-id="mod_shoot" data-btn-name="ОГОНЬ">
               <span class="sf-aim-ind top">▲</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
               <span class="sf-lbl">ОГОНЬ</span>
@@ -104,15 +181,15 @@
         </div>
       </div>
 
-      <!-- 01. CLASSIC ARCADE (Tactile Cross D-Pad + Circular Action Keys) -->
+      <!-- 01. CLASSIC ARCADE (Tactile Cross D-Pad + Action Keys) -->
       <div class="sf-layout-classic">
         <div class="sf-zone-left">
-          <div class="sf-util-row" data-drag-id="cls_util_l">
-            <div class="sf-btn mini-key" data-act="back">↩</div>
-            <div class="sf-btn mini-key sprint sf-extra-act" data-act="sprint">⚡ БЕГ</div>
-            <div class="sf-btn mini-key roll sf-extra-act" data-act="roll">↻ КУВЫРОК</div>
+          <div class="sf-util-row">
+            <div class="sf-btn mini-key" data-act="back" data-btn-id="cls_back" data-btn-name="НАЗАД ↩">↩</div>
+            <div class="sf-btn mini-key sprint sf-extra-act" data-act="sprint" data-btn-id="cls_sprint" data-btn-name="БЕГ ⚡">⚡ БЕГ</div>
+            <div class="sf-btn mini-key roll sf-extra-act" data-act="roll" data-btn-id="cls_roll" data-btn-name="КУВЫРОК ↻">↻ КУВЫРОК</div>
           </div>
-          <div class="sf-cross" id="dpad-1p-cross" data-drag-id="cls_cross">
+          <div class="sf-cross" id="dpad-1p-cross" data-btn-id="cls_cross" data-btn-name="КРЕСТОВИНА">
             <div class="sf-cross-h"></div>
             <div class="sf-cross-v"></div>
             <div class="sf-cross-center"></div>
@@ -124,32 +201,32 @@
         </div>
 
         <div class="sf-zone-right">
-          <div class="sf-util-row" data-drag-id="cls_util_r">
-            <div class="sf-btn mini-key swap sf-extra-act" data-act="swap">⇄ ВЗЯТЬ</div>
-            <div class="sf-btn mini-key accept" data-act="accept">✓ ОК</div>
+          <div class="sf-util-row">
+            <div class="sf-btn mini-key swap sf-extra-act" data-act="swap" data-btn-id="cls_swap" data-btn-name="ВЗЯТЬ ⇄">⇄ ВЗЯТЬ</div>
+            <div class="sf-btn mini-key accept" data-act="accept" data-btn-id="cls_accept" data-btn-name="ОК ✓">✓ ОК</div>
           </div>
-          <div class="sf-classic-grid" data-drag-id="cls_actions">
-            <div class="sf-btn circle grenade" data-act="grenade" data-aim="1">
+          <div class="sf-classic-grid">
+            <div class="sf-btn circle grenade" data-act="grenade" data-aim="1" data-btn-id="cls_grenade" data-btn-name="ГРАНАТА">
               <span class="sf-aim-ind top">▲</span>
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 2h5v2h-2v1.3c1.8.4 3.2 1.8 3.7 3.7H18v2h-1v4a5 5 0 0 1-10 0v-4H6V9h1.3c.5-1.9 1.9-3.3 3.7-3.7V4H10V2zm-1 9v2h6v-2H9zm0 3.5v.5a3 3 0 0 0 6 0v-.5H9z"/></svg>
               <span class="sf-lbl">ГРАНАТА</span>
               <span class="sf-aim-ind bot">▼</span>
             </div>
-            <div class="sf-btn circle powerup" data-act="powerup">
+            <div class="sf-btn circle powerup" data-act="powerup" data-btn-id="cls_slowmo" data-btn-name="СЛОУ">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M8 3v3.5c0 1.8 1.4 3.3 4 5.5 2.6-2.2 4-3.7 4-5.5V3M8 21v-3.5c0-1.8 1.4-3.3 4-5.5 2.6 2.2 4 3.7 4 5.5V21"/></svg>
               <span class="sf-lbl">СЛОУ</span>
             </div>
-            <div class="sf-btn circle melee" data-act="melee">
+            <div class="sf-btn circle melee" data-act="melee" data-btn-id="cls_melee" data-btn-name="УДАР">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 4a1.5 1.5 0 0 1 1.5 1.5V10h1V4.5a1.5 1.5 0 0 1 3 0V10h1V5.5a1.5 1.5 0 0 1 3 0V11h.5a1.5 1.5 0 0 1 1.5 1.5v3.2a5.8 5.8 0 0 1-5.8 5.8H11a5.5 5.5 0 0 1-5.1-3.4l-1.5-3.6a1.5 1.5 0 0 1 2.4-1.7L8 14V5.5A1.5 1.5 0 0 1 9.5 4z"/></svg>
               <span class="sf-lbl">УДАР</span>
             </div>
-            <div class="sf-btn circle shoot" data-act="shoot" data-aim="1">
+            <div class="sf-btn circle shoot" data-act="shoot" data-aim="1" data-btn-id="cls_shoot" data-btn-name="ОГОНЬ">
               <span class="sf-aim-ind top">▲</span>
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7h15.5l1.5 1.2v2.3h-2v-1h-5.5l-1 3H9.2l-1.4 6.5H4.6L6.3 12H3V7zm16 1h2v1.5h-2V8z"/></svg>
               <span class="sf-lbl">ОГОНЬ</span>
               <span class="sf-aim-ind bot">▼</span>
             </div>
-            <div class="sf-btn pill-wide jump" data-act="up" style="grid-column: span 2">
+            <div class="sf-btn pill-wide jump" data-act="up" style="grid-column: span 2" data-btn-id="cls_jump" data-btn-name="ПРЫЖОК">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
               <span class="sf-lbl">ПРЫЖОК</span>
             </div>
@@ -159,34 +236,34 @@
 
       <!-- 04. PRO CLAW GRIP (4-Finger Shoulder Triggers + Lower Combat Cluster) -->
       <div class="sf-layout-claw">
-        <div class="sf-claw-top sf-claw-top-l" data-drag-id="claw_tl">
-          <div class="sf-btn circle grenade sm" data-act="grenade" data-aim="1">
+        <div class="sf-claw-top sf-claw-top-l">
+          <div class="sf-btn circle grenade sm" data-act="grenade" data-aim="1" data-btn-id="claw_grenade" data-btn-name="ГРАНАТА">
             <span class="sf-aim-ind top">▲</span>
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 2h5v2h-2v1.3c1.8.4 3.2 1.8 3.7 3.7H18v2h-1v4a5 5 0 0 1-10 0v-4H6V9h1.3c.5-1.9 1.9-3.3 3.7-3.7V4H10V2zm-1 9v2h6v-2H9zm0 3.5v.5a3 3 0 0 0 6 0v-.5H9z"/></svg>
             <span class="sf-lbl">ГРАНАТА</span>
             <span class="sf-aim-ind bot">▼</span>
           </div>
           <div class="sf-claw-mini-col">
-            <div class="sf-btn mini-key sprint sf-extra-act" data-act="sprint">⚡ БЕГ</div>
-            <div class="sf-btn mini-key" data-act="back">↩</div>
+            <div class="sf-btn mini-key sprint sf-extra-act" data-act="sprint" data-btn-id="claw_sprint" data-btn-name="БЕГ ⚡">⚡ БЕГ</div>
+            <div class="sf-btn mini-key" data-act="back" data-btn-id="claw_back" data-btn-name="НАЗАД ↩">↩</div>
           </div>
         </div>
 
-        <div class="sf-claw-top sf-claw-top-r" data-drag-id="claw_tr">
-          <div class="sf-btn mini-key accept" data-act="accept">✓ ОК</div>
-          <div class="sf-btn circle swap sm sf-extra-act" data-act="swap">
+        <div class="sf-claw-top sf-claw-top-r">
+          <div class="sf-btn mini-key accept" data-act="accept" data-btn-id="claw_accept" data-btn-name="ОК ✓">✓ ОК</div>
+          <div class="sf-btn circle swap sm sf-extra-act" data-act="swap" data-btn-id="claw_swap" data-btn-name="ВЗЯТЬ">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>
             <span class="sf-lbl">ВЗЯТЬ</span>
           </div>
-          <div class="sf-btn circle powerup sm" data-act="powerup">
+          <div class="sf-btn circle powerup sm" data-act="powerup" data-btn-id="claw_slowmo" data-btn-name="СЛОУ">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M8 3v3.5c0 1.8 1.4 3.3 4 5.5 2.6-2.2 4-3.7 4-5.5V3M8 21v-3.5c0-1.8 1.4-3.3 4-5.5 2.6 2.2 4 3.7 4 5.5V21"/></svg>
             <span class="sf-lbl">СЛОУ</span>
           </div>
         </div>
 
         <div class="sf-zone-left">
-          <div class="sf-claw-bot-l" data-drag-id="claw_bl">
-            <div class="sf-cross compact" id="dpad-1p-claw">
+          <div class="sf-claw-bot-l">
+            <div class="sf-cross compact" id="dpad-1p-claw" data-btn-id="claw_cross" data-btn-name="КРЕСТОВИНА">
               <div class="sf-cross-h"></div>
               <div class="sf-cross-v"></div>
               <div class="sf-cross-center"></div>
@@ -195,7 +272,7 @@
               <div class="sf-cross-arm left" data-dir="left">◀</div>
               <div class="sf-cross-arm right" data-dir="right">▶</div>
             </div>
-            <div class="sf-btn circle roll xs sf-extra-act" data-act="roll">
+            <div class="sf-btn circle roll xs sf-extra-act" data-act="roll" data-btn-id="claw_roll" data-btn-name="КУВЫРОК">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>
               <span class="sf-lbl">КУВЫР.</span>
             </div>
@@ -203,16 +280,16 @@
         </div>
 
         <div class="sf-zone-right">
-          <div class="sf-claw-bot-r" data-drag-id="claw_br">
-            <div class="sf-btn circle jump pos-claw-jump" data-act="up">
+          <div class="sf-claw-bot-r">
+            <div class="sf-btn circle jump pos-claw-jump" data-act="up" data-btn-id="claw_jump" data-btn-name="ПРЫЖОК">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
               <span class="sf-lbl">ПРЫЖОК</span>
             </div>
-            <div class="sf-btn circle melee pos-claw-melee" data-act="melee">
+            <div class="sf-btn circle melee pos-claw-melee" data-act="melee" data-btn-id="claw_melee" data-btn-name="УДАР">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 4a1.5 1.5 0 0 1 1.5 1.5V10h1V4.5a1.5 1.5 0 0 1 3 0V10h1V5.5a1.5 1.5 0 0 1 3 0V11h.5a1.5 1.5 0 0 1 1.5 1.5v3.2a5.8 5.8 0 0 1-5.8 5.8H11a5.5 5.5 0 0 1-5.1-3.4l-1.5-3.6a1.5 1.5 0 0 1 2.4-1.7L8 14V5.5A1.5 1.5 0 0 1 9.5 4z"/></svg>
               <span class="sf-lbl">УДАР</span>
             </div>
-            <div class="sf-btn circle shoot hero pos-claw-shoot" data-act="shoot" data-aim="1">
+            <div class="sf-btn circle shoot hero pos-claw-shoot" data-act="shoot" data-aim="1" data-btn-id="claw_shoot" data-btn-name="ОГОНЬ">
               <span class="sf-aim-ind top">▲</span>
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7h15.5l1.5 1.2v2.3h-2v-1h-5.5l-1 3H9.2l-1.4 6.5H4.6L6.3 12H3V7zm16 1h2v1.5h-2V8z"/></svg>
               <span class="sf-lbl">ОГОНЬ</span>
@@ -229,16 +306,16 @@
       <div class="sf-2p-side sf-2p-left">
         <div class="sf-2p-head">
           <div class="sf-2p-tag p1">ИГРОК 1</div>
-          <div class="sf-btn mini-key" data-player="1" data-act="back">↩</div>
+          <div class="sf-btn mini-key" data-player="1" data-act="back" data-btn-id="2p_p1_back" data-btn-name="P1 НАЗАД">↩</div>
         </div>
-        <div class="sf-action-grid compact" data-drag-id="2p_p1_act">
-          <div class="sf-btn compact circle grenade" data-player="1" data-act="grenade" data-aim="1"><span class="sf-aim-ind top">▲</span><span class="sf-lbl">ГР</span><span class="sf-aim-ind bot">▼</span></div>
-          <div class="sf-btn compact circle powerup" data-player="1" data-act="powerup"><span class="sf-lbl">СМ</span></div>
-          <div class="sf-btn compact circle melee"   data-player="1" data-act="melee"><span class="sf-lbl">УДАР</span></div>
-          <div class="sf-btn compact circle shoot"   data-player="1" data-act="shoot" data-aim="1"><span class="sf-aim-ind top">▲</span><span class="sf-lbl">ОГОНЬ</span><span class="sf-aim-ind bot">▼</span></div>
-          <div class="sf-btn compact pill-wide jump" data-player="1" data-act="up" style="grid-column: span 2"><span class="sf-lbl">▲ ПРЫЖОК</span></div>
+        <div class="sf-action-grid compact">
+          <div class="sf-btn compact circle grenade" data-player="1" data-act="grenade" data-aim="1" data-btn-id="2p_p1_gr" data-btn-name="P1 ГРАНАТА"><span class="sf-aim-ind top">▲</span><span class="sf-lbl">ГР</span><span class="sf-aim-ind bot">▼</span></div>
+          <div class="sf-btn compact circle powerup" data-player="1" data-act="powerup" data-btn-id="2p_p1_sm" data-btn-name="P1 СЛОУ"><span class="sf-lbl">СМ</span></div>
+          <div class="sf-btn compact circle melee"   data-player="1" data-act="melee" data-btn-id="2p_p1_ml" data-btn-name="P1 УДАР"><span class="sf-lbl">УДАР</span></div>
+          <div class="sf-btn compact circle shoot"   data-player="1" data-act="shoot" data-aim="1" data-btn-id="2p_p1_sh" data-btn-name="P1 ОГОНЬ"><span class="sf-aim-ind top">▲</span><span class="sf-lbl">ОГОНЬ</span><span class="sf-aim-ind bot">▼</span></div>
+          <div class="sf-btn compact pill-wide jump" data-player="1" data-act="up" style="grid-column: span 2" data-btn-id="2p_p1_jp" data-btn-name="P1 ПРЫЖОК"><span class="sf-lbl">▲ ПРЫЖОК</span></div>
         </div>
-        <div class="sf-stick compact" id="dpad-2p-p1" data-drag-id="2p_p1_stick">
+        <div class="sf-stick compact" id="dpad-2p-p1" data-btn-id="2p_p1_stick" data-btn-name="P1 СТИК">
           <div class="sf-stick-ring"></div>
           <div class="sf-dir up" data-dir="up">▲</div>
           <div class="sf-dir down" data-dir="down">▼</div>
@@ -250,17 +327,17 @@
 
       <div class="sf-2p-side sf-2p-right">
         <div class="sf-2p-head">
-          <div class="sf-btn mini-key accept" data-player="1" data-act="accept">✓ ОК</div>
+          <div class="sf-btn mini-key accept" data-player="2" data-act="accept" data-btn-id="2p_p2_ok" data-btn-name="P2 ОК">✓ ОК</div>
           <div class="sf-2p-tag p2">ИГРОК 2</div>
         </div>
-        <div class="sf-action-grid compact" data-drag-id="2p_p2_act">
-          <div class="sf-btn compact circle grenade" data-player="2" data-act="grenade" data-aim="1"><span class="sf-aim-ind top">▲</span><span class="sf-lbl">ГР</span><span class="sf-aim-ind bot">▼</span></div>
-          <div class="sf-btn compact circle powerup" data-player="2" data-act="powerup"><span class="sf-lbl">СМ</span></div>
-          <div class="sf-btn compact circle melee"   data-player="2" data-act="melee"><span class="sf-lbl">УДАР</span></div>
-          <div class="sf-btn compact circle shoot"   data-player="2" data-act="shoot" data-aim="1"><span class="sf-aim-ind top">▲</span><span class="sf-lbl">ОГОНЬ</span><span class="sf-aim-ind bot">▼</span></div>
-          <div class="sf-btn compact pill-wide jump" data-player="2" data-act="up" style="grid-column: span 2"><span class="sf-lbl">▲ ПРЫЖОК</span></div>
+        <div class="sf-action-grid compact">
+          <div class="sf-btn compact circle grenade" data-player="2" data-act="grenade" data-aim="1" data-btn-id="2p_p2_gr" data-btn-name="P2 ГРАНАТА"><span class="sf-aim-ind top">▲</span><span class="sf-lbl">ГР</span><span class="sf-aim-ind bot">▼</span></div>
+          <div class="sf-btn compact circle powerup" data-player="2" data-act="powerup" data-btn-id="2p_p2_sm" data-btn-name="P2 СЛОУ"><span class="sf-lbl">СМ</span></div>
+          <div class="sf-btn compact circle melee"   data-player="2" data-act="melee" data-btn-id="2p_p2_ml" data-btn-name="P2 УДАР"><span class="sf-lbl">УДАР</span></div>
+          <div class="sf-btn compact circle shoot"   data-player="2" data-act="shoot" data-aim="1" data-btn-id="2p_p2_sh" data-btn-name="P2 ОГОНЬ"><span class="sf-aim-ind top">▲</span><span class="sf-lbl">ОГОНЬ</span><span class="sf-aim-ind bot">▼</span></div>
+          <div class="sf-btn compact pill-wide jump" data-player="2" data-act="up" style="grid-column: span 2" data-btn-id="2p_p2_jp" data-btn-name="P2 ПРЫЖОК"><span class="sf-lbl">▲ ПРЫЖОК</span></div>
         </div>
-        <div class="sf-stick compact p2-accent" id="dpad-2p-p2" data-drag-id="2p_p2_stick">
+        <div class="sf-stick compact p2-accent" id="dpad-2p-p2" data-btn-id="2p_p2_stick" data-btn-name="P2 СТИК">
           <div class="sf-stick-ring"></div>
           <div class="sf-dir up" data-dir="up">▲</div>
           <div class="sf-dir down" data-dir="down">▼</div>
@@ -272,59 +349,160 @@
     </div>
   </div>
 
-  <!-- Online Room Modal -->
+  <!-- Online Room, Open Lobby & Lavka Friends Modal -->
   <div class="sf-modal-bg" id="online-modal" hidden>
-    <div class="sf-modal">
+    <div class="sf-modal sf-modal-wide">
       <div class="sf-modal-head">
-        <div class="sf-modal-title">Онлайн-комната (2 игрока)</div>
+        <div class="sf-modal-title">ОНЛАЙН · МУЛЬТИПЛЕЕР</div>
         <button type="button" class="sf-close-btn" id="sf-online-close">✕</button>
       </div>
-      <div class="sf-status-line" id="sf-net-status">Выберите: создать комнату или войти по коду друга.</div>
 
-      <div id="sf-online-choose-box" class="sf-online-cols">
-        <div class="sf-card">
-          <h3>Создать комнату (Игрок 1)</h3>
-          <p>Игра идёт на вашем устройстве, друг подключается по 4-значному коду (работает через Wi-Fi и мобильный интернет). Доступны Бой VS, Этапы и Выживание!</p>
-          <button type="button" class="sf-cta" id="sf-btn-host">СОЗДАТЬ КОМНАТУ</button>
+      <div class="sf-tabs" id="sf-online-tabs">
+        <button type="button" class="sf-tab active" data-otab="room">КОМНАТА</button>
+        <button type="button" class="sf-tab" data-otab="lobby">ОТКРЫТЫЕ <span id="sf-lobby-count">0</span></button>
+        <button type="button" class="sf-tab" data-otab="friends">ДРУЗЬЯ</button>
+      </div>
+
+      <div class="sf-status-line" id="sf-net-status">Выберите: создать комнату, войти по коду или выбрать открытую комнату.</div>
+
+      <!-- TAB 1: ROOM -->
+      <div class="sf-tab-panel" data-opanel="room">
+        <div id="sf-online-choose-box" class="sf-online-cols">
+          <div class="sf-card">
+            <h3>СОЗДАТЬ КОМНАТУ (ИГРОК 1)</h3>
+            <p>Игра идёт на вашем устройстве. Друзья подключаются с Android, iPhone или ПК по ссылке, коду или приглашению. Поддерживаются 2 игрока + до 2 зрителей!</p>
+
+            <div class="sf-mini-opt">
+              <span>Режим:</span>
+              <div class="sf-seg" id="sf-host-mode-seg">
+                <button type="button" class="active" data-hmode="БОЙ VS">VS</button>
+                <button type="button" data-hmode="ЭТАПЫ">ЭТАПЫ</button>
+                <button type="button" data-hmode="ВЫЖИВАНИЕ">ВЫЖИВ.</button>
+              </div>
+            </div>
+
+            <div class="sf-mini-opt">
+              <span>Стрим:</span>
+              <div class="sf-seg" id="sf-quality-seg">
+                <button type="button" data-qual="low">4G</button>
+                <button type="button" class="active" data-qual="med">НОРМА</button>
+                <button type="button" data-qual="high">WI-FI 60</button>
+              </div>
+            </div>
+
+            <label class="sf-check-line">
+              <input type="checkbox" id="sf-opt-public" checked>
+              <span>Открытая комната (видна в лобби)</span>
+            </label>
+
+            <button type="button" class="sf-cta" id="sf-btn-host" style="width:100%;margin-top:8px">СОЗДАТЬ КОМНАТУ</button>
+          </div>
+
+          <div class="sf-card">
+            <h3>ВОЙТИ ПО КОДУ (ИГРОК 2 / ЗРИТЕЛЬ)</h3>
+            <input type="text" id="sf-join-code" class="sf-code-input" maxlength="4" readonly placeholder="0000">
+            <div class="sf-numpad">
+              <button type="button" data-digit="1">1</button>
+              <button type="button" data-digit="2">2</button>
+              <button type="button" data-digit="3">3</button>
+              <button type="button" data-digit="4">4</button>
+              <button type="button" data-digit="5">5</button>
+              <button type="button" data-digit="6">6</button>
+              <button type="button" data-digit="7">7</button>
+              <button type="button" data-digit="8">8</button>
+              <button type="button" data-digit="9">9</button>
+              <button type="button" data-digit="0">0</button>
+              <button type="button" data-digit="del" style="grid-column: span 2">⌫ СТЕРЕТЬ</button>
+            </div>
+            <button type="button" class="sf-cta" id="sf-btn-join" style="width:100%">ПОДКЛЮЧИТЬСЯ</button>
+          </div>
         </div>
 
-        <div class="sf-card">
-          <h3>Войти по коду (Игрок 2)</h3>
-          <input type="text" id="sf-join-code" class="sf-code-input" maxlength="4" readonly placeholder="0000">
-          <div class="sf-numpad">
-            <button type="button" data-digit="1">1</button>
-            <button type="button" data-digit="2">2</button>
-            <button type="button" data-digit="3">3</button>
-            <button type="button" data-digit="4">4</button>
-            <button type="button" data-digit="5">5</button>
-            <button type="button" data-digit="6">6</button>
-            <button type="button" data-digit="7">7</button>
-            <button type="button" data-digit="8">8</button>
-            <button type="button" data-digit="9">9</button>
-            <button type="button" data-digit="0">0</button>
-            <button type="button" data-digit="del" style="grid-column: span 2">⌫ СТЕРЕТЬ</button>
+        <div id="sf-online-active-box" class="sf-card" hidden>
+          <div class="sf-active-top">
+            <div>
+              <div class="sf-big-code" id="sf-room-code-big">----</div>
+              <p id="sf-room-role-hint"></p>
+            </div>
+            <div id="sf-host-live-qual" class="sf-seg" hidden>
+              <button type="button" data-qual="low">4G</button>
+              <button type="button" data-qual="med">НОРМА</button>
+              <button type="button" data-qual="high">WI-FI 60</button>
+            </div>
           </div>
-          <button type="button" class="sf-cta" id="sf-btn-join">ПОДКЛЮЧИТЬСЯ</button>
+
+          <!-- Party / Spectators Roster -->
+          <div id="sf-party-box" class="sf-party-box" hidden>
+            <div class="sf-party-title">УЧАСТНИКИ КОМНАТЫ</div>
+            <div id="sf-party-list"></div>
+          </div>
+
+          <div class="sf-active-actions">
+            <button type="button" class="sf-cta" id="sf-btn-share">🔗 ПОДЕЛИТЬСЯ ССЫЛКОЙ</button>
+            <button type="button" class="sf-cta secondary" id="sf-btn-copy">📋 КОД</button>
+            <button type="button" class="sf-cta danger" id="sf-btn-leave">✕ ВЫЙТИ</button>
+          </div>
         </div>
       </div>
 
-      <div id="sf-online-active-box" class="sf-card" hidden>
-        <div class="sf-big-code" id="sf-room-code-big">----</div>
-        <p id="sf-room-role-hint"></p>
-        <div style="display:flex;gap:8px">
-          <button type="button" class="sf-cta secondary" id="sf-btn-copy" style="flex:1">КОПИРОВАТЬ КОД</button>
-          <button type="button" class="sf-cta danger" id="sf-btn-leave" style="flex:1">ОТКЛЮЧИТЬСЯ</button>
+      <!-- TAB 2: OPEN LOBBY -->
+      <div class="sf-tab-panel" data-opanel="lobby" hidden>
+        <div class="sf-card">
+          <div class="sf-list-head">
+            <h3>ОТКРЫТЫЕ КОМНАТЫ ИГРОКОВ</h3>
+            <button type="button" class="sf-mini-pill" id="sf-lobby-refresh">↻ ОБНОВИТЬ</button>
+          </div>
+          <div id="sf-lobby-list" class="sf-list-body">
+            <div class="sf-empty-note">Ищем открытые комнаты…</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: LAVKA FRIENDS -->
+      <div class="sf-tab-panel" data-opanel="friends" hidden>
+        <div class="sf-card">
+          <div class="sf-list-head">
+            <h3>ДРУЗЬЯ ИЗ «ЛАВКИ ЛЕВШИ»</h3>
+            <button type="button" class="sf-mini-pill" id="sf-friends-refresh">↻ ОБНОВИТЬ</button>
+          </div>
+          <div id="sf-friends-list" class="sf-list-body">
+            <div class="sf-empty-note">Загружаем друзей…</div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Controls Settings Modal -->
+  <!-- Layout Code Import / Export Modal -->
+  <div class="sf-modal-bg" id="sf-code-modal" hidden>
+    <div class="sf-modal" style="max-width:440px">
+      <div class="sf-modal-head">
+        <div class="sf-modal-title">КОД РАСКЛАДКИ КНОПОК</div>
+        <button type="button" class="sf-close-btn" id="sf-code-close">✕</button>
+      </div>
+      <p style="margin:0 0 8px;font-size:12px;color:#b8d8c4">Скопируйте код, чтобы перенести свою раскладку на другой телефон или поделиться с другом:</p>
+      <textarea id="sf-layout-code-text" class="sf-code-textarea" rows="3" spellcheck="false"></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button type="button" class="sf-cta" id="sf-code-copy" style="flex:1">📋 КОПИРОВАТЬ</button>
+        <button type="button" class="sf-cta secondary" id="sf-code-apply" style="flex:1">✓ ПРИМЕНИТЬ КОД</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls & Style Settings Modal -->
   <div class="sf-modal-bg" id="settings-modal" hidden>
     <div class="sf-modal">
       <div class="sf-modal-head">
-        <div class="sf-modal-title">Настройка управления</div>
+        <div class="sf-modal-title">НАСТРОЙКИ SUPERFIGHTERS</div>
         <button type="button" class="sf-close-btn" id="sf-cfg-close">✕</button>
+      </div>
+
+      <div class="sf-opt-row">
+        <span>Стиль интерфейса</span>
+        <div class="sf-seg">
+          <button type="button" data-set-theme="sf">Оригинал SF</button>
+          <button type="button" data-set-theme="modern">Современный</button>
+        </div>
       </div>
 
       <div class="sf-opt-row">
@@ -333,6 +511,15 @@
           <button type="button" data-set-screen="wide">16:9</button>
           <button type="button" data-set-screen="full">Весь</button>
           <button type="button" data-set-screen="fields">4:3</button>
+        </div>
+      </div>
+
+      <div class="sf-opt-row">
+        <span>Слот настроек</span>
+        <div class="sf-seg">
+          <button type="button" data-set-slot="0">Слот 1</button>
+          <button type="button" data-set-slot="1">Слот 2</button>
+          <button type="button" data-set-slot="2">Слот 3</button>
         </div>
       </div>
 
@@ -355,11 +542,11 @@
       </div>
 
       <div class="sf-opt-row">
-        <span>Внешний вид</span>
+        <span>Внешний вид кнопок</span>
         <div class="sf-seg">
+          <button type="button" data-set-skin="pixel">Оригинал SF</button>
           <button type="button" data-set-skin="metal">Металл</button>
           <button type="button" data-set-skin="glass">Стекло</button>
-          <button type="button" data-set-skin="pixel">Пиксель</button>
         </div>
       </div>
 
@@ -383,7 +570,7 @@
       </div>
 
       <div class="sf-opt-row">
-        <span>Размер кнопок</span>
+        <span>Общий размер кнопок</span>
         <div class="sf-seg">
           <button type="button" data-set-scale="0.85">Мелкие</button>
           <button type="button" data-set-scale="1">Средние</button>
@@ -392,12 +579,12 @@
       </div>
 
       <div class="sf-opt-row">
-        <span>Прозрачность: <b id="sf-opt-opacity-val">88%</b></span>
+        <span>Общая прозрачность: <b id="sf-opt-opacity-val">88%</b></span>
         <input type="range" id="sf-opt-opacity" min="35" max="100" value="88" style="width:140px">
       </div>
 
       <div class="sf-opt-row">
-        <span>Поля под кнопки (не налазить на игру)</span>
+        <span>Поля под кнопки (в режиме 4:3)</span>
         <input type="checkbox" id="sf-opt-margins" checked style="width:20px;height:20px">
       </div>
 
@@ -407,7 +594,7 @@
       </div>
 
       <div style="margin-top:10px;display:flex;gap:8px">
-        <button type="button" class="sf-cta" id="sf-btn-edit-layout" style="flex:1">ПОДВИГАТЬ КНОПКИ НА ЭКРАНЕ</button>
+        <button type="button" class="sf-cta" id="sf-btn-edit-layout" style="flex:1">✎ ТОЧЕЧНЫЙ РЕДАКТОР КНОПОК</button>
       </div>
     </div>
   </div>

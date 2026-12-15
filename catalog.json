@@ -2596,12 +2596,12 @@
       "description_en": "The cult pixel action-fighter with gunfights, melee combos, bullet time, grenades, and destructible arenas — now on Android with full Russian localization! Play solo against bots (VS Mode, Stage Mode, Survival), 2 players on one screen, with Bluetooth gamepads, or online with a friend via a 4-digit room code. Works offline and syncs saves & playtime with your Lavka profile.",
       "dev_notes": "Порт оригинальной Flash-игры Superfighters v1.3 (MythoLogic Interactive) для Android 8.0+ (minSdk 26, targetSdk 35) на базе встроенного Ruffle 0.8.0 (wgpu-webgl). Полная русская локализация SWF (14 шрифтов DefineFont3 с PixelifySans, 123 DefineText и 60 пиксельных битмапов меню, оружия и баннеров). Сенсорный 8-направленный геймпад с мультитачем, кнопкой быстрого спринта, режимом 2P на одном экране и поддержкой 1–2 Bluetooth-геймпадов. Онлайн-мультиплеер по 4-значному коду комнаты через Supabase Realtime + WebRTC (живой стрим видео/звука 30 FPS + DataChannel управления Игрока 2). Проверено на Samsung Galaxy S25 Ultra.",
       "dev_notes_en": "Android 8.0+ port (minSdk 26, targetSdk 35) of the original Flash game Superfighters v1.3 (MythoLogic Interactive) powered by self-hosted Ruffle 0.8.0 (wgpu-webgl). Full Russian SWF localization (14 DefineFont3 tags with PixelifySans, 123 DefineText tags, 60 pixel-art UI/weapon/banner bitmaps). Multi-touch 8-way gamepad with sprint helper, local 2P split layout, and 1–2 Bluetooth gamepads. Online 2-player rooms by 4-digit code via Supabase Realtime + WebRTC (30 FPS live video/audio stream + low-latency P2 DataChannel). Verified on Samsung Galaxy S25 Ultra.",
-      "version_code": 6,
-      "version_name": "1.2.2",
+      "version_code": 7,
+      "version_name": "1.3.0",
       "min_sdk": 26,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/superfighters-v1.2.2/superfighters-1.2.2.apk",
-      "sha256": "ff9b97c50eecdc13f754eb755019d145c63003914c22449a3ae0358c6093b95f",
-      "size": 13727871,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/superfighters-v1.3.0/superfighters-1.3.0.apk",
+      "sha256": "5c91b3affe54893bf2f0e8156f7bd39469944b1fd81bc987564145648995d151",
+      "size": 13781247,
       "icon": "apps/superfighters/icon.png",
       "screenshots": [
         "apps/superfighters/shot1.png",
@@ -2610,12 +2610,45 @@
         "apps/superfighters/shot4.png",
         "apps/superfighters/shot5.png"
       ],
-      "changelog": "Настоящий широкий экран (16:9 и Весь экран) БЕЗ растяжения картинки: пиксели 1:1 и шире обзор самой арены! Починена кнопка «Взять» (меняет оружие без случайных кувырков), исправлен прицел вверх/вниз, добавлены плавающий стик и увеличенные невидимые зоны касания.",
+      "changelog": "Большое обновление: аутентичный пиксельный интерфейс и диалог Лавки в стиле самой игры (+ 8-битные звуки и переключатель темы), точечный редактор каждой кнопки (размер, прозрачность, скрытие, сетка, 3 слота, код и облако) и Онлайн 2.0 (быстрый стрим 4G/60 FPS, защита от залипаний, открытые комнаты, приглашение друзей из Лавки, ссылка-приглашение, голосовой чат 🎙, эмоции, счёт серии и зрители).",
       "status": "ready",
       "developer": "Мастерская Левши (оригинал: MythoLogic Interactive)",
       "added": "2026-12-12",
       "updated": "2026-12-15",
       "history": [
+        {
+          "version_name": "1.3.0",
+          "version_code": 7,
+          "date": "2026-12-15",
+          "changelog": "Большое обновление: аутентичный пиксельный интерфейс и диалог Лавки в стиле самой игры (+ 8-битные звуки и переключатель темы), точечный редактор каждой кнопки (размер, прозрачность, скрытие, сетка, 3 слота, код и облако) и Онлайн 2.0 (быстрый стрим 4G/60 FPS, защита от залипаний, открытые комнаты, приглашение друзей из Лавки, ссылка-приглашение, голосовой чат 🎙, эмоции, счёт серии и зрители).",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/superfighters-v1.3.0/superfighters-1.3.0.apk",
+          "sha256": "5c91b3affe54893bf2f0e8156f7bd39469944b1fd81bc987564145648995d151",
+          "size": 13781247,
+          "changes": {
+            "added": [
+              "Аутентичный стиль интерфейса «Оригинал SF» с родным шрифтом PixelifySans, острыми окнами с сеткой, курсорами ◄, 8-битными звуками меню и переключателем «Оригинал SF / Современный» (включая окно Лавки Левши)",
+              "Точечный редактор каждой кнопки по отдельности (уровень PUBG/CODM): позиция, индивидуальный размер 65–150%, прозрачность, скрытие, сетка с примагничиванием, 3 слота сохранения, экспорт/импорт кода и облачная синхронизация в профиль Лавки",
+              "Онлайн 2.0: чёткий быстрый стрим с выбором качества (4G / Норма / Wi-Fi 60 FPS), анти-лаг подстройка и защита от залипаний кнопок (150 мс сверка)",
+              "Открытые комнаты (лобби), приглашения друзьям из «Лавки Левши» в 1 тап, кнопка «Поделиться ссылкой» (?room=XXXX), авто-переподключение и авто-звук на iPhone/веб",
+              "Голосовой чат 🎙 прямо в игре, пиксельные эмоции-облачка, заставка «ИГРОК 1 VS ИГРОК 2», счётчик побед серии, плашка «Хост на паузе» и режим Зрителей (до 4 участников с передачей хода)"
+            ],
+            "fixed": [
+              "Кнопка ЗВУК в правом верхнем углу теперь всегда видна рядом с экраном ВЕСЬ, а активная комната полностью помещается на экране без прокрутки"
+            ]
+          },
+          "changes_en": {
+            "added": [
+              "Authentic Original SF UI theme with PixelifySans font, sharp green-grid modals, ◄ cursors, 8-bit menu SFX, and Original SF / Modern theme switcher (including the Lavka dialog)",
+              "Per-button touch layout editor (PUBG/CODM style): move, scale (65–150%), opacity, hide/show each button individually, snap grid, 3 preset slots, shareable layout codes, and Lavka cloud sync",
+              "Online 2.0: crisp offscreen stream canvas (4G / Standard / Wi-Fi 60 FPS), adaptive bitrate anti-lag, and low-latency binary Input Bitmask with 150ms heartbeat (zero stuck keys)",
+              "Open Lobby rooms, 1-tap Lavka Friends invites, Share Room Link (?room=XXXX), auto-reconnect, and iPhone/browser audio auto-unlock",
+              "Toggleable WebRTC voice chat 🎙, pixel emote bubbles, VS intro banner, series scoreboard, host pause indicator, and Spectator/Party mode (up to 4 participants with 1-tap role swap)"
+            ],
+            "fixed": [
+              "Sound toggle pill now stays clearly visible beside the Full screen toggle, and the active room panel fits cleanly without scrolling"
+            ]
+          }
+        },
         {
           "version_name": "1.2.2",
           "version_code": 6,
@@ -3152,7 +3185,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1797296978,
+  "seq": 1797299523,
   "help": [
     {
       "title": "Установка на Android",
