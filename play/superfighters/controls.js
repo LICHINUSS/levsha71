@@ -1257,6 +1257,22 @@
     document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") releaseAll(); });
     window.addEventListener("blur", releaseAll);
 
+    // Automatically hide native Android top-right Lavka bar whenever any web modal or editor is open
+    const overlayIds = ["online-modal", "settings-modal", "sf-code-modal", "sf-edit-bar"];
+    function syncNativeOverlay() {
+      const anyOpen = overlayIds.some((id) => {
+        const el = document.getElementById(id);
+        return Boolean(el && !el.hidden);
+      });
+      try { window.LavkaDisplayBridge?.setOverlayOpen?.(anyOpen); } catch (_) {}
+    }
+    const overlayObs = new MutationObserver(syncNativeOverlay);
+    overlayIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) overlayObs.observe(el, { attributes: true, attributeFilter: ["hidden"] });
+    });
+    syncNativeOverlay();
+
     applyUiState();
     window.requestAnimationFrame(pollGamepads);
   }
