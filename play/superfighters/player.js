@@ -162,8 +162,9 @@ async function loadMovie() {
     unmuteOverlay: "hidden",
     splashScreen: false,
     forceScale: true,
-    scale: "showAll",
-    letterbox: "on",
+    scale: "exactFit",
+    letterbox: "off",
+    quality: "high",
     ...(config.renderer ? { preferredRenderer: config.renderer } : {}),
   });
   if (startupFailed) return;

@@ -3,17 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Superfighters — Лавка Левши</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="icon" href="../../apps/superfighters/icon.png">
-  <link rel="apple-touch-icon" href="../../apps/superfighters/icon.png">
-
+  <title>Superfighters</title>
   <link rel="stylesheet" href="player.css">
   <script defer src="pack.js"></script>
   <script defer src="ambient-fullscreen.js"></script>
-  <script defer src="../ruffle/ruffle.js"></script>
-  <script defer src="web-shell.js"></script>
+  <script defer src="runtime/ruffle.js"></script>
+  <script defer src="lavka-sync.js"></script>
   <script defer src="controls.js"></script>
   <script defer src="online.js"></script>
   <script defer src="player.js"></script>
@@ -34,10 +29,6 @@
     <div class="sf-splash-bar"><span class="sf-splash-fill"></span></div>
   </div>
 
-  <div id="web-bar" style="position:fixed;top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));z-index:22;display:flex;flex-direction:column;align-items:flex-end;gap:4px;opacity:0.84">
-    <a class="sf-pill" href="../../app.html#superfighters" style="text-decoration:none;color:#ffd447">← ЛАВКА</a>
-    <div style="display:flex;gap:4px"><button type="button" class="sf-pill" id="wb-ratio">ПОЛЯ</button><button type="button" class="sf-pill" id="wb-fs">⛶</button><button type="button" class="sf-pill" id="wb-mute">🔊</button></div>
-  </div>
   <!-- Top-left quick bar (strictly inside left margin) -->
   <div id="sf-topbar">
     <button type="button" class="sf-pill" id="sf-btn-mode">1P</button>
@@ -333,6 +324,15 @@
       <div class="sf-modal-head">
         <div class="sf-modal-title">Настройка управления</div>
         <button type="button" class="sf-close-btn" id="sf-cfg-close">✕</button>
+      </div>
+
+      <div class="sf-opt-row">
+        <span>Экран</span>
+        <div class="sf-seg">
+          <button type="button" data-set-screen="wide">16:9</button>
+          <button type="button" data-set-screen="full">Весь</button>
+          <button type="button" data-set-screen="fields">4:3</button>
+        </div>
       </div>
 
       <div class="sf-opt-row">

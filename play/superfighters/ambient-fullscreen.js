@@ -35,8 +35,15 @@
   }
   window.__sfGetAudioStream = () => (audioTapDest ? audioTapDest.stream : null);
 
-  // Display modes: "fields" (4:3 + soft ambient sidebars), "wide" (expanded gentle fill), "4:3" (pure black sidebars)
-  let displayMode = "fields";
+  // Display modes: "wide" (16:9 widescreen), "full" (100% fullscreen), "fields" (4:3 + ambient glow), "4:3" (pure black sidebars)
+  const MODE_KEY = "sf_display_mode_v1";
+  let displayMode = (() => {
+    try {
+      const saved = localStorage.getItem(MODE_KEY);
+      if (saved && ["fields", "wide", "full", "4:3"].includes(saved)) return saved;
+    } catch (_) {}
+    return "wide";
+  })();
   let reserveMargins = true; // guarantees clean side margins for touch buttons even on narrower screens
   let safeInsets = { l: 0, t: 0, r: 0, b: 0 };
   let ambientCanvas = null;
@@ -90,7 +97,7 @@
   function applyCrispPixelStyle() {
     const c = findRuffleCanvas();
     if (c) {
-      c.style.imageRendering = "pixelated";
+      c.style.imageRendering = (displayMode === "wide" || displayMode === "full") ? "auto" : "pixelated";
     }
   }
 
@@ -104,15 +111,19 @@
     const availH = Math.max(120, vh - safeInsets.t - safeInsets.b);
 
     let gw, gh;
-    if (displayMode === "wide") {
-      // Gentle wide fill (up to 1.62:1) so arenas look fuller without extreme squishing
-      const targetRatio = Math.min(availW / availH, 1.62);
+    if (displayMode === "full") {
+      // Full available screen edge-to-edge (respecting display cutout safeInsets)
+      gh = availH;
+      gw = availW;
+    } else if (displayMode === "wide") {
+      // 16:9 widescreen fill (1.778:1) without cropping HUD
+      const targetRatio = Math.min(availW / availH, 16 / 9);
       gh = availH;
       gw = Math.min(availW, Math.floor(gh * targetRatio));
     } else {
       // Strict 4:3 aspect ratio
       let maxW = availW;
-      // When touch buttons are visible & reserveMargins is ON, keep at least 118px side strips on narrow screens
+      // When touch buttons are visible & reserveMargins is ON, keep side strips on narrower screens
       const gpLayer = document.getElementById("gamepad-layer");
       const controlsVisible = gpLayer && !gpLayer.hidden;
       if (reserveMargins && controlsVisible && availW >= 540) {
@@ -229,15 +240,18 @@
 
   window.flashSetDisplayMode = (modeOrBool, l, t, r, b) => {
     if (typeof modeOrBool === "string") {
-      displayMode = ["fields", "wide", "4:3"].includes(modeOrBool) ? modeOrBool : "fields";
+      displayMode = ["fields", "wide", "full", "4:3"].includes(modeOrBool) ? modeOrBool : "wide";
     } else {
       displayMode = modeOrBool ? "fields" : "4:3";
     }
+    try { localStorage.setItem(MODE_KEY, displayMode); } catch (_) {}
     if (typeof l === "number") {
       safeInsets = { l: Math.max(0, l), t: Math.max(0, t || 0), r: Math.max(0, r || 0), b: Math.max(0, b || 0) };
     }
     applyStageLayout();
   };
+
+  window.sfGetDisplayMode = () => displayMode;
 
   window.sfSetReserveMargins = (enabled) => {
     reserveMargins = Boolean(enabled);

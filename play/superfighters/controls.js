@@ -245,7 +245,15 @@
       if (!["1p", "2p", "off"].includes(m)) return;
       prefs.mode = m;
       savePrefs();
-      applyUiState();
+      window.addEventListener("sf:layout", () => {
+      const cur = window.sfGetDisplayMode?.() || "wide";
+      document.querySelectorAll("[data-set-screen]").forEach((el) => {
+        const match = el.dataset.setScreen === cur || (el.dataset.setScreen === "fields" && cur === "4:3");
+        el.classList.toggle("active", match);
+      });
+    });
+
+    applyUiState();
     },
     refreshUi() { applyUiState(); },
   };
@@ -635,6 +643,11 @@
       modeBtn.classList.toggle("accent", prefs.mode === "2p" || isGuest);
     }
 
+    document.querySelectorAll("[data-set-screen]").forEach((el) => {
+      const cur = window.sfGetDisplayMode?.() || "wide";
+      const match = el.dataset.setScreen === cur || (el.dataset.setScreen === "fields" && cur === "4:3");
+      el.classList.toggle("active", match);
+    });
     document.querySelectorAll("[data-set-mode]").forEach((el) => {
       el.classList.toggle("active", el.dataset.setMode === prefs.mode);
     });
@@ -692,7 +705,15 @@
         releaseAll();
         prefs.mode = next;
         savePrefs();
-        applyUiState();
+        window.addEventListener("sf:layout", () => {
+      const cur = window.sfGetDisplayMode?.() || "wide";
+      document.querySelectorAll("[data-set-screen]").forEach((el) => {
+        const match = el.dataset.setScreen === cur || (el.dataset.setScreen === "fields" && cur === "4:3");
+        el.classList.toggle("active", match);
+      });
+    });
+
+    applyUiState();
       });
     }
 
@@ -707,6 +728,16 @@
       });
     }
 
+    document.querySelectorAll("[data-set-screen]").forEach((el) => {
+      el.addEventListener("click", () => {
+        haptic();
+        const nextScreen = el.dataset.setScreen;
+        window.flashSetDisplayMode?.(nextScreen);
+        try { window.LavkaDisplayBridge?.setMode?.(nextScreen); } catch (_) {}
+        applyUiState();
+      });
+    });
+
     document.querySelectorAll("[data-set-mode]").forEach((el) => {
       el.addEventListener("click", () => { haptic(); releaseAll(); prefs.mode = el.dataset.setMode; savePrefs(); applyUiState(); });
     });
@@ -717,7 +748,15 @@
         prefs.layout = el.dataset.setLayout;
         if (prefs.mode === "off") prefs.mode = "1p";
         savePrefs();
-        applyUiState();
+        window.addEventListener("sf:layout", () => {
+      const cur = window.sfGetDisplayMode?.() || "wide";
+      document.querySelectorAll("[data-set-screen]").forEach((el) => {
+        const match = el.dataset.setScreen === cur || (el.dataset.setScreen === "fields" && cur === "4:3");
+        el.classList.toggle("active", match);
+      });
+    });
+
+    applyUiState();
       });
     });
     document.querySelectorAll("[data-set-skin]").forEach((el) => {
@@ -765,6 +804,14 @@
 
     document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") releaseAll(); });
     window.addEventListener("blur", releaseAll);
+
+    window.addEventListener("sf:layout", () => {
+      const cur = window.sfGetDisplayMode?.() || "wide";
+      document.querySelectorAll("[data-set-screen]").forEach((el) => {
+        const match = el.dataset.setScreen === cur || (el.dataset.setScreen === "fields" && cur === "4:3");
+        el.classList.toggle("active", match);
+      });
+    });
 
     applyUiState();
     window.requestAnimationFrame(pollGamepads);
