@@ -1,7 +1,8 @@
 "use strict";
 
 (() => {
-  const PREF_KEY = "sf_ui_controls_v2";
+  const PREF_KEY = "sf_ui_controls_v3";
+  const LEGACY_KEY = "sf_ui_controls_v2";
 
   const KEY_MAPS = {
     1: {
@@ -32,8 +33,10 @@
 
   let prefs = {
     mode: "1p",           // "1p" | "2p" | "off"
-    moveStyle: "stick",   // "stick" | "keys"
-    opacity: 0.84,
+    layout: "modern",     // "modern" | "classic" | "claw"
+    skin: "metal",        // "metal" | "glass" | "pixel"
+    extraActions: true,   // show sprint, roll, swap helpers
+    opacity: 0.88,
     scale: 1.0,
     haptic: 1,            // 0 = off, 1 = soft, 2 = strong
     reserveMargins: true,
@@ -42,10 +45,22 @@
   };
 
   try {
-    const saved = JSON.parse(window.localStorage.getItem(PREF_KEY) || "null");
+    let saved = JSON.parse(window.localStorage.getItem(PREF_KEY) || "null");
+    if (!saved) {
+      const leg = JSON.parse(window.localStorage.getItem(LEGACY_KEY) || "null");
+      if (leg && typeof leg === "object") {
+        saved = Object.assign({}, leg, {
+          layout: leg.moveStyle === "keys" ? "classic" : "modern",
+          skin: "metal",
+          extraActions: true,
+        });
+      }
+    }
     if (saved && typeof saved === "object") {
       if (["1p", "2p", "off"].includes(saved.mode)) prefs.mode = saved.mode;
-      if (["stick", "keys"].includes(saved.moveStyle)) prefs.moveStyle = saved.moveStyle;
+      if (["modern", "classic", "claw"].includes(saved.layout)) prefs.layout = saved.layout;
+      if (["metal", "glass", "pixel"].includes(saved.skin)) prefs.skin = saved.skin;
+      if (typeof saved.extraActions === "boolean") prefs.extraActions = saved.extraActions;
       if (typeof saved.opacity === "number") prefs.opacity = Math.min(1, Math.max(0.3, saved.opacity));
       if (typeof saved.scale === "number") prefs.scale = Math.min(1.2, Math.max(0.75, saved.scale));
       if ([0, 1, 2].includes(saved.haptic)) prefs.haptic = saved.haptic;
@@ -72,10 +87,12 @@
     } catch (_) {}
   }
 
-  // Reference-counted key state so D-pad + Jump button + Aim-slider never fight each other!
+  // Reference-counted key state so D-pad + Jump + Aim + Smart Macros never fight each other
   const holdSources = { 1: Object.create(null), 2: Object.create(null) };
   const sprintTimers = { 1: 0, 2: 0 };
   const autoSprintActive = { 1: false, 2: false };
+  const lastHorizDir = { 1: "right", 2: "left" };
+  const macroTimers = { 1: [], 2: [] };
   let editMode = false;
 
   function emitKey(def, down) {
@@ -120,6 +137,12 @@
       }
       return;
     }
+    if (pressed && (action === "left" || action === "right")) {
+      lastHorizDir[player] = action;
+    }
+    const def = KEY_MAPS[player][action];
+    if (!def) return;
+
     let set = holdSources[player][action];
     if (!set) {
       set = new Set();
@@ -135,7 +158,7 @@
       triggerSprintPulse(player, action);
       return;
     }
-    emitKey(KEY_MAPS[player][action], isDown);
+    emitKey(def, isDown);
   }
 
   function setAction(player, action, pressed, sourceId = "touch") {
@@ -146,11 +169,51 @@
     setLocalAction(player, action, pressed, sourceId);
   }
 
+  // Smart 1-tap Combat Roll: uses current movement dir (or last faced dir) + Down
+  function triggerRollMacro(player, pressed) {
+    if (!pressed) {
+      setAction(player, "down", false, "macro_roll_d");
+      setAction(player, "left", false, "macro_roll_l");
+      setAction(player, "right", false, "macro_roll_r");
+      return;
+    }
+    const moving = Boolean(holdSources[player].left?.size || holdSources[player].right?.size);
+    const dir = holdSources[player].left?.size ? "left"
+      : holdSources[player].right?.size ? "right"
+      : lastHorizDir[player];
+    if (!moving) {
+      setAction(player, dir, true, dir === "left" ? "macro_roll_l" : "macro_roll_r");
+    }
+    setAction(player, "down", true, "macro_roll_d");
+    const t = window.setTimeout(() => {
+      setAction(player, "down", false, "macro_roll_d");
+      setAction(player, "left", false, "macro_roll_l");
+      setAction(player, "right", false, "macro_roll_r");
+    }, 155);
+    macroTimers[player].push(t);
+  }
+
+  // Smart 1-tap Weapon Pickup / Swap: crisp short Down tap so player never stays crouched
+  function triggerSwapMacro(player, pressed) {
+    if (!pressed) {
+      setAction(player, "down", false, "macro_swap");
+      return;
+    }
+    setAction(player, "down", true, "macro_swap");
+    const t = window.setTimeout(() => {
+      setAction(player, "down", false, "macro_swap");
+    }, 95);
+    macroTimers[player].push(t);
+  }
+
   function releaseAllFor(player) {
     autoSprintActive[player] = false;
     if (sprintTimers[player]) {
       window.clearTimeout(sprintTimers[player]);
       sprintTimers[player] = 0;
+    }
+    while (macroTimers[player].length) {
+      window.clearTimeout(macroTimers[player].pop());
     }
     for (const act of Object.keys(holdSources[player])) {
       const set = holdSources[player][act];
@@ -164,8 +227,8 @@
   function releaseAll() {
     releaseAllFor(1);
     releaseAllFor(2);
-    document.querySelectorAll(".sf-btn.pressed, .sf-dir.pressed, .sf-dpad.sprinting").forEach((el) => {
-      el.classList.remove("pressed", "sprinting", "aim-up", "aim-down");
+    document.querySelectorAll(".sf-btn.pressed, .sf-dir.pressed, .sf-cross-arm.pressed, .sf-stick.sprinting, .sf-stick.active, .sf-cross.sprinting").forEach((el) => {
+      el.classList.remove("pressed", "sprinting", "active", "aim-up", "aim-down");
     });
   }
 
@@ -246,9 +309,9 @@
   }
 
   // -------------------------------------------------------------------------
-  // Tactical 8-way Stick with Auto-Sprint on Outer Rim (> 78%)
+  // Analog Virtual Stick (Modern Combat & 2P) with Auto-Sprint on Outer Rim
   // -------------------------------------------------------------------------
-  function bindDpad(padEl, player) {
+  function bindStick(padEl, player) {
     if (!padEl) return;
     let activePointerId = null;
     const activeDirs = { up: false, down: false, left: false, right: false };
@@ -270,7 +333,6 @@
         else if (dy > 0.34) next.down = true;
       }
 
-      // Auto-sprint when pushing stick near horizontal outer rim!
       const wantSprint = (next.left || next.right) && Math.abs(dx) > 0.78;
       if (wantSprint !== rimSprint) {
         rimSprint = wantSprint;
@@ -278,12 +340,12 @@
         setAction(player, "sprint", rimSprint, "stick");
       }
 
-      const nub = padEl.querySelector(".sf-dpad-nub");
+      const nub = padEl.querySelector(".sf-stick-nub");
       if (nub) {
         const clamped = Math.min(1, dist);
         const ang = Math.atan2(dy, dx);
-        const tx = Math.cos(ang) * clamped * (r.width * 0.25);
-        const ty = Math.sin(ang) * clamped * (r.height * 0.25);
+        const tx = Math.cos(ang) * clamped * (r.width * 0.26);
+        const ty = Math.sin(ang) * clamped * (r.height * 0.26);
         nub.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px)`;
       }
 
@@ -304,7 +366,7 @@
         rimSprint = false;
         setAction(player, "sprint", false, "stick");
       }
-      const nub = padEl.querySelector(".sf-dpad-nub");
+      const nub = padEl.querySelector(".sf-stick-nub");
       if (nub) nub.style.transform = "translate(0px, 0px)";
       for (const dir of ["up", "down", "left", "right"]) {
         if (activeDirs[dir]) {
@@ -344,7 +406,80 @@
   }
 
   // -------------------------------------------------------------------------
-  // Multi-touch Action Button with Built-in Aim Slider (for Shoot & Grenade!)
+  // Tactile + Cross D-Pad (Classic Arcade & Pro Claw Grip)
+  // -------------------------------------------------------------------------
+  function bindCrossDpad(crossEl, player) {
+    if (!crossEl) return;
+    let activePid = null;
+    const activeDirs = { up: false, down: false, left: false, right: false };
+
+    function updateFromPoint(clientX, clientY) {
+      const r = crossEl.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      const dx = (clientX - cx) / (r.width / 2);
+      const dy = (clientY - cy) / (r.height / 2);
+      const dist = Math.hypot(dx, dy);
+
+      const next = { up: false, down: false, left: false, right: false };
+      if (dist > 0.18) {
+        if (dx < -0.30) next.left = true;
+        else if (dx > 0.30) next.right = true;
+        if (dy < -0.34) next.up = true;
+        else if (dy > 0.34) next.down = true;
+      }
+
+      for (const dir of ["up", "down", "left", "right"]) {
+        if (next[dir] !== activeDirs[dir]) {
+          activeDirs[dir] = next[dir];
+          setAction(player, dir, next[dir], "cross");
+          const arm = crossEl.querySelector(`.sf-cross-arm[data-dir="${dir}"]`);
+          if (arm) arm.classList.toggle("pressed", next[dir]);
+        }
+      }
+    }
+
+    function clearCross() {
+      activePid = null;
+      crossEl.classList.remove("sprinting");
+      for (const dir of ["up", "down", "left", "right"]) {
+        if (activeDirs[dir]) {
+          activeDirs[dir] = false;
+          setAction(player, dir, false, "cross");
+          const arm = crossEl.querySelector(`.sf-cross-arm[data-dir="${dir}"]`);
+          if (arm) arm.classList.remove("pressed");
+        }
+      }
+    }
+
+    crossEl.addEventListener("pointerdown", (e) => {
+      if (editMode) return;
+      e.preventDefault();
+      if (activePid !== null) return;
+      activePid = e.pointerId;
+      try { crossEl.setPointerCapture(e.pointerId); } catch (_) {}
+      haptic();
+      updateFromPoint(e.clientX, e.clientY);
+    }, { passive: false });
+
+    crossEl.addEventListener("pointermove", (e) => {
+      if (editMode || e.pointerId !== activePid) return;
+      e.preventDefault();
+      updateFromPoint(e.clientX, e.clientY);
+    }, { passive: false });
+
+    const stop = (e) => {
+      if (e.pointerId !== activePid) return;
+      e.preventDefault();
+      clearCross();
+    };
+    crossEl.addEventListener("pointerup", stop, { passive: false });
+    crossEl.addEventListener("pointercancel", stop, { passive: false });
+    crossEl.addEventListener("lostpointercapture", () => { if (activePid !== null) clearCross(); });
+  }
+
+  // -------------------------------------------------------------------------
+  // Multi-touch Action Button (with Aim Slider + Smart 1-Tap Roll / Swap)
   // -------------------------------------------------------------------------
   function bindButton(btnEl, player, action) {
     if (!btnEl) return;
@@ -352,7 +487,7 @@
     const pointers = new Set();
     let aimPid = null;
     let aimStartY = 0;
-    let aimDir = 0; // -1 = up, 0 = neutral, +1 = down
+    let aimDir = 0;
 
     function setAimDir(nextDir) {
       if (nextDir === aimDir) return;
@@ -365,6 +500,12 @@
       if (aimDir === 1) setAction(player, "down", true, "aim_" + action);
     }
 
+    function dispatchAct(down) {
+      if (action === "roll") triggerRollMacro(player, down);
+      else if (action === "swap") triggerSwapMacro(player, down);
+      else setAction(player, action, down, "btn_" + action);
+    }
+
     function release(pid) {
       if (!pointers.delete(pid)) return;
       if (pid === aimPid) {
@@ -373,7 +514,7 @@
       }
       if (pointers.size === 0) {
         btnEl.classList.remove("pressed");
-        setAction(player, action, false, "btn_" + action);
+        dispatchAct(false);
       }
     }
 
@@ -386,7 +527,7 @@
       if (wasEmpty) {
         btnEl.classList.add("pressed");
         haptic();
-        setAction(player, action, true, "btn_" + action);
+        dispatchAct(true);
       }
       if (isAimable && aimPid === null) {
         aimPid = e.pointerId;
@@ -474,7 +615,9 @@
 
     if (layer) {
       layer.dataset.mode = effectiveMode;
-      layer.dataset.move = prefs.moveStyle;
+      layer.dataset.layout = prefs.layout;
+      layer.dataset.skin = prefs.skin;
+      layer.dataset.extra = prefs.extraActions ? "1" : "0";
       layer.style.setProperty("--gp-opacity", String(prefs.opacity));
       layer.style.setProperty("--gp-scale", String(prefs.scale));
       layer.hidden = (effectiveMode === "off");
@@ -495,8 +638,11 @@
     document.querySelectorAll("[data-set-mode]").forEach((el) => {
       el.classList.toggle("active", el.dataset.setMode === prefs.mode);
     });
-    document.querySelectorAll("[data-set-move]").forEach((el) => {
-      el.classList.toggle("active", el.dataset.setMove === prefs.moveStyle);
+    document.querySelectorAll("[data-set-layout]").forEach((el) => {
+      el.classList.toggle("active", el.dataset.setLayout === prefs.layout);
+    });
+    document.querySelectorAll("[data-set-skin]").forEach((el) => {
+      el.classList.toggle("active", el.dataset.setSkin === prefs.skin);
     });
     document.querySelectorAll("[data-set-haptic]").forEach((el) => {
       el.classList.toggle("active", Number(el.dataset.setHaptic) === prefs.haptic);
@@ -510,6 +656,8 @@
     if (opRange) opRange.value = String(Math.round(prefs.opacity * 100));
     if (opVal) opVal.textContent = Math.round(prefs.opacity * 100) + "%";
 
+    const extraToggle = document.getElementById("sf-opt-extra");
+    if (extraToggle) extraToggle.checked = prefs.extraActions;
     const resToggle = document.getElementById("sf-opt-margins");
     if (resToggle) resToggle.checked = prefs.reserveMargins;
     const p2Toggle = document.getElementById("sf-opt-pad2");
@@ -519,13 +667,16 @@
   function init() {
     document.querySelectorAll("[data-drag-id]").forEach(bindDraggable);
 
-    bindDpad(document.getElementById("dpad-1p"), 1);
+    bindStick(document.getElementById("dpad-1p-stick"), 1);
+    bindCrossDpad(document.getElementById("dpad-1p-cross"), 1);
+    bindCrossDpad(document.getElementById("dpad-1p-claw"), 1);
+
     document.querySelectorAll("#gp-1p [data-act]").forEach((el) => {
       bindButton(el, 1, el.dataset.act);
     });
 
-    bindDpad(document.getElementById("dpad-2p-p1"), 1);
-    bindDpad(document.getElementById("dpad-2p-p2"), 2);
+    bindStick(document.getElementById("dpad-2p-p1"), 1);
+    bindStick(document.getElementById("dpad-2p-p2"), 2);
     document.querySelectorAll("#gp-2p [data-act]").forEach((el) => {
       const p = Number(el.dataset.player || "1");
       bindButton(el, p, el.dataset.act);
@@ -559,8 +710,18 @@
     document.querySelectorAll("[data-set-mode]").forEach((el) => {
       el.addEventListener("click", () => { haptic(); releaseAll(); prefs.mode = el.dataset.setMode; savePrefs(); applyUiState(); });
     });
-    document.querySelectorAll("[data-set-move]").forEach((el) => {
-      el.addEventListener("click", () => { haptic(); releaseAll(); prefs.moveStyle = el.dataset.setMove; savePrefs(); applyUiState(); });
+    document.querySelectorAll("[data-set-layout]").forEach((el) => {
+      el.addEventListener("click", () => {
+        haptic();
+        releaseAll();
+        prefs.layout = el.dataset.setLayout;
+        if (prefs.mode === "off") prefs.mode = "1p";
+        savePrefs();
+        applyUiState();
+      });
+    });
+    document.querySelectorAll("[data-set-skin]").forEach((el) => {
+      el.addEventListener("click", () => { haptic(); prefs.skin = el.dataset.setSkin; savePrefs(); applyUiState(); });
     });
     document.querySelectorAll("[data-set-haptic]").forEach((el) => {
       el.addEventListener("click", () => { prefs.haptic = Number(el.dataset.setHaptic); savePrefs(); haptic(); applyUiState(); });
@@ -568,6 +729,9 @@
     document.querySelectorAll("[data-set-scale]").forEach((el) => {
       el.addEventListener("click", () => { haptic(); prefs.scale = Number(el.dataset.setScale); savePrefs(); applyUiState(); });
     });
+
+    const extraToggle = document.getElementById("sf-opt-extra");
+    if (extraToggle) extraToggle.addEventListener("change", () => { prefs.extraActions = extraToggle.checked; savePrefs(); applyUiState(); });
 
     const opRange = document.getElementById("sf-opt-opacity");
     if (opRange) opRange.addEventListener("input", () => { prefs.opacity = Number(opRange.value) / 100; savePrefs(); applyUiState(); });
@@ -578,7 +742,6 @@
     const p2Toggle = document.getElementById("sf-opt-pad2");
     if (p2Toggle) p2Toggle.addEventListener("change", () => { prefs.padForP2 = p2Toggle.checked; savePrefs(); });
 
-    // Drag layout editor buttons
     const editStartBtn = document.getElementById("sf-btn-edit-layout");
     const editDoneBtn = document.getElementById("sf-edit-done");
     const editResetBtn = document.getElementById("sf-edit-reset");

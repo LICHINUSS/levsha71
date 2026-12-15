@@ -54,70 +54,185 @@
     <button type="button" class="sf-cta" id="sf-edit-done" style="padding:5px 10px;font-size:11px">ГОТОВО</button>
   </div>
 
-  <!-- Tactical Pixel-Arcade Gamepad Layer -->
-  <div id="gamepad-layer" data-mode="1p" data-move="stick">
-    <!-- 1-Player / Online Guest Layout -->
+  <!-- Adaptive Multi-Style Gamepad Layer -->
+  <div id="gamepad-layer" data-mode="1p" data-layout="modern" data-skin="metal" data-extra="1">
+
+    <!-- ===================== 1P / ONLINE GUEST ===================== -->
     <div id="gp-1p">
-      <div class="sf-zone-left">
-        <div class="sf-util-row" data-drag-id="1p_util_l">
-          <div class="sf-btn mini-key" data-act="back">↩ НАЗАД</div>
-          <div class="sf-btn mini-key" data-act="sprint">⚡ БЕГ</div>
+
+      <!-- 02. MODERN COMBAT (Joystick + Radial Combat Cluster) -->
+      <div class="sf-layout-modern">
+        <div class="sf-zone-left">
+          <div class="sf-util-row" data-drag-id="mod_util_l">
+            <div class="sf-btn mini-key" data-act="back">↩</div>
+            <div class="sf-btn mini-key sprint sf-extra-act" data-act="sprint">⚡ БЕГ</div>
+            <div class="sf-btn mini-key roll sf-extra-act" data-act="roll">↻ КУВЫРОК</div>
+          </div>
+          <div class="sf-stick" id="dpad-1p-stick" data-drag-id="mod_stick">
+            <div class="sf-stick-ring"></div>
+            <div class="sf-dir up" data-dir="up">▲</div>
+            <div class="sf-dir down" data-dir="down">▼</div>
+            <div class="sf-dir left" data-dir="left">◀</div>
+            <div class="sf-dir right" data-dir="right">▶</div>
+            <div class="sf-stick-nub"></div>
+          </div>
         </div>
 
-        <!-- Option A: Smart Auto-Sprint Stick -->
-        <div class="sf-dpad sf-move-stick" id="dpad-1p" data-drag-id="1p_stick">
-          <div class="sf-dir up" data-dir="up">▲</div>
-          <div class="sf-dir down" data-dir="down">▼</div>
-          <div class="sf-dir left" data-dir="left">◀</div>
-          <div class="sf-dir right" data-dir="right">▶</div>
-          <div class="sf-dpad-nub"></div>
-        </div>
-
-        <!-- Option B: Crisp Discrete Tactical Keys -->
-        <div class="sf-move-keys" data-drag-id="1p_keys">
-          <div></div>
-          <div class="sf-btn" data-act="up">▲</div>
-          <div></div>
-          <div class="sf-btn" data-act="left">◀</div>
-          <div class="sf-btn" data-act="down">▼</div>
-          <div class="sf-btn" data-act="right">▶</div>
+        <div class="sf-zone-right">
+          <div class="sf-util-row" data-drag-id="mod_util_r">
+            <div class="sf-btn mini-key swap sf-extra-act" data-act="swap">⇄ СМЕНА</div>
+            <div class="sf-btn mini-key accept" data-act="accept">✓ ОК</div>
+          </div>
+          <div class="sf-radial-cluster" data-drag-id="mod_cluster">
+            <div class="sf-btn circle jump pos-mod-jump" data-act="up">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+              <span class="sf-lbl">ПРЫЖОК</span>
+            </div>
+            <div class="sf-btn circle melee pos-mod-melee" data-act="melee">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 4a1.5 1.5 0 0 1 1.5 1.5V10h1V4.5a1.5 1.5 0 0 1 3 0V10h1V5.5a1.5 1.5 0 0 1 3 0V11h.5a1.5 1.5 0 0 1 1.5 1.5v3.2a5.8 5.8 0 0 1-5.8 5.8H11a5.5 5.5 0 0 1-5.1-3.4l-1.5-3.6a1.5 1.5 0 0 1 2.4-1.7L8 14V5.5A1.5 1.5 0 0 1 9.5 4z"/></svg>
+              <span class="sf-lbl">УДАР</span>
+            </div>
+            <div class="sf-btn circle grenade pos-mod-grenade" data-act="grenade" data-aim="1">
+              <span class="sf-aim-ind top">▲</span>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 2h5v2h-2v1.3c1.8.4 3.2 1.8 3.7 3.7H18v2h-1v4a5 5 0 0 1-10 0v-4H6V9h1.3c.5-1.9 1.9-3.3 3.7-3.7V4H10V2zm-1 9v2h6v-2H9zm0 3.5v.5a3 3 0 0 0 6 0v-.5H9z"/></svg>
+              <span class="sf-lbl">ГРАНАТА</span>
+              <span class="sf-aim-ind bot">▼</span>
+            </div>
+            <div class="sf-btn circle powerup pos-mod-slowmo" data-act="powerup">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M8 3v3.5c0 1.8 1.4 3.3 4 5.5 2.6-2.2 4-3.7 4-5.5V3M8 21v-3.5c0-1.8 1.4-3.3 4-5.5 2.6 2.2 4 3.7 4 5.5V21"/></svg>
+              <span class="sf-lbl">СЛОУ</span>
+            </div>
+            <div class="sf-btn circle shoot hero pos-mod-shoot" data-act="shoot" data-aim="1">
+              <span class="sf-aim-ind top">▲</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+              <span class="sf-lbl">ОГОНЬ</span>
+              <span class="sf-aim-ind bot">▼</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="sf-zone-right">
-        <div class="sf-util-row" data-drag-id="1p_util_r">
-          <div class="sf-btn mini-key accept" data-act="accept">✓ ОК / ПРОБЕЛ</div>
+      <!-- 01. CLASSIC ARCADE (Tactile Cross D-Pad + Circular Action Keys) -->
+      <div class="sf-layout-classic">
+        <div class="sf-zone-left">
+          <div class="sf-util-row" data-drag-id="cls_util_l">
+            <div class="sf-btn mini-key" data-act="back">↩</div>
+            <div class="sf-btn mini-key sprint sf-extra-act" data-act="sprint">⚡ БЕГ</div>
+            <div class="sf-btn mini-key roll sf-extra-act" data-act="roll">↻ КУВЫРОК</div>
+          </div>
+          <div class="sf-cross" id="dpad-1p-cross" data-drag-id="cls_cross">
+            <div class="sf-cross-h"></div>
+            <div class="sf-cross-v"></div>
+            <div class="sf-cross-center"></div>
+            <div class="sf-cross-arm up" data-dir="up">▲</div>
+            <div class="sf-cross-arm down" data-dir="down">▼</div>
+            <div class="sf-cross-arm left" data-dir="left">◀</div>
+            <div class="sf-cross-arm right" data-dir="right">▶</div>
+          </div>
         </div>
-        <div class="sf-action-grid" data-drag-id="1p_actions">
-          <div class="sf-btn grenade" data-act="grenade" data-aim="1">
-            <span class="sf-aim-ind top">▲</span>
-            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M7 2h3v2H9v1h2v2h1v4h-1v2H9v1H7v-1H5v-2H4V7h1V5h2V4H6V2h1zm-1 5v4h4V7H6z"/></svg>
-            <span>ГРАНАТА</span>
-            <span class="sf-aim-ind bot">▼</span>
+
+        <div class="sf-zone-right">
+          <div class="sf-util-row" data-drag-id="cls_util_r">
+            <div class="sf-btn mini-key swap sf-extra-act" data-act="swap">⇄ СМЕНА</div>
+            <div class="sf-btn mini-key accept" data-act="accept">✓ ОК</div>
           </div>
-          <div class="sf-btn powerup" data-act="powerup">
-            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2h8v2h-1v2l-2 2 2 2v2h1v2H4v-2h1v-2l2-2-2-2V4H4V2zm2 2v1l2 2 2-2V4H6zm2 5-2 2v1h4v-1l-2-2z"/></svg>
-            <span>СЛОУ-МО</span>
-          </div>
-          <div class="sf-btn melee" data-act="melee">
-            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M12 2h2v3h-1v1h-1v1h-1v1h-1v1H9v1H8v1h1v1H7v1H5v-1H4v-2h1v-1H4V8h1v1h1V8h1V7h1V6h1V5h1V4h1V3h1V2z"/></svg>
-            <span>УДАР</span>
-          </div>
-          <div class="sf-btn shoot" data-act="shoot" data-aim="1">
-            <span class="sf-aim-ind top">▲</span>
-            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 5h11v3H9v1H7v4H4V8H2V5zm11 1h2v1h-2V6z"/></svg>
-            <span>ОГОНЬ</span>
-            <span class="sf-aim-ind bot">▼</span>
-          </div>
-          <div class="sf-btn jump" data-act="up" style="grid-column: span 2">
-            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 2l5 5h-3v6H6V7H3l5-5z"/></svg>
-            <span>ПРЫЖОК</span>
+          <div class="sf-classic-grid" data-drag-id="cls_actions">
+            <div class="sf-btn circle grenade" data-act="grenade" data-aim="1">
+              <span class="sf-aim-ind top">▲</span>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 2h5v2h-2v1.3c1.8.4 3.2 1.8 3.7 3.7H18v2h-1v4a5 5 0 0 1-10 0v-4H6V9h1.3c.5-1.9 1.9-3.3 3.7-3.7V4H10V2zm-1 9v2h6v-2H9zm0 3.5v.5a3 3 0 0 0 6 0v-.5H9z"/></svg>
+              <span class="sf-lbl">ГРАНАТА</span>
+              <span class="sf-aim-ind bot">▼</span>
+            </div>
+            <div class="sf-btn circle powerup" data-act="powerup">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M8 3v3.5c0 1.8 1.4 3.3 4 5.5 2.6-2.2 4-3.7 4-5.5V3M8 21v-3.5c0-1.8 1.4-3.3 4-5.5 2.6 2.2 4 3.7 4 5.5V21"/></svg>
+              <span class="sf-lbl">СЛОУ</span>
+            </div>
+            <div class="sf-btn circle melee" data-act="melee">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 4a1.5 1.5 0 0 1 1.5 1.5V10h1V4.5a1.5 1.5 0 0 1 3 0V10h1V5.5a1.5 1.5 0 0 1 3 0V11h.5a1.5 1.5 0 0 1 1.5 1.5v3.2a5.8 5.8 0 0 1-5.8 5.8H11a5.5 5.5 0 0 1-5.1-3.4l-1.5-3.6a1.5 1.5 0 0 1 2.4-1.7L8 14V5.5A1.5 1.5 0 0 1 9.5 4z"/></svg>
+              <span class="sf-lbl">УДАР</span>
+            </div>
+            <div class="sf-btn circle shoot" data-act="shoot" data-aim="1">
+              <span class="sf-aim-ind top">▲</span>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7h15.5l1.5 1.2v2.3h-2v-1h-5.5l-1 3H9.2l-1.4 6.5H4.6L6.3 12H3V7zm16 1h2v1.5h-2V8z"/></svg>
+              <span class="sf-lbl">ОГОНЬ</span>
+              <span class="sf-aim-ind bot">▼</span>
+            </div>
+            <div class="sf-btn pill-wide jump" data-act="up" style="grid-column: span 2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+              <span class="sf-lbl">ПРЫЖОК</span>
+            </div>
           </div>
         </div>
       </div>
+
+      <!-- 04. PRO CLAW GRIP (4-Finger Shoulder Triggers + Lower Combat Cluster) -->
+      <div class="sf-layout-claw">
+        <div class="sf-claw-top sf-claw-top-l" data-drag-id="claw_tl">
+          <div class="sf-btn circle grenade sm" data-act="grenade" data-aim="1">
+            <span class="sf-aim-ind top">▲</span>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 2h5v2h-2v1.3c1.8.4 3.2 1.8 3.7 3.7H18v2h-1v4a5 5 0 0 1-10 0v-4H6V9h1.3c.5-1.9 1.9-3.3 3.7-3.7V4H10V2zm-1 9v2h6v-2H9zm0 3.5v.5a3 3 0 0 0 6 0v-.5H9z"/></svg>
+            <span class="sf-lbl">ГРАНАТА</span>
+            <span class="sf-aim-ind bot">▼</span>
+          </div>
+          <div class="sf-claw-mini-col">
+            <div class="sf-btn mini-key sprint sf-extra-act" data-act="sprint">⚡ БЕГ</div>
+            <div class="sf-btn mini-key" data-act="back">↩</div>
+          </div>
+        </div>
+
+        <div class="sf-claw-top sf-claw-top-r" data-drag-id="claw_tr">
+          <div class="sf-btn mini-key accept" data-act="accept">✓ ОК</div>
+          <div class="sf-btn circle swap sm sf-extra-act" data-act="swap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>
+            <span class="sf-lbl">СМЕНА</span>
+          </div>
+          <div class="sf-btn circle powerup sm" data-act="powerup">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M8 3v3.5c0 1.8 1.4 3.3 4 5.5 2.6-2.2 4-3.7 4-5.5V3M8 21v-3.5c0-1.8 1.4-3.3 4-5.5 2.6 2.2 4 3.7 4 5.5V21"/></svg>
+            <span class="sf-lbl">СЛОУ</span>
+          </div>
+        </div>
+
+        <div class="sf-zone-left">
+          <div class="sf-claw-bot-l" data-drag-id="claw_bl">
+            <div class="sf-cross compact" id="dpad-1p-claw">
+              <div class="sf-cross-h"></div>
+              <div class="sf-cross-v"></div>
+              <div class="sf-cross-center"></div>
+              <div class="sf-cross-arm up" data-dir="up">▲</div>
+              <div class="sf-cross-arm down" data-dir="down">▼</div>
+              <div class="sf-cross-arm left" data-dir="left">◀</div>
+              <div class="sf-cross-arm right" data-dir="right">▶</div>
+            </div>
+            <div class="sf-btn circle roll xs sf-extra-act" data-act="roll">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>
+              <span class="sf-lbl">КУВЫР.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sf-zone-right">
+          <div class="sf-claw-bot-r" data-drag-id="claw_br">
+            <div class="sf-btn circle jump pos-claw-jump" data-act="up">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+              <span class="sf-lbl">ПРЫЖОК</span>
+            </div>
+            <div class="sf-btn circle melee pos-claw-melee" data-act="melee">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 4a1.5 1.5 0 0 1 1.5 1.5V10h1V4.5a1.5 1.5 0 0 1 3 0V10h1V5.5a1.5 1.5 0 0 1 3 0V11h.5a1.5 1.5 0 0 1 1.5 1.5v3.2a5.8 5.8 0 0 1-5.8 5.8H11a5.5 5.5 0 0 1-5.1-3.4l-1.5-3.6a1.5 1.5 0 0 1 2.4-1.7L8 14V5.5A1.5 1.5 0 0 1 9.5 4z"/></svg>
+              <span class="sf-lbl">УДАР</span>
+            </div>
+            <div class="sf-btn circle shoot hero pos-claw-shoot" data-act="shoot" data-aim="1">
+              <span class="sf-aim-ind top">▲</span>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7h15.5l1.5 1.2v2.3h-2v-1h-5.5l-1 3H9.2l-1.4 6.5H4.6L6.3 12H3V7zm16 1h2v1.5h-2V8z"/></svg>
+              <span class="sf-lbl">ОГОНЬ</span>
+              <span class="sf-aim-ind bot">▼</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
 
-    <!-- 2-Player Local Split Layout (strictly inside side margins, ZERO arena overlap!) -->
+    <!-- ===================== 2-PLAYER LOCAL SPLIT ===================== -->
     <div id="gp-2p">
       <div class="sf-2p-side sf-2p-left">
         <div class="sf-2p-head">
@@ -125,18 +240,19 @@
           <div class="sf-btn mini-key" data-player="1" data-act="back">↩</div>
         </div>
         <div class="sf-action-grid compact" data-drag-id="2p_p1_act">
-          <div class="sf-btn compact grenade" data-player="1" data-act="grenade" data-aim="1"><span class="sf-aim-ind top">▲</span><span>ГР</span><span class="sf-aim-ind bot">▼</span></div>
-          <div class="sf-btn compact powerup" data-player="1" data-act="powerup"><span>СМ</span></div>
-          <div class="sf-btn compact melee"   data-player="1" data-act="melee"><span>УДАР</span></div>
-          <div class="sf-btn compact shoot"   data-player="1" data-act="shoot" data-aim="1"><span class="sf-aim-ind top">▲</span><span>ОГОНЬ</span><span class="sf-aim-ind bot">▼</span></div>
-          <div class="sf-btn compact jump"    data-player="1" data-act="up" style="grid-column: span 2"><span>▲ ПРЫЖОК</span></div>
+          <div class="sf-btn compact circle grenade" data-player="1" data-act="grenade" data-aim="1"><span class="sf-aim-ind top">▲</span><span class="sf-lbl">ГР</span><span class="sf-aim-ind bot">▼</span></div>
+          <div class="sf-btn compact circle powerup" data-player="1" data-act="powerup"><span class="sf-lbl">СМ</span></div>
+          <div class="sf-btn compact circle melee"   data-player="1" data-act="melee"><span class="sf-lbl">УДАР</span></div>
+          <div class="sf-btn compact circle shoot"   data-player="1" data-act="shoot" data-aim="1"><span class="sf-aim-ind top">▲</span><span class="sf-lbl">ОГОНЬ</span><span class="sf-aim-ind bot">▼</span></div>
+          <div class="sf-btn compact pill-wide jump" data-player="1" data-act="up" style="grid-column: span 2"><span class="sf-lbl">▲ ПРЫЖОК</span></div>
         </div>
-        <div class="sf-dpad compact" id="dpad-2p-p1" data-drag-id="2p_p1_stick">
+        <div class="sf-stick compact" id="dpad-2p-p1" data-drag-id="2p_p1_stick">
+          <div class="sf-stick-ring"></div>
           <div class="sf-dir up" data-dir="up">▲</div>
           <div class="sf-dir down" data-dir="down">▼</div>
           <div class="sf-dir left" data-dir="left">◀</div>
           <div class="sf-dir right" data-dir="right">▶</div>
-          <div class="sf-dpad-nub"></div>
+          <div class="sf-stick-nub"></div>
         </div>
       </div>
 
@@ -146,18 +262,19 @@
           <div class="sf-2p-tag p2">ИГРОК 2</div>
         </div>
         <div class="sf-action-grid compact" data-drag-id="2p_p2_act">
-          <div class="sf-btn compact grenade" data-player="2" data-act="grenade" data-aim="1"><span class="sf-aim-ind top">▲</span><span>ГР</span><span class="sf-aim-ind bot">▼</span></div>
-          <div class="sf-btn compact powerup" data-player="2" data-act="powerup"><span>СМ</span></div>
-          <div class="sf-btn compact melee"   data-player="2" data-act="melee"><span>УДАР</span></div>
-          <div class="sf-btn compact shoot"   data-player="2" data-act="shoot" data-aim="1"><span class="sf-aim-ind top">▲</span><span>ОГОНЬ</span><span class="sf-aim-ind bot">▼</span></div>
-          <div class="sf-btn compact jump"    data-player="2" data-act="up" style="grid-column: span 2"><span>▲ ПРЫЖОК</span></div>
+          <div class="sf-btn compact circle grenade" data-player="2" data-act="grenade" data-aim="1"><span class="sf-aim-ind top">▲</span><span class="sf-lbl">ГР</span><span class="sf-aim-ind bot">▼</span></div>
+          <div class="sf-btn compact circle powerup" data-player="2" data-act="powerup"><span class="sf-lbl">СМ</span></div>
+          <div class="sf-btn compact circle melee"   data-player="2" data-act="melee"><span class="sf-lbl">УДАР</span></div>
+          <div class="sf-btn compact circle shoot"   data-player="2" data-act="shoot" data-aim="1"><span class="sf-aim-ind top">▲</span><span class="sf-lbl">ОГОНЬ</span><span class="sf-aim-ind bot">▼</span></div>
+          <div class="sf-btn compact pill-wide jump" data-player="2" data-act="up" style="grid-column: span 2"><span class="sf-lbl">▲ ПРЫЖОК</span></div>
         </div>
-        <div class="sf-dpad compact p2-accent" id="dpad-2p-p2" data-drag-id="2p_p2_stick">
+        <div class="sf-stick compact p2-accent" id="dpad-2p-p2" data-drag-id="2p_p2_stick">
+          <div class="sf-stick-ring"></div>
           <div class="sf-dir up" data-dir="up">▲</div>
           <div class="sf-dir down" data-dir="down">▼</div>
           <div class="sf-dir left" data-dir="left">◀</div>
           <div class="sf-dir right" data-dir="right">▶</div>
-          <div class="sf-dpad-nub"></div>
+          <div class="sf-stick-nub"></div>
         </div>
       </div>
     </div>
@@ -219,7 +336,7 @@
       </div>
 
       <div class="sf-opt-row">
-        <span>Режим кнопок</span>
+        <span>Режим</span>
         <div class="sf-seg">
           <button type="button" data-set-mode="1p">1 Игрок</button>
           <button type="button" data-set-mode="2p">2 на экране</button>
@@ -228,15 +345,30 @@
       </div>
 
       <div class="sf-opt-row">
-        <span>Движение слева</span>
+        <span>Раскладка</span>
         <div class="sf-seg">
-          <button type="button" data-set-move="stick">Стик (авто-бег)</button>
-          <button type="button" data-set-move="keys">Кнопки ◀ ▼ ▶</button>
+          <button type="button" data-set-layout="modern">Современный</button>
+          <button type="button" data-set-layout="classic">Классика</button>
+          <button type="button" data-set-layout="claw">4 пальца</button>
         </div>
       </div>
 
       <div class="sf-opt-row">
-        <span>Вибрация при нажатии</span>
+        <span>Внешний вид</span>
+        <div class="sf-seg">
+          <button type="button" data-set-skin="metal">Металл</button>
+          <button type="button" data-set-skin="glass">Стекло</button>
+          <button type="button" data-set-skin="pixel">Пиксель</button>
+        </div>
+      </div>
+
+      <div class="sf-opt-row">
+        <span>Доп. кнопки (Бег, Кувырок, Смена)</span>
+        <input type="checkbox" id="sf-opt-extra" checked style="width:20px;height:20px">
+      </div>
+
+      <div class="sf-opt-row">
+        <span>Вибрация</span>
         <div class="sf-seg">
           <button type="button" data-set-haptic="0">Выкл</button>
           <button type="button" data-set-haptic="1">Слабая</button>
@@ -254,8 +386,8 @@
       </div>
 
       <div class="sf-opt-row">
-        <span>Прозрачность: <b id="sf-opt-opacity-val">84%</b></span>
-        <input type="range" id="sf-opt-opacity" min="35" max="100" value="84" style="width:140px">
+        <span>Прозрачность: <b id="sf-opt-opacity-val">88%</b></span>
+        <input type="range" id="sf-opt-opacity" min="35" max="100" value="88" style="width:140px">
       </div>
 
       <div class="sf-opt-row">

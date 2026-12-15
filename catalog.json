@@ -2596,12 +2596,12 @@
       "description_en": "The cult pixel action-fighter with gunfights, melee combos, bullet time, grenades, and destructible arenas — now on Android with full Russian localization! Play solo against bots (VS Mode, Stage Mode, Survival), 2 players on one screen, with Bluetooth gamepads, or online with a friend via a 4-digit room code. Works offline and syncs saves & playtime with your Lavka profile.",
       "dev_notes": "Порт оригинальной Flash-игры Superfighters v1.3 (MythoLogic Interactive) для Android 8.0+ (minSdk 26, targetSdk 35) на базе встроенного Ruffle 0.8.0 (wgpu-webgl). Полная русская локализация SWF (14 шрифтов DefineFont3 с PixelifySans, 123 DefineText и 60 пиксельных битмапов меню, оружия и баннеров). Сенсорный 8-направленный геймпад с мультитачем, кнопкой быстрого спринта, режимом 2P на одном экране и поддержкой 1–2 Bluetooth-геймпадов. Онлайн-мультиплеер по 4-значному коду комнаты через Supabase Realtime + WebRTC (живой стрим видео/звука 30 FPS + DataChannel управления Игрока 2). Проверено на Samsung Galaxy S25 Ultra.",
       "dev_notes_en": "Android 8.0+ port (minSdk 26, targetSdk 35) of the original Flash game Superfighters v1.3 (MythoLogic Interactive) powered by self-hosted Ruffle 0.8.0 (wgpu-webgl). Full Russian SWF localization (14 DefineFont3 tags with PixelifySans, 123 DefineText tags, 60 pixel-art UI/weapon/banner bitmaps). Multi-touch 8-way gamepad with sprint helper, local 2P split layout, and 1–2 Bluetooth gamepads. Online 2-player rooms by 4-digit code via Supabase Realtime + WebRTC (30 FPS live video/audio stream + low-latency P2 DataChannel). Verified on Samsung Galaxy S25 Ultra.",
-      "version_code": 3,
-      "version_name": "1.1.1",
+      "version_code": 4,
+      "version_name": "1.2.0",
       "min_sdk": 26,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/superfighters-v1.1.1/superfighters-1.1.1.apk",
-      "sha256": "9abcbc9c0cbfdbf716db96dc66454b1b5dd00423c553e4c267bc4d47e1ac10db",
-      "size": 13723775,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/superfighters-v1.2.0/superfighters-1.2.0.apk",
+      "sha256": "67708bc2400fb8fe7b06f6fcf972785baff6cfcebeaa76186e0bd95d874570e0",
+      "size": 13727871,
       "icon": "apps/superfighters/icon.png",
       "screenshots": [
         "apps/superfighters/shot1.png",
@@ -2610,12 +2610,41 @@
         "apps/superfighters/shot4.png",
         "apps/superfighters/shot5.png"
       ],
-      "changelog": "Изменено: Установлена оригинальная пиксельная обложка Superfighters в качестве иконки приложения и в Лавке, фирменная монограмма SF на экране загрузки игры и оригинальные арты в галерее карточки.",
+      "changelog": "Добавлено: 3 раскладки управления на выбор (Современный с дугой, Классика с крестовиной, 4 пальца Pro Claw), 3 независимых стиля кнопок (Тёмный металл, Прозрачное стекло, Пиксель) и умные кнопки под все действия игры (Бег, Кувырок, Смена оружия) — на Android и в браузере.",
       "status": "ready",
       "developer": "Мастерская Левши (оригинал: MythoLogic Interactive)",
       "added": "2026-12-12",
-      "updated": "2026-12-12",
+      "updated": "2026-12-15",
       "history": [
+        {
+          "version_name": "1.2.0",
+          "version_code": 4,
+          "date": "2026-12-15",
+          "changelog": "Добавлено: 3 раскладки управления на выбор (Современный с дугой, Классика с крестовиной, 4 пальца Pro Claw), 3 независимых стиля кнопок (Тёмный металл, Прозрачное стекло, Пиксель) и умные кнопки под все действия игры (Бег, Кувырок, Смена оружия) — на Android и в браузере.",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/superfighters-v1.2.0/superfighters-1.2.0.apk",
+          "sha256": "67708bc2400fb8fe7b06f6fcf972785baff6cfcebeaa76186e0bd95d874570e0",
+          "size": 13727871,
+          "changes": {
+            "added": [
+              "3 раскладки управления: Современный (стик + дуга вокруг прицела), Классика (крестовина + круглые кнопки) и 4 пальца (верхние курки под указательные)",
+              "3 независимых стиля внешнего вида кнопок: Тёмный металл, Прозрачное стекло и Пиксель-арт",
+              "Умные 1-тап кнопки под все действия в игре: Кувырок (перекат в сторону), Смена/подбор оружия и Быстрый бег (можно отключать в настройках)"
+            ],
+            "fixed": [
+              "Идеальные отступы на широких экранах: кнопки больше не задевают край 4:3 арены даже при выборе Крупного размера, а верхняя плашка Игрок 1 в режиме 2P не пересекается с верхним меню"
+            ]
+          },
+          "changes_en": {
+            "added": [
+              "3 selectable control layouts: Modern Combat (stick + radial arc), Classic Arcade (cross D-pad + round buttons), and Pro Claw (4-finger shoulder triggers)",
+              "3 independent visual skins: Dark Metal, Minimal Glass, and Pixel Arcade",
+              "Smart 1-tap action buttons for every game move: Combat Roll, Weapon Pickup/Swap, and Sprint (toggleable in settings)"
+            ],
+            "fixed": [
+              "Tight side-margin clamping prevents controls from touching the 4:3 arena even at Large scale and keeps the 2P P1 tag clear of the top bar"
+            ]
+          }
+        },
         {
           "version_name": "1.1.1",
           "version_code": 3,
@@ -3065,7 +3094,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1797106426,
+  "seq": 1797293846,
   "help": [
     {
       "title": "Установка на Android",

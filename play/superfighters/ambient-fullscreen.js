@@ -159,12 +159,18 @@
     root.style.setProperty("--sf-stage-x", ox + "px");
     root.style.setProperty("--sf-stage-w", gw + "px");
 
-    // Auto-scale side control panels so they NEVER overflow into the 4:3 game!
-    const fitL = marginL > 60 ? Math.min(1.05, Math.max(0.62, (marginL - 12) / 148)) : 0.78;
-    const fitR = marginR > 60 ? Math.min(1.05, Math.max(0.62, (marginR - 12) / 148)) : 0.78;
-    const fitH = Math.min(1.05, Math.max(0.68, (availH - 84) / 290));
+    // Auto-scale side control panels so they NEVER overflow into the 4:3 game or #sf-topbar!
+    const fitL = marginL > 60 ? Math.min(1.06, Math.max(0.56, (marginL - 14) / 146)) : 0.76;
+    const fitR = marginR > 60 ? Math.min(1.06, Math.max(0.56, (marginR - 14) / 146)) : 0.76;
+    const fitH = Math.min(1.06, Math.max(0.64, (availH - 92) / 285));
+    const ceilL = reserveMargins ? Math.min(fitL, fitH) : fitH * 1.12;
+    const ceilR = reserveMargins ? Math.min(fitR, fitH) : fitH * 1.12;
     root.style.setProperty("--sf-auto-fit-l", Math.min(fitL, fitH).toFixed(3));
     root.style.setProperty("--sf-auto-fit-r", Math.min(fitR, fitH).toFixed(3));
+    root.style.setProperty("--sf-max-scale-l", ceilL.toFixed(3));
+    root.style.setProperty("--sf-max-scale-r", ceilR.toFixed(3));
+    root.style.setProperty("--sf-2p-fit-l", Math.min(fitL, Math.max(0.58, (availH - 94) / 255)).toFixed(3));
+    root.style.setProperty("--sf-2p-fit-r", Math.min(fitR, Math.max(0.58, (availH - 94) / 255)).toFixed(3));
 
     hasSidebars = gw < vw - 4;
     const c = ensureAmbientCanvas();
