@@ -36,6 +36,7 @@
     layout: "modern",     // "modern" | "classic" | "claw"
     skin: "metal",        // "metal" | "glass" | "pixel"
     extraActions: true,   // show sprint, roll, swap helpers
+    floatingStick: true,  // floating left-zone thumbstick (Dead Cells / Terraria style)
     opacity: 0.88,
     scale: 1.0,
     haptic: 1,            // 0 = off, 1 = soft, 2 = strong
@@ -61,6 +62,7 @@
       if (["modern", "classic", "claw"].includes(saved.layout)) prefs.layout = saved.layout;
       if (["metal", "glass", "pixel"].includes(saved.skin)) prefs.skin = saved.skin;
       if (typeof saved.extraActions === "boolean") prefs.extraActions = saved.extraActions;
+      if (typeof saved.floatingStick === "boolean") prefs.floatingStick = saved.floatingStick;
       if (typeof saved.opacity === "number") prefs.opacity = Math.min(1, Math.max(0.3, saved.opacity));
       if (typeof saved.scale === "number") prefs.scale = Math.min(1.2, Math.max(0.75, saved.scale));
       if ([0, 1, 2].includes(saved.haptic)) prefs.haptic = saved.haptic;
@@ -92,6 +94,7 @@
   const sprintTimers = { 1: 0, 2: 0 };
   const autoSprintActive = { 1: false, 2: false };
   const lastHorizDir = { 1: "right", 2: "left" };
+  const swapBusy = { 1: false, 2: false };
   const macroTimers = { 1: [], 2: [] };
   let editMode = false;
 
@@ -122,16 +125,16 @@
       emitKey(def, false);
       sprintTimers[player] = window.setTimeout(() => {
         const s = holdSources[player][dirAction];
-        if (s && s.size > 0) emitKey(def, true);
+        if (s && s.size > 0 && !swapBusy[player]) emitKey(def, true);
         sprintTimers[player] = 0;
-      }, 34);
-    }, 34);
+      }, 50);
+    }, 50);
   }
 
   function setLocalAction(player, action, pressed, sourceId = "default") {
     if (action === "sprint") {
       autoSprintActive[player] = pressed;
-      if (pressed) {
+      if (pressed && !swapBusy[player]) {
         if (holdSources[player].left?.size) triggerSprintPulse(player, "left");
         else if (holdSources[player].right?.size) triggerSprintPulse(player, "right");
       }
@@ -154,6 +157,8 @@
     const isDown = set.size > 0;
 
     if (wasDown === isDown) return;
+    // While Weapon Pickup/Swap macro is running, suppress horizontal keys so the game never rolls!
+    if (swapBusy[player] && (action === "left" || action === "right")) return;
     if (isDown && autoSprintActive[player] && (action === "left" || action === "right")) {
       triggerSprintPulse(player, action);
       return;
@@ -169,7 +174,7 @@
     setLocalAction(player, action, pressed, sourceId);
   }
 
-  // Smart 1-tap Combat Roll: uses current movement dir (or last faced dir) + Down
+  // Smart 1-tap Combat Roll / Dive: moving + Down (if standing, starts dir 35ms before Down so it never just crouches)
   function triggerRollMacro(player, pressed) {
     if (!pressed) {
       setAction(player, "down", false, "macro_roll_d");
@@ -181,33 +186,65 @@
     const dir = holdSources[player].left?.size ? "left"
       : holdSources[player].right?.size ? "right"
       : lastHorizDir[player];
-    if (!moving) {
+    if (moving) {
+      setAction(player, "down", true, "macro_roll_d");
+      const t = window.setTimeout(() => {
+        setAction(player, "down", false, "macro_roll_d");
+      }, 155);
+      macroTimers[player].push(t);
+    } else {
       setAction(player, dir, true, dir === "left" ? "macro_roll_l" : "macro_roll_r");
+      const t1 = window.setTimeout(() => {
+        setAction(player, "down", true, "macro_roll_d");
+      }, 35);
+      const t2 = window.setTimeout(() => {
+        setAction(player, "down", false, "macro_roll_d");
+        setAction(player, "left", false, "macro_roll_l");
+        setAction(player, "right", false, "macro_roll_r");
+      }, 190);
+      macroTimers[player].push(t1, t2);
     }
-    setAction(player, "down", true, "macro_roll_d");
-    const t = window.setTimeout(() => {
-      setAction(player, "down", false, "macro_roll_d");
-      setAction(player, "left", false, "macro_roll_l");
-      setAction(player, "right", false, "macro_roll_r");
-    }, 155);
-    macroTimers[player].push(t);
   }
 
-  // Smart 1-tap Weapon Pickup / Swap: crisp short Down tap so player never stays crouched
+  // Exact Superfighters Weapon Pickup/Replace: stop moving -> crouch (Down) -> Melee (N) -> release
   function triggerSwapMacro(player, pressed) {
-    if (!pressed) {
-      setAction(player, "down", false, "macro_swap");
-      return;
+    if (!pressed || swapBusy[player]) return;
+    swapBusy[player] = true;
+    const isGuest = Boolean(window.sfOnline?.isGuestConnected());
+
+    // Step 0: pause horizontal motion so Down never triggers a roll/dive!
+    if (isGuest) {
+      window.sfOnline.sendInput("left", false);
+      window.sfOnline.sendInput("right", false);
+    } else {
+      if (holdSources[player].left?.size) emitKey(KEY_MAPS[player].left, false);
+      if (holdSources[player].right?.size) emitKey(KEY_MAPS[player].right, false);
     }
-    setAction(player, "down", true, "macro_swap");
-    const t = window.setTimeout(() => {
-      setAction(player, "down", false, "macro_swap");
-    }, 95);
-    macroTimers[player].push(t);
+
+    const t1 = window.setTimeout(() => {
+      setAction(player, "down", true, "macro_swap_d");
+    }, 35);
+    const t2 = window.setTimeout(() => {
+      setAction(player, "melee", true, "macro_swap_m");
+    }, 85);
+    const t3 = window.setTimeout(() => {
+      setAction(player, "melee", false, "macro_swap_m");
+    }, 145);
+    const t4 = window.setTimeout(() => {
+      setAction(player, "down", false, "macro_swap_d");
+      swapBusy[player] = false;
+      // Restore held movement if thumb is still steering
+      if (!isGuest) {
+        if (holdSources[player].left?.size) emitKey(KEY_MAPS[player].left, true);
+        if (holdSources[player].right?.size) emitKey(KEY_MAPS[player].right, true);
+      }
+    }, 180);
+    macroTimers[player].push(t1, t2, t3, t4);
   }
 
   function releaseAllFor(player) {
     autoSprintActive[player] = false;
+    swapBusy[player] = false;
     if (sprintTimers[player]) {
       window.clearTimeout(sprintTimers[player]);
       sprintTimers[player] = 0;
@@ -245,15 +282,7 @@
       if (!["1p", "2p", "off"].includes(m)) return;
       prefs.mode = m;
       savePrefs();
-      window.addEventListener("sf:layout", () => {
-      const cur = window.sfGetDisplayMode?.() || "wide";
-      document.querySelectorAll("[data-set-screen]").forEach((el) => {
-        const match = el.dataset.setScreen === cur || (el.dataset.setScreen === "fields" && cur === "4:3");
-        el.classList.toggle("active", match);
-      });
-    });
-
-    applyUiState();
+      applyUiState();
     },
     refreshUi() { applyUiState(); },
   };
@@ -317,11 +346,12 @@
   }
 
   // -------------------------------------------------------------------------
-  // Analog Virtual Stick (Modern Combat & 2P) with Auto-Sprint on Outer Rim
+  // Analog Virtual Stick (Modern Combat & 2P) with Auto-Sprint + Floating Mode
   // -------------------------------------------------------------------------
-  function bindStick(padEl, player) {
+  function bindStick(padEl, player, floatZoneEl) {
     if (!padEl) return;
     let activePointerId = null;
+    let activeHost = null;
     const activeDirs = { up: false, down: false, left: false, right: false };
     let rimSprint = false;
 
@@ -369,7 +399,10 @@
 
     function clearPad() {
       activePointerId = null;
-      padEl.classList.remove("active", "sprinting");
+      activeHost = null;
+      padEl.classList.remove("active", "sprinting", "floating");
+      padEl.style.removeProperty("--fx");
+      padEl.style.removeProperty("--fy");
       if (rimSprint) {
         rimSprint = false;
         setAction(player, "sprint", false, "stick");
@@ -386,31 +419,54 @@
       }
     }
 
-    padEl.addEventListener("pointerdown", (e) => {
-      if (editMode) return;
-      e.preventDefault();
-      if (activePointerId !== null) return;
-      activePointerId = e.pointerId;
-      try { padEl.setPointerCapture(e.pointerId); } catch (_) {}
-      padEl.classList.add("active");
-      haptic();
-      updateDirsFromPoint(e.clientX, e.clientY);
-    }, { passive: false });
+    function attachHost(hostEl, isFloat) {
+      if (!hostEl) return;
+      hostEl.addEventListener("pointerdown", (e) => {
+        if (editMode) return;
+        if (isFloat && !prefs.floatingStick) return;
+        e.preventDefault();
+        if (activePointerId !== null) return;
+        activePointerId = e.pointerId;
+        activeHost = hostEl;
+        try { hostEl.setPointerCapture(e.pointerId); } catch (_) {}
+        if (isFloat) {
+          padEl.style.removeProperty("--fx");
+          padEl.style.removeProperty("--fy");
+          const r = padEl.getBoundingClientRect();
+          const scaleRatio = r.width / Math.max(1, padEl.offsetWidth);
+          const rawFx = (e.clientX - (r.left + r.width / 2)) / Math.max(0.4, scaleRatio);
+          const rawFy = (e.clientY - (r.top + r.height / 2)) / Math.max(0.4, scaleRatio);
+          const fx = Math.max(-28, Math.min(86, rawFx));
+          const fy = Math.max(-68, Math.min(28, rawFy));
+          padEl.classList.add("floating");
+          padEl.style.setProperty("--fx", fx.toFixed(1) + "px");
+          padEl.style.setProperty("--fy", fy.toFixed(1) + "px");
+        }
+        padEl.classList.add("active");
+        haptic();
+        updateDirsFromPoint(e.clientX, e.clientY);
+      }, { passive: false });
 
-    padEl.addEventListener("pointermove", (e) => {
-      if (editMode || e.pointerId !== activePointerId) return;
-      e.preventDefault();
-      updateDirsFromPoint(e.clientX, e.clientY);
-    }, { passive: false });
+      hostEl.addEventListener("pointermove", (e) => {
+        if (editMode || e.pointerId !== activePointerId || hostEl !== activeHost) return;
+        e.preventDefault();
+        updateDirsFromPoint(e.clientX, e.clientY);
+      }, { passive: false });
 
-    const end = (e) => {
-      if (e.pointerId !== activePointerId) return;
-      e.preventDefault();
-      clearPad();
-    };
-    padEl.addEventListener("pointerup", end, { passive: false });
-    padEl.addEventListener("pointercancel", end, { passive: false });
-    padEl.addEventListener("lostpointercapture", () => { if (activePointerId !== null) clearPad(); });
+      const end = (e) => {
+        if (e.pointerId !== activePointerId || hostEl !== activeHost) return;
+        e.preventDefault();
+        clearPad();
+      };
+      hostEl.addEventListener("pointerup", end, { passive: false });
+      hostEl.addEventListener("pointercancel", end, { passive: false });
+      hostEl.addEventListener("lostpointercapture", () => {
+        if (activePointerId !== null && hostEl === activeHost) clearPad();
+      });
+    }
+
+    attachHost(padEl, false);
+    if (floatZoneEl) attachHost(floatZoneEl, true);
   }
 
   // -------------------------------------------------------------------------
@@ -516,13 +572,17 @@
 
     function release(pid) {
       if (!pointers.delete(pid)) return;
-      if (pid === aimPid) {
-        aimPid = null;
-        setAimDir(0);
-      }
+      const hadAim = (pid === aimPid);
+      if (hadAim) aimPid = null;
       if (pointers.size === 0) {
         btnEl.classList.remove("pressed");
+        // Release Shoot / Grenade BEFORE releasing Up/Down aim so the shot keeps the aimed angle!
         dispatchAct(false);
+      }
+      if (hadAim) {
+        window.setTimeout(() => {
+          if (aimPid === null) setAimDir(0);
+        }, 35);
       }
     }
 
@@ -626,6 +686,7 @@
       layer.dataset.layout = prefs.layout;
       layer.dataset.skin = prefs.skin;
       layer.dataset.extra = prefs.extraActions ? "1" : "0";
+      layer.dataset.floatStick = prefs.floatingStick ? "1" : "0";
       layer.style.setProperty("--gp-opacity", String(prefs.opacity));
       layer.style.setProperty("--gp-scale", String(prefs.scale));
       layer.hidden = (effectiveMode === "off");
@@ -671,6 +732,8 @@
 
     const extraToggle = document.getElementById("sf-opt-extra");
     if (extraToggle) extraToggle.checked = prefs.extraActions;
+    const floatToggle = document.getElementById("sf-opt-float");
+    if (floatToggle) floatToggle.checked = prefs.floatingStick;
     const resToggle = document.getElementById("sf-opt-margins");
     if (resToggle) resToggle.checked = prefs.reserveMargins;
     const p2Toggle = document.getElementById("sf-opt-pad2");
@@ -680,7 +743,7 @@
   function init() {
     document.querySelectorAll("[data-drag-id]").forEach(bindDraggable);
 
-    bindStick(document.getElementById("dpad-1p-stick"), 1);
+    bindStick(document.getElementById("dpad-1p-stick"), 1, document.getElementById("sf-float-zone"));
     bindCrossDpad(document.getElementById("dpad-1p-cross"), 1);
     bindCrossDpad(document.getElementById("dpad-1p-claw"), 1);
 
@@ -705,15 +768,7 @@
         releaseAll();
         prefs.mode = next;
         savePrefs();
-        window.addEventListener("sf:layout", () => {
-      const cur = window.sfGetDisplayMode?.() || "wide";
-      document.querySelectorAll("[data-set-screen]").forEach((el) => {
-        const match = el.dataset.setScreen === cur || (el.dataset.setScreen === "fields" && cur === "4:3");
-        el.classList.toggle("active", match);
-      });
-    });
-
-    applyUiState();
+        applyUiState();
       });
     }
 
@@ -748,15 +803,7 @@
         prefs.layout = el.dataset.setLayout;
         if (prefs.mode === "off") prefs.mode = "1p";
         savePrefs();
-        window.addEventListener("sf:layout", () => {
-      const cur = window.sfGetDisplayMode?.() || "wide";
-      document.querySelectorAll("[data-set-screen]").forEach((el) => {
-        const match = el.dataset.setScreen === cur || (el.dataset.setScreen === "fields" && cur === "4:3");
-        el.classList.toggle("active", match);
-      });
-    });
-
-    applyUiState();
+        applyUiState();
       });
     });
     document.querySelectorAll("[data-set-skin]").forEach((el) => {
@@ -771,6 +818,9 @@
 
     const extraToggle = document.getElementById("sf-opt-extra");
     if (extraToggle) extraToggle.addEventListener("change", () => { prefs.extraActions = extraToggle.checked; savePrefs(); applyUiState(); });
+
+    const floatToggle = document.getElementById("sf-opt-float");
+    if (floatToggle) floatToggle.addEventListener("change", () => { prefs.floatingStick = floatToggle.checked; savePrefs(); applyUiState(); });
 
     const opRange = document.getElementById("sf-opt-opacity");
     if (opRange) opRange.addEventListener("input", () => { prefs.opacity = Number(opRange.value) / 100; savePrefs(); applyUiState(); });

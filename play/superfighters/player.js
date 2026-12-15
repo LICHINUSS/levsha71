@@ -89,8 +89,10 @@ function clickPreloaderPlay() {
     if (!c) return;
     const r = c.getBoundingClientRect();
     if (r.width <= 0 || r.height <= 0) return;
-    // Stage is 800x600; PLAY / ИГРАТЬ button is at stage (392, 524)
-    const cx = r.left + (392 / 800) * r.width;
+    // Stage is 800x600 centered via showAll; PLAY / ИГРАТЬ button is at stage (392, 524)
+    const stageW = Math.min(r.width, (r.height * 4) / 3);
+    const stageLeft = r.left + (r.width - stageW) / 2;
+    const cx = stageLeft + (392 / 800) * stageW;
     const cy = r.top + (524 / 600) * r.height;
     const opts = { bubbles: true, cancelable: true, clientX: cx, clientY: cy, button: 0, buttons: 1, pointerId: 1, pointerType: "mouse", isPrimary: true };
     c.dispatchEvent(new PointerEvent("pointermove", opts));
@@ -162,7 +164,7 @@ async function loadMovie() {
     unmuteOverlay: "hidden",
     splashScreen: false,
     forceScale: true,
-    scale: "exactFit",
+    scale: "showAll",
     letterbox: "off",
     quality: "high",
     ...(config.renderer ? { preferredRenderer: config.renderer } : {}),

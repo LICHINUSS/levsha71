@@ -2596,11 +2596,11 @@
       "description_en": "The cult pixel action-fighter with gunfights, melee combos, bullet time, grenades, and destructible arenas — now on Android with full Russian localization! Play solo against bots (VS Mode, Stage Mode, Survival), 2 players on one screen, with Bluetooth gamepads, or online with a friend via a 4-digit room code. Works offline and syncs saves & playtime with your Lavka profile.",
       "dev_notes": "Порт оригинальной Flash-игры Superfighters v1.3 (MythoLogic Interactive) для Android 8.0+ (minSdk 26, targetSdk 35) на базе встроенного Ruffle 0.8.0 (wgpu-webgl). Полная русская локализация SWF (14 шрифтов DefineFont3 с PixelifySans, 123 DefineText и 60 пиксельных битмапов меню, оружия и баннеров). Сенсорный 8-направленный геймпад с мультитачем, кнопкой быстрого спринта, режимом 2P на одном экране и поддержкой 1–2 Bluetooth-геймпадов. Онлайн-мультиплеер по 4-значному коду комнаты через Supabase Realtime + WebRTC (живой стрим видео/звука 30 FPS + DataChannel управления Игрока 2). Проверено на Samsung Galaxy S25 Ultra.",
       "dev_notes_en": "Android 8.0+ port (minSdk 26, targetSdk 35) of the original Flash game Superfighters v1.3 (MythoLogic Interactive) powered by self-hosted Ruffle 0.8.0 (wgpu-webgl). Full Russian SWF localization (14 DefineFont3 tags with PixelifySans, 123 DefineText tags, 60 pixel-art UI/weapon/banner bitmaps). Multi-touch 8-way gamepad with sprint helper, local 2P split layout, and 1–2 Bluetooth gamepads. Online 2-player rooms by 4-digit code via Supabase Realtime + WebRTC (30 FPS live video/audio stream + low-latency P2 DataChannel). Verified on Samsung Galaxy S25 Ultra.",
-      "version_code": 5,
-      "version_name": "1.2.1",
+      "version_code": 6,
+      "version_name": "1.2.2",
       "min_sdk": 26,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/superfighters-v1.2.1/superfighters-1.2.1.apk",
-      "sha256": "b16270c5298c62e8fc6a74613c54e3695383e579f6054bbcea2202c2170a295e",
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/superfighters-v1.2.2/superfighters-1.2.2.apk",
+      "sha256": "ff9b97c50eecdc13f754eb755019d145c63003914c22449a3ae0358c6093b95f",
       "size": 13727871,
       "icon": "apps/superfighters/icon.png",
       "screenshots": [
@@ -2610,36 +2610,67 @@
         "apps/superfighters/shot4.png",
         "apps/superfighters/shot5.png"
       ],
-      "changelog": "Крупный экран вместо узкого 4:3: исправлен настоящий широкоформатный режим 16:9 (теперь по умолчанию), добавлен режим «Весь экран» (100% дисплея) и переключатель экрана прямо в настройках ⚙ для Android, iPhone и браузера.",
+      "changelog": "Настоящий широкий экран (16:9 и Весь экран) БЕЗ растяжения картинки: пиксели 1:1 и шире обзор самой арены! Починена кнопка «Взять» (меняет оружие без случайных кувырков), исправлен прицел вверх/вниз, добавлены плавающий стик и увеличенные невидимые зоны касания.",
       "status": "ready",
       "developer": "Мастерская Левши (оригинал: MythoLogic Interactive)",
       "added": "2026-12-12",
       "updated": "2026-12-15",
       "history": [
         {
+          "version_name": "1.2.2",
+          "version_code": 6,
+          "date": "2026-12-15",
+          "changelog": "Настоящий широкий экран (16:9 и Весь экран) БЕЗ растяжения картинки: пиксели 1:1 и шире обзор самой арены! Починена кнопка «Взять» (меняет оружие без случайных кувырков), исправлен прицел вверх/вниз, добавлены плавающий стик и увеличенные невидимые зоны касания.",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/superfighters-v1.2.2/superfighters-1.2.2.apk",
+          "sha256": "ff9b97c50eecdc13f754eb755019d145c63003914c22449a3ae0358c6093b95f",
+          "size": 13727871,
+          "changes": {
+            "added": [
+              "Настоящий широкий экран (16:9 и Весь экран) БЕЗ растяжения: открываются боковые части арены в честных оригинальных пропорциях 1:1",
+              "Плавающий стик (как в Dead Cells / Terraria — ловит большой палец внизу слева, настраивается в ⚙)",
+              "Увеличенные невидимые зоны нажатия (+30%) на всех кнопках, чтобы не промахиваться в динамичном бою"
+            ],
+            "fixed": [
+              "Кнопка «Взять» (замена оружия) теперь выполняет точную комбинацию оригинала (стоп + присед + удар) и больше не запускает случайный кувырок на бегу",
+              "Исправлены тайминги Кувырка с места (35 мс разгон) и Спринта (50 мс импульс), а выстрел/граната теперь отпускаются раньше сброса прицела вверх/вниз",
+              "Симметричный размер левой и правой панелей управления в широких режимах независимо от стороны выреза камеры"
+            ]
+          },
+          "changes_en": {
+            "added": [
+              "True widescreen (16:9 & Full Screen) with zero stretching: reveals extra arena width at authentic 1:1 pixel proportions",
+              "Floating virtual thumbstick option in ⚙ settings (Dead Cells / Terraria style)",
+              "Expanded invisible touch hitboxes (+30%) on all combat and utility buttons"
+            ],
+            "fixed": [
+              "Fixed Weapon Pickup/Swap button to execute the exact stop -> crouch -> melee sequence without accidental rolls",
+              "Improved standing Roll and Sprint timings, and fixed Up/Down aim release order on Shoot and Grenade buttons",
+              "Symmetrical left/right control scaling in wide/full modes regardless of camera cutout side"
+            ]
+          }
+        },
+        {
           "version_name": "1.2.1",
           "version_code": 5,
           "date": "2026-12-15",
-          "changelog": "Крупный экран вместо узкого 4:3: исправлен настоящий широкоформатный режим 16:9 (теперь по умолчанию), добавлен режим «Весь экран» (100% дисплея) и переключатель экрана прямо в настройках ⚙ для Android, iPhone и браузера.",
+          "changelog": "Крупный экран вместо узкого 4:3: широкоформатный режим 16:9, режим «Весь экран» и переключатель экрана прямо в настройках ⚙.",
           "apk": "https://github.com/LICHINUSS/levsha71/releases/download/superfighters-v1.2.1/superfighters-1.2.1.apk",
           "sha256": "b16270c5298c62e8fc6a74613c54e3695383e579f6054bbcea2202c2170a295e",
           "size": 13727871,
           "changes": {
             "added": [
-              "Настоящий широкий режим 16:9 (включён по умолчанию) и новый режим «Весь экран» на 100% дисплея без полос по бокам",
-              "Переключатель режима экрана (16:9 / Весь / 4:3) прямо в настройках ⚙ — работает и в Android, и в браузере/на iPhone"
+              "Широкий режим 16:9 и режим «Весь экран», переключатель экрана прямо в настройках ⚙"
             ],
             "fixed": [
-              "Исправлено масштабирование движка Ruffle: раньше игра внутри рамки всё равно оставалась 4:3, а теперь честно заполняет экран в нативном разрешении дисплея"
+              "Исправлено масштабирование движка Ruffle под широкий экран"
             ]
           },
           "changes_en": {
             "added": [
-              "True 16:9 widescreen mode (now default) and a new Full Screen mode filling 100% of the display",
-              "Screen aspect selector (16:9 / Full / 4:3) right inside the ⚙ settings modal across Android, iPhone, and web"
+              "16:9 widescreen and Full Screen modes with a screen selector inside ⚙ settings"
             ],
             "fixed": [
-              "Fixed Ruffle scaling so widescreen and full screen actually expand the game viewport instead of staying locked to 4:3"
+              "Fixed Ruffle scaling for widescreen displays"
             ]
           }
         },
@@ -3121,7 +3152,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1797294558,
+  "seq": 1797296978,
   "help": [
     {
       "title": "Установка на Android",

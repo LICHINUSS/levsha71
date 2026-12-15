@@ -53,6 +53,7 @@
 
       <!-- 02. MODERN COMBAT (Joystick + Radial Combat Cluster) -->
       <div class="sf-layout-modern">
+        <div id="sf-float-zone" aria-hidden="true"></div>
         <div class="sf-zone-left">
           <div class="sf-util-row" data-drag-id="mod_util_l">
             <div class="sf-btn mini-key" data-act="back">↩</div>
@@ -71,7 +72,7 @@
 
         <div class="sf-zone-right">
           <div class="sf-util-row" data-drag-id="mod_util_r">
-            <div class="sf-btn mini-key swap sf-extra-act" data-act="swap">⇄ СМЕНА</div>
+            <div class="sf-btn mini-key swap sf-extra-act" data-act="swap">⇄ ВЗЯТЬ</div>
             <div class="sf-btn mini-key accept" data-act="accept">✓ ОК</div>
           </div>
           <div class="sf-radial-cluster" data-drag-id="mod_cluster">
@@ -124,7 +125,7 @@
 
         <div class="sf-zone-right">
           <div class="sf-util-row" data-drag-id="cls_util_r">
-            <div class="sf-btn mini-key swap sf-extra-act" data-act="swap">⇄ СМЕНА</div>
+            <div class="sf-btn mini-key swap sf-extra-act" data-act="swap">⇄ ВЗЯТЬ</div>
             <div class="sf-btn mini-key accept" data-act="accept">✓ ОК</div>
           </div>
           <div class="sf-classic-grid" data-drag-id="cls_actions">
@@ -175,7 +176,7 @@
           <div class="sf-btn mini-key accept" data-act="accept">✓ ОК</div>
           <div class="sf-btn circle swap sm sf-extra-act" data-act="swap">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>
-            <span class="sf-lbl">СМЕНА</span>
+            <span class="sf-lbl">ВЗЯТЬ</span>
           </div>
           <div class="sf-btn circle powerup sm" data-act="powerup">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M8 3v3.5c0 1.8 1.4 3.3 4 5.5 2.6-2.2 4-3.7 4-5.5V3M8 21v-3.5c0-1.8 1.4-3.3 4-5.5 2.6 2.2 4 3.7 4 5.5V21"/></svg>
@@ -327,7 +328,7 @@
       </div>
 
       <div class="sf-opt-row">
-        <span>Экран</span>
+        <span>Экран (без растяжения)</span>
         <div class="sf-seg">
           <button type="button" data-set-screen="wide">16:9</button>
           <button type="button" data-set-screen="full">Весь</button>
@@ -363,8 +364,13 @@
       </div>
 
       <div class="sf-opt-row">
-        <span>Доп. кнопки (Бег, Кувырок, Смена)</span>
+        <span>Доп. кнопки (Бег, Кувырок, Взять)</span>
         <input type="checkbox" id="sf-opt-extra" checked style="width:20px;height:20px">
+      </div>
+
+      <div class="sf-opt-row">
+        <span>Плавающий стик (ловит палец слева)</span>
+        <input type="checkbox" id="sf-opt-float" checked style="width:20px;height:20px">
       </div>
 
       <div class="sf-opt-row">

@@ -97,7 +97,7 @@
   function applyCrispPixelStyle() {
     const c = findRuffleCanvas();
     if (c) {
-      c.style.imageRendering = (displayMode === "wide" || displayMode === "full") ? "auto" : "pixelated";
+      c.style.imageRendering = "pixelated";
     }
   }
 
@@ -174,10 +174,12 @@
     const fitL = marginL > 60 ? Math.min(1.06, Math.max(0.56, (marginL - 14) / 146)) : 0.76;
     const fitR = marginR > 60 ? Math.min(1.06, Math.max(0.56, (marginR - 14) / 146)) : 0.76;
     const fitH = Math.min(1.06, Math.max(0.64, (availH - 92) / 285));
-    const ceilL = reserveMargins ? Math.min(fitL, fitH) : fitH * 1.12;
-    const ceilR = reserveMargins ? Math.min(fitR, fitH) : fitH * 1.12;
-    root.style.setProperty("--sf-auto-fit-l", Math.min(fitL, fitH).toFixed(3));
-    root.style.setProperty("--sf-auto-fit-r", Math.min(fitR, fitH).toFixed(3));
+    const isWide = (displayMode === "wide" || displayMode === "full");
+    const symFit = Math.min(fitH, Math.max(0.84, Math.min(fitL, fitR)));
+    const ceilL = (reserveMargins && !isWide) ? Math.min(fitL, fitH) : fitH * 1.12;
+    const ceilR = (reserveMargins && !isWide) ? Math.min(fitR, fitH) : fitH * 1.12;
+    root.style.setProperty("--sf-auto-fit-l", (isWide ? symFit : Math.min(fitL, fitH)).toFixed(3));
+    root.style.setProperty("--sf-auto-fit-r", (isWide ? symFit : Math.min(fitR, fitH)).toFixed(3));
     root.style.setProperty("--sf-max-scale-l", ceilL.toFixed(3));
     root.style.setProperty("--sf-max-scale-r", ceilR.toFixed(3));
     root.style.setProperty("--sf-2p-fit-l", Math.min(fitL, Math.max(0.58, (availH - 94) / 255)).toFixed(3));
