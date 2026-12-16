@@ -1,4 +1,4 @@
-/* Явные настройки темы/доступности (в дополнение к site.css) и стили Console OS (PS1–PS5). */
+/* Явные настройки темы/доступности (в дополнение к site.css) и стили Console OS (PS1–PS5 + Nintendo Switch). */
 html[data-theme="light"] {
   --bg: #FBF3E6; --surface: #FFFFFF; --surface2: #F6E9D6; --border: #EAD7BC;
   --text: #2B140A; --text2: #8A5A35; --gold-text: #7E5306; --brick: #C3271B; --green: #237841;
@@ -30,170 +30,414 @@ body.console-active { overflow: hidden; padding-bottom: 0; }
   position: fixed; inset: 0; z-index: 80; overflow: hidden; display: flex; flex-direction: column;
   color: #F4F6FA; background: #0B0D14; font-family: Nunito, system-ui, sans-serif; user-select: none;
   --c-acc: #F2B531;
+  --sony-ease: cubic-bezier(.18, 0, 0, 1);
+  --sw-spring: cubic-bezier(.34, 1.56, .64, 1);
 }
 #console-os.acc-CRYSTAL { --c-acc: #5CC8FF; }
 #console-os.acc-PS5 { --c-acc: #5EA6FF; }
-#console-os.acc-SWITCH { --c-acc: #E60012; }
+#console-os.acc-SWITCH { --c-acc: #00E5FF; }
 
 .con-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 .con-layer { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
-.con-dim { position: absolute; inset: 0; z-index: 15; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .6s; }
+.con-dim { position: absolute; inset: 0; z-index: 15; background: rgba(0,0,0,.58); opacity: 0; pointer-events: none; transition: opacity .65s var(--sony-ease); }
 .con-dim.on { opacity: 1; }
 
 /* Общий верхний бар консольных экранов */
 .con-top {
   display: flex; align-items: center; gap: 10px; padding: 10px 18px; min-height: 54px;
-  background: rgba(0,0,0,.28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  background: rgba(0,0,0,.28); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,.06);
 }
 .con-top .spacer { flex: 1; }
-.con-clock { font: 800 14px ui-monospace, Menlo, monospace; opacity: .9; }
+.con-clock { font: 800 14px ui-monospace, Menlo, monospace; opacity: .92; letter-spacing: .03em; }
 .con-chip {
   border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.09); color: #fff;
   border-radius: 99px; padding: 6px 13px; font: 800 13px Nunito, sans-serif; cursor: pointer;
   display: inline-flex; align-items: center; gap: 6px;
+  transition: transform .18s var(--sony-ease), background .18s, border-color .18s, box-shadow .18s;
 }
-.con-chip:hover, .con-chip.focus { border-color: var(--c-acc); background: rgba(255,255,255,.18); }
+.con-chip:hover, .con-chip.focus { border-color: var(--c-acc); background: rgba(255,255,255,.18); box-shadow: 0 0 14px rgba(255,255,255,.14); }
+.con-chip:active { transform: scale(.94); }
 .con-icon-btn {
   width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2);
   background: rgba(255,255,255,.08); color: #fff; font: 800 16px Nunito, sans-serif;
   display: inline-grid; place-items: center; cursor: pointer;
+  transition: transform .18s var(--sony-ease), background .18s, border-color .18s, box-shadow .18s;
 }
-.con-icon-btn:hover, .con-icon-btn.focus { border-color: var(--c-acc); background: rgba(255,255,255,.2); }
+.con-icon-btn:hover, .con-icon-btn.focus { border-color: var(--c-acc); background: rgba(255,255,255,.22); transform: scale(1.06); }
+.con-icon-btn:active { transform: scale(.92); }
 
 .con-btn {
-  border: 0; border-radius: 99px; padding: 10px 20px; font: 900 15px Nunito, sans-serif;
+  border: 0; border-radius: 99px; padding: 10px 22px; font: 900 15px Nunito, sans-serif;
   background: var(--c-acc); color: #140B07; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  transition: transform .2s var(--sony-ease), box-shadow .2s, filter .2s;
 }
-.con-btn.ghost { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.22); }
-.con-btn.white { background: #F5F7FA; color: #0B0D14; }
-.con-btn:hover, .con-btn.focus { outline: 2px solid #fff; outline-offset: 2px; }
+.con-btn.ghost { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.24); }
+.con-btn.white { background: #F5F7FA; color: #0B0D14; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+.con-btn:hover, .con-btn.focus { outline: 2px solid #fff; outline-offset: 2px; transform: scale(1.03); filter: brightness(1.05); }
+.con-btn:active { transform: scale(.95); }
+
+@keyframes conSubIn { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: none; } }
+.con-sub-enter { animation: conSubIn .28s var(--sony-ease) both; }
 
 /* ---------- PS1 (1995) ---------- */
 .era-PS1 {
-  background: repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 2px, transparent 2px 36px),
-    repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 2px, transparent 2px 36px),
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 2px, transparent 2px 36px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 2px, transparent 2px 36px),
     linear-gradient(180deg, #9EA4B0, #777D8A) !important;
   color: #16181F !important;
 }
+/* Мягкие ностальгические CRT-сканлайны и виньетка */
+#console-os.era-PS1::after {
+  content: ""; position: absolute; inset: 0; z-index: 10; pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, rgba(0,0,0,.11) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,.28) 100%);
+}
 .era-PS1 .con-top { background: #5B6170; color: #fff; border-bottom: 3px solid #D8DCE6; }
-.ps1-bios { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; padding: 24px; max-width: 980px; margin: 0 auto; width: 100%; }
-.ps1-spheres { display: grid; grid-template-columns: repeat(3, 64px); gap: 18px; justify-content: center; }
-.ps1-orb { width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(circle at 30% 28%, #9DD5FF, #2968C8 55%, #0D2558); box-shadow: 0 8px 16px rgba(0,0,0,.4); }
+.ps1-bios { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; padding: 24px; max-width: 980px; margin: 0 auto; width: 100%; animation: conSubIn .26s var(--sony-ease) both; }
+.ps1-spheres { display: grid; grid-template-columns: repeat(3, 66px); gap: 20px; justify-content: center; }
+.ps1-orb {
+  width: 66px; height: 66px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 26%, #B8E2FF, #2968C8 54%, #0B204D);
+  box-shadow: inset -6px -8px 14px rgba(0,0,0,.45), 0 10px 18px rgba(0,0,0,.38);
+  animation: ps1OrbFloat 4.2s ease-in-out infinite;
+}
+.ps1-orb:nth-child(2) { animation-delay: -.8s; }
+.ps1-orb:nth-child(3) { animation-delay: -1.6s; }
+.ps1-orb:nth-child(4) { animation-delay: -2.4s; }
+.ps1-orb:nth-child(5) { animation-delay: -3.2s; }
+@keyframes ps1OrbFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-9px) scale(1.03); } }
 .ps1-menu { display: flex; flex-direction: column; gap: 10px; }
-.ps1-plaque { background: #2D3240; color: #F7D148; padding: 6px 14px; font: 900 18px ui-monospace, monospace; border: 2px solid #D8DCE6; text-align: center; }
+.ps1-plaque { background: #2D3240; color: #F7D148; padding: 7px 14px; font: 900 18px ui-monospace, monospace; border: 2px solid #D8DCE6; text-align: center; letter-spacing: .08em; }
 .ps1-ban {
   border: 2px solid #E8ECF4; padding: 12px 16px; font: 900 16px Nunito, sans-serif; color: #fff; text-align: left; cursor: pointer;
-  background: linear-gradient(90deg, #2557B8, #7A32B8, #C93A48); box-shadow: inset 2px 2px 0 rgba(255,255,255,.4), 3px 4px 0 rgba(0,0,0,.35);
+  background: linear-gradient(90deg, #2557B8, #7A32B8, #C93A48);
+  box-shadow: inset 2px 2px 0 rgba(255,255,255,.4), 3px 4px 0 rgba(0,0,0,.35);
+  transition: transform .16s var(--sony-ease), filter .16s, box-shadow .16s;
 }
-.ps1-ban.focus, .ps1-ban:hover { outline: 3px solid #FFE24A; transform: translateX(4px); }
-.ps1-mc { flex: 1; display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; padding: 18px; min-height: 0; }
+.ps1-ban.focus, .ps1-ban:hover {
+  outline: 3px solid #FFE24A; transform: translateX(8px); filter: brightness(1.14);
+  box-shadow: inset 2px 2px 0 rgba(255,255,255,.65), 0 0 18px rgba(255,226,74,.45), 4px 5px 0 rgba(0,0,0,.4);
+}
+.ps1-mc { flex: 1; display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; padding: 18px; min-height: 0; animation: conSubIn .24s var(--sony-ease) both; }
 .ps1-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-content: start; overflow-y: auto; }
 .ps1-slot {
   background: #B9BECA; border: 3px solid; border-color: #EBEEF5 #5C6270 #5C6270 #EBEEF5; padding: 10px; cursor: pointer;
   display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; color: #16181F;
+  transition: background .15s, border-color .15s, transform .15s var(--sony-ease);
 }
-.ps1-slot.focus, .ps1-slot:hover { background: #DCE2EE; border-color: #FFE24A; }
+.ps1-slot.focus, .ps1-slot:hover { background: #E2E7F2; border-color: #FFE24A; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,.22); }
 .ps1-slot.focus::before { content: "▶"; position: absolute; top: 4px; left: 6px; color: #7C3AED; font-size: 14px; }
-.ps1-slot img { width: 52px; height: 52px; border-radius: 8px; }
+.ps1-slot img { width: 52px; height: 52px; border-radius: 8px; image-rendering: auto; }
+/* Классическое 2-кадровое покачивание выбранного слота карты памяти PS1 */
+.ps1-slot.focus img { animation: ps1Bob .7s steps(2, end) infinite; }
+@keyframes ps1Bob { 0% { transform: translateY(0); } 100% { transform: translateY(-4px); } }
 .ps1-preview { background: #B9BECA; border: 3px solid; border-color: #EBEEF5 #5C6270 #5C6270 #EBEEF5; padding: 14px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
 
 /* ---------- PS2 (2000) ---------- */
-.era-PS2 { background: radial-gradient(circle at 30% 40%, #0D1E4A, #020308 70%) !important; color: #E2EDFF !important; }
-.ps2-root { flex: 1; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; padding: 28px; }
+.era-PS2 { background: radial-gradient(circle at 30% 42%, #0F265C, #030612 68%) !important; color: #E2EDFF !important; }
+.ps2-root { flex: 1; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; padding: 28px; animation: ps2Dive .38s var(--sony-ease) both; }
 .ps2-menu { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
-.ps2-item { border: 0; background: none; color: rgba(210,228,255,.72); font: 800 22px Nunito, sans-serif; cursor: pointer; padding: 6px 12px; }
-.ps2-item.focus, .ps2-item:hover { color: #7CC8FF; text-shadow: 0 0 14px rgba(100,190,255,.85); transform: translateX(8px); }
-.ps2-browser { flex: 1; display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; padding: 18px 24px; min-height: 0; }
-.ps2-list { overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.ps2-item {
+  border: 0; background: none; color: rgba(210,228,255,.65); font: 800 23px Nunito, sans-serif; cursor: pointer; padding: 6px 12px;
+  transition: transform .22s var(--sony-ease), color .22s, text-shadow .22s;
+}
+.ps2-item.focus, .ps2-item:hover { color: #8DD4FF; text-shadow: 0 0 18px rgba(100,195,255,.95), 0 0 36px rgba(60,145,255,.55); transform: translateX(12px) scale(1.04); }
+.ps2-browser { flex: 1; display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; padding: 18px 24px; min-height: 0; animation: ps2Dive .42s var(--sony-ease) both; }
+@keyframes ps2Dive { from { opacity: 0; transform: scale(.88); filter: blur(4px); } to { opacity: 1; transform: scale(1); filter: blur(0); } }
+.ps2-list { overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px; }
 .ps2-row {
   display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; cursor: pointer;
-  border: 1px solid rgba(110,170,255,.22); background: rgba(15,35,85,.35); color: #E2EDFF; text-align: left;
+  border: 1px solid rgba(110,170,255,.2); background: rgba(15,35,85,.34); color: #E2EDFF; text-align: left;
+  transition: transform .22s var(--sony-ease), border-color .22s, background .22s, box-shadow .22s;
 }
-.ps2-row.focus, .ps2-row:hover { border-color: #7CC8FF; background: rgba(45,105,215,.45); box-shadow: 0 0 18px rgba(90,170,255,.3); }
-.ps2-crystal { border: 1px solid rgba(120,190,255,.35); background: rgba(12,28,72,.45); backdrop-filter: blur(10px); border-radius: 14px; padding: 16px; overflow-y: auto; }
+.ps2-row.focus, .ps2-row:hover {
+  border-color: #7CC8FF; background: rgba(45,105,215,.48); transform: translateX(6px);
+  box-shadow: 0 0 22px rgba(90,175,255,.38);
+}
+.ps2-row.focus img { animation: ps2Float 2.4s ease-in-out infinite; }
+@keyframes ps2Float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(2.5deg); } }
+.ps2-crystal {
+  border: 1px solid rgba(120,190,255,.36); background: rgba(12,28,72,.48); backdrop-filter: blur(12px);
+  border-radius: 14px; padding: 16px; overflow-y: auto; box-shadow: inset 0 1px 0 rgba(190,225,255,.22), 0 12px 32px rgba(0,0,0,.38);
+}
 
 /* ---------- PS3 (2006 XMB) ---------- */
 .era-PS3 { background: linear-gradient(135deg, #101324, #2B1A48 55%, #110C22) !important; }
 .ps3-xmb { flex: 1; display: flex; flex-direction: column; padding: 12px 24px 20px; min-height: 0; }
-.ps3-cats { display: flex; gap: 18px; align-items: center; padding: 10px 0 18px; overflow-x: auto; }
+.ps3-cats { display: flex; gap: 18px; align-items: center; padding: 10px 4px 18px; overflow-x: auto; scrollbar-width: none; }
+.ps3-cats::-webkit-scrollbar { display: none; }
 .ps3-cat {
-  display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; background: none; color: rgba(255,255,255,.55);
-  cursor: pointer; min-width: 72px; font: 800 12px Nunito, sans-serif; transition: transform .15s, color .15s;
+  display: flex; flex-direction: column; align-items: center; gap: 5px; border: 0; background: none; color: rgba(255,255,255,.52);
+  cursor: pointer; min-width: 76px; font: 800 12px Nunito, sans-serif;
+  transition: transform .24s var(--sony-ease), color .24s, opacity .24s;
 }
-.ps3-cat i { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-style: normal; font-size: 22px; background: rgba(255,255,255,.08); }
-.ps3-cat.focus, .ps3-cat:hover { color: #fff; transform: scale(1.12); }
-.ps3-cat.focus i { background: rgba(255,255,255,.22); box-shadow: 0 0 16px rgba(255,255,255,.25); }
-.ps3-main { flex: 1; display: grid; grid-template-columns: 300px 1fr; gap: 22px; min-height: 0; }
+.ps3-cat i {
+  width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; font-style: normal; font-size: 22px;
+  background: rgba(255,255,255,.08); transition: background .24s, box-shadow .24s, transform .24s var(--sony-ease);
+}
+.ps3-cat.focus, .ps3-cat:hover { color: #fff; transform: scale(1.16); }
+.ps3-cat.focus i { background: rgba(255,255,255,.24); animation: xmbAura 2.2s ease-in-out infinite; }
+@keyframes xmbAura {
+  0%, 100% { box-shadow: 0 0 16px rgba(255,255,255,.28), 0 0 32px rgba(190,175,255,.22); }
+  50% { box-shadow: 0 0 24px rgba(255,255,255,.48), 0 0 46px rgba(210,195,255,.38); }
+}
+.ps3-main { flex: 1; display: grid; grid-template-columns: 310px 1fr; gap: 22px; min-height: 0; }
 .ps3-items { overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 6px; }
 .ps3-item {
-  display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; border: 0; background: none;
-  color: rgba(255,255,255,.78); text-align: left; cursor: pointer; font: 700 15px Nunito, sans-serif;
+  display: flex; align-items: center; gap: 11px; padding: 9px 13px; border-radius: 11px; border: 0; background: none;
+  color: rgba(255,255,255,.72); text-align: left; cursor: pointer; font: 700 15px Nunito, sans-serif;
+  transition: transform .2s var(--sony-ease), background .2s, color .2s, box-shadow .2s;
 }
-.ps3-item.focus, .ps3-item:hover { background: rgba(255,255,255,.16); color: #fff; }
-.ps3-preview { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 14px; background: rgba(0,0,0,.22); border-radius: 16px; border: 1px solid rgba(255,255,255,.12); overflow-y: auto; }
+.ps3-item.focus, .ps3-item:hover {
+  background: rgba(255,255,255,.17); color: #fff; transform: translateX(8px);
+  box-shadow: 0 0 18px rgba(255,255,255,.12);
+}
+.ps3-preview {
+  display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 16px;
+  background: rgba(0,0,0,.24); backdrop-filter: blur(8px); border-radius: 16px; border: 1px solid rgba(255,255,255,.13); overflow-y: auto;
+}
 .ps3-preview img.art { width: 100%; max-height: 240px; object-fit: contain; border-radius: 10px; background: rgba(0,0,0,.35); }
+.swap-in { animation: xmbSwap .24s var(--sony-ease) both; }
+@keyframes xmbSwap { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-/* ---------- PS4 (2013) ---------- */
-.era-PS4 { background: linear-gradient(155deg, #0D2D6E, #1656B8 55%, #071942) !important; }
+/* ---------- PS4 (2013 Dynamic Flow) ---------- */
+.era-PS4 { background: linear-gradient(155deg, #0B2866, #1454BA 52%, #06173E) !important; }
 .ps4-wrap { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 14px 24px 22px; min-height: 0; overflow-y: auto; }
-.ps4-strip { display: flex; gap: 12px; align-items: flex-start; overflow-x: auto; padding: 18px 4px; }
+.ps4-strip { display: flex; gap: 13px; align-items: flex-start; overflow-x: auto; padding: 20px 6px 14px; scrollbar-width: none; }
+.ps4-strip::-webkit-scrollbar { display: none; }
 .ps4-tile {
-  flex: none; width: 112px; background: rgba(8,22,58,.72); border: 2px solid transparent; cursor: pointer;
-  display: flex; flex-direction: column; color: #fff; text-align: left; transition: transform .16s;
+  flex: none; width: 112px; background: rgba(8,22,58,.74); border: 2px solid rgba(255,255,255,.08); cursor: pointer;
+  display: flex; flex-direction: column; color: #fff; text-align: left; padding: 0; overflow: hidden;
+  transition: width .28s var(--sony-ease), transform .28s var(--sony-ease), border-color .22s, box-shadow .28s;
 }
-.ps4-tile .sq { width: 100%; aspect-ratio: 1; background: #0C1F4A center / cover no-repeat; display: grid; place-items: center; font-size: 28px; }
-.ps4-tile.focus { width: 152px; border-color: #fff; transform: translateY(-6px); box-shadow: 0 12px 28px rgba(0,0,0,.5); }
-.ps4-tile .go { display: none; background: #1D75E8; color: #fff; text-align: center; padding: 6px; font: 900 13px Nunito, sans-serif; }
-.ps4-tile.focus .go { display: block; }
-.ps4-band { background: rgba(5,16,44,.52); backdrop-filter: blur(10px); border-radius: 12px; padding: 14px 18px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.ps4-tile .sq { width: 100%; aspect-ratio: 1; background: #0C1F4A center / cover no-repeat; display: grid; place-items: center; font-size: 26px; letter-spacing: .12em; }
+.ps4-tile.focus {
+  width: 158px; border-color: #fff; transform: translateY(-8px);
+  box-shadow: 0 14px 32px rgba(0,0,0,.52), 0 0 24px rgba(100,190,255,.35);
+}
+/* Фирменная плавно разворачивающаяся вниз синяя плашка "Запустить" на PS4 */
+.ps4-tile .go {
+  max-height: 0; opacity: 0; padding: 0 6px; overflow: hidden;
+  background: linear-gradient(90deg, #1668DC, #2486F8); color: #fff; text-align: center; font: 900 13px Nunito, sans-serif;
+  transition: max-height .26s var(--sony-ease), opacity .22s ease, padding .26s var(--sony-ease);
+}
+.ps4-tile.focus .go { max-height: 40px; opacity: 1; padding: 8px 6px; }
+.ps4-band {
+  background: rgba(5,16,44,.56); backdrop-filter: blur(12px); border: 1px solid rgba(140,200,255,.2);
+  border-radius: 14px; padding: 14px 18px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
 
-/* ---------- PS5 (2020) ---------- */
-.era-PS5 { background: #0B0D14 !important; }
-.ps5-hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: .55; filter: saturate(1.1); transition: background-image .35s; }
-.ps5-hero-vig { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,12,18,.92) 0%, rgba(10,12,18,.52) 55%, rgba(10,12,18,.85) 100%),
-  linear-gradient(180deg, rgba(10,12,18,.65) 0%, transparent 25%, rgba(10,12,18,.92) 100%); }
-.ps5-wrap { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 10px 26px 22px; min-height: 0; }
-.ps5-ribbon { display: flex; gap: 10px; overflow-x: auto; padding: 8px 0; }
+/* ---------- PS5 (2020 Next-Gen) ---------- */
+.era-PS5 { background: #090B12 !important; }
+.ps5-bg-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.ps5-bg-layer {
+  position: absolute; inset: -4%; background-size: cover; background-position: center;
+  opacity: 0; filter: saturate(1.12); transition: opacity .62s var(--sony-ease);
+  animation: ps5KenBurns 22s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+.ps5-bg-layer.on { opacity: .58; }
+@keyframes ps5KenBurns {
+  0% { transform: scale(1.02) translate3d(-1.2%, -0.8%, 0); }
+  100% { transform: scale(1.10) translate3d(1.4%, 1.0%, 0); }
+}
+.ps5-hero-vig {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: linear-gradient(90deg, rgba(8,10,16,.93) 0%, rgba(8,10,16,.50) 54%, rgba(8,10,16,.84) 100%),
+    linear-gradient(180deg, rgba(8,10,16,.66) 0%, transparent 28%, rgba(8,10,16,.94) 100%);
+}
+.ps5-wrap { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 10px 26px 18px; min-height: 0; position: relative; }
+.ps5-ribbon { display: flex; gap: 14px; overflow-x: auto; padding: 12px 8px; scrollbar-width: none; align-items: center; }
+.ps5-ribbon::-webkit-scrollbar { display: none; }
 .ps5-icon {
-  flex: none; width: 62px; height: 62px; border-radius: 16px; border: 2px solid transparent; overflow: hidden;
-  background: rgba(255,255,255,.1); cursor: pointer; transition: transform .15s; padding: 0;
+  position: relative; flex: none; width: 64px; height: 64px; border-radius: 18px; border: 0;
+  background: transparent; cursor: pointer; padding: 0; opacity: .76; overflow: visible;
+  transition: transform .26s var(--sony-ease), opacity .22s;
+}
+.ps5-icon-in {
+  width: 100%; height: 100%; border-radius: 17px; overflow: hidden; display: block;
+  background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.12);
+  transition: border-color .22s;
 }
 .ps5-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.ps5-icon.focus { transform: scale(1.14); border-color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.25); }
+.ps5-icon:hover { opacity: .96; transform: scale(1.06); }
+.ps5-icon.focus { opacity: 1; transform: scale(1.22); z-index: 3; }
+.ps5-icon.focus .ps5-icon-in { border-color: rgba(255,255,255,.95); box-shadow: 0 10px 26px rgba(0,0,0,.55); }
+/* Вращающееся светящееся кольцо фокуса PS5 (Focus Ring) */
+.ps5-icon.focus::before {
+  content: ""; position: absolute; inset: -5px; border-radius: 22px; padding: 2.5px; pointer-events: none;
+  background: conic-gradient(from var(--ps5-ang, 0deg), rgba(255,255,255,.95), var(--c-acc), rgba(255,255,255,.18), rgba(255,255,255,.95));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: ps5RingSpin 3.4s linear infinite;
+  filter: drop-shadow(0 0 8px rgba(255,255,255,.55));
+}
+@property --ps5-ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes ps5RingSpin { to { --ps5-ang: 360deg; } }
 .ps5-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
-.ps5-hub { max-width: 440px; }
-.ps5-hub h2 { font-size: clamp(24px, 4vw, 38px); margin-bottom: 6px; }
-.ps5-acts { display: flex; gap: 10px; overflow-x: auto; max-width: 100%; }
+.ps5-hub { max-width: 450px; }
+.ps5-hub h2 { font-size: clamp(24px, 4vw, 40px); margin-bottom: 6px; letter-spacing: -.01em; text-shadow: 0 4px 20px rgba(0,0,0,.5); }
+.ps5-acts { display: flex; gap: 10px; overflow-x: auto; max-width: 100%; padding: 4px 2px; }
 .ps5-card {
-  flex: none; width: 170px; border-radius: 14px; overflow: hidden; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16);
-  color: #fff; text-align: left; cursor: pointer; backdrop-filter: blur(10px);
+  flex: none; width: 174px; border-radius: 15px; overflow: hidden; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.18);
+  color: #fff; text-align: left; cursor: pointer; backdrop-filter: blur(12px);
+  transition: transform .22s var(--sony-ease), border-color .22s, background .22s, box-shadow .22s;
+}
+.ps5-card:hover, .ps5-card.focus {
+  transform: translateY(-4px) scale(1.02); border-color: rgba(255,255,255,.58); background: rgba(255,255,255,.15);
+  box-shadow: 0 10px 24px rgba(0,0,0,.38);
 }
 .ps5-card .th { height: 78px; background: rgba(0,0,0,.35) center / cover no-repeat; display: grid; place-items: center; }
 .ps5-card span { display: block; padding: 8px 10px; font: 800 12px Nunito, sans-serif; }
+.ps5-cc-bar { display: flex; justify-content: center; margin-top: 8px; }
+.ps5-cc-pill {
+  border: 1px solid rgba(255,255,255,.2); background: rgba(16,20,30,.58); backdrop-filter: blur(14px);
+  color: rgba(255,255,255,.88); border-radius: 99px; padding: 5px 16px; font: 800 12px Nunito, sans-serif;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  transition: transform .2s var(--sony-ease), background .2s, border-color .2s;
+}
+.ps5-cc-pill:hover { background: rgba(255,255,255,.16); border-color: var(--c-acc); transform: translateY(-2px); }
+
+/* ---------- Nintendo Switch Horizon Shelf (layout-SHELF) ---------- */
+#console-os.layout-SHELF {
+  background: radial-gradient(circle at 50% 0%, #313540 0%, #23252B 52%, #1B1D22 100%) !important;
+  color: #F4F6FA !important;
+}
+#console-os.layout-SHELF .con-top { background: rgba(22,24,29,.65); border-bottom: 1px solid rgba(255,255,255,.07); }
+.sw-wrap { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 18px 28px 22px; min-height: 0; }
+.sw-head { min-height: 58px; display: flex; flex-direction: column; gap: 3px; padding: 0 8px; }
+.sw-title { font: 900 clamp(22px, 3.4vw, 32px) Nunito, sans-serif; color: #36EEFF; margin: 0; text-shadow: 0 0 18px rgba(0,229,255,.26); }
+.sw-sub { margin: 0; font-size: 14px; color: rgba(244,246,250,.72); }
+.sw-shelf {
+  display: flex; gap: 18px; align-items: center; overflow-x: auto; padding: 24px 12px 26px;
+  scrollbar-width: none;
+}
+.sw-shelf::-webkit-scrollbar { display: none; }
+.sw-tile {
+  position: relative; flex: none; width: 154px; border: 0; padding: 0; background: transparent;
+  cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 10px; color: #fff;
+  transition: transform .24s var(--sw-spring);
+}
+.sw-art {
+  width: 154px; height: 154px; border-radius: 14px; overflow: hidden; background: #2D313A;
+  box-shadow: 0 8px 22px rgba(0,0,0,.38); border: 3px solid rgba(255,255,255,.08);
+  transition: border-color .2s, box-shadow .22s;
+}
+.sw-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sw-tile:hover { transform: translateY(-4px) scale(1.03); }
+.sw-tile.focus { transform: translateY(-8px) scale(1.10); z-index: 3; }
+/* Пульсирующая бирюзовая рамка фокуса Nintendo Switch */
+.sw-tile.focus .sw-art {
+  border-color: #00E5FF;
+  animation: swBorderPulse 1.35s ease-in-out infinite;
+}
+@keyframes swBorderPulse {
+  0%, 100% { border-color: #00E5FF; box-shadow: 0 0 0 3px rgba(0,229,255,.42), 0 14px 32px rgba(0,0,0,.5); }
+  50% { border-color: #8CF9FF; box-shadow: 0 0 0 6px rgba(0,229,255,.22), 0 0 26px rgba(0,229,255,.55), 0 14px 32px rgba(0,0,0,.5); }
+}
+.sw-go {
+  opacity: 0; transform: translateY(-4px); font: 900 12px Nunito, sans-serif; color: #0B1218;
+  background: #36EEFF; border-radius: 99px; padding: 4px 13px;
+  transition: opacity .2s, transform .22s var(--sw-spring);
+}
+.sw-tile.focus .sw-go { opacity: 1; transform: translateY(0); }
+.sw-dock {
+  display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding-top: 8px; border-top: 1px solid rgba(255,255,255,.1);
+}
+.sw-dock-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 5px; border: 0; background: none;
+  color: rgba(244,246,250,.72); cursor: pointer; font: 800 11px Nunito, sans-serif;
+  transition: transform .2s var(--sw-spring), color .2s;
+}
+.sw-dock-btn i {
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 20px;
+  background: #323640; border: 2px solid rgba(255,255,255,.1); box-shadow: 0 4px 12px rgba(0,0,0,.3);
+  transition: border-color .2s, background .2s, transform .2s var(--sw-spring);
+}
+.sw-dock-btn:hover { color: #36EEFF; transform: translateY(-4px); }
+.sw-dock-btn:hover i { border-color: #36EEFF; background: #3A3F4B; transform: scale(1.08); }
+.sw-dock-btn:active { transform: scale(.93); }
 
 /* Консольные подэкраны (Hub, Profile, Settings, Search, Feed) */
-.con-sub { flex: 1; display: flex; flex-direction: column; padding: 14px 22px 20px; min-height: 0; overflow-y: auto; gap: 14px; }
-.con-panel { background: rgba(12,16,28,.62); border: 1px solid rgba(255,255,255,.16); border-radius: 16px; padding: 14px 16px; backdrop-filter: blur(12px); }
+.con-sub { flex: 1; display: flex; flex-direction: column; padding: 14px 22px 20px; min-height: 0; overflow-y: auto; gap: 14px; animation: conSubIn .28s var(--sony-ease) both; }
+.con-panel { background: rgba(12,16,28,.64); border: 1px solid rgba(255,255,255,.16); border-radius: 16px; padding: 14px 16px; backdrop-filter: blur(12px); }
 .era-PS1 .con-panel { background: #B9BECA; color: #16181F; border: 3px solid; border-color: #EBEEF5 #5C6270 #5C6270 #EBEEF5; border-radius: 4px; }
 .con-grid2 { display: grid; grid-template-columns: 280px 1fr; gap: 16px; min-height: 0; }
 .con-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
 .con-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
 
-/* Оверлеи Console OS */
+/* Оверлеи Console OS: заставка, Центр управления PS5, лайтбокс, Gameboot */
 .con-intro { position: fixed; inset: 0; z-index: 90; background: #000; display: grid; place-items: center; }
 .con-intro canvas { width: 100%; height: 100%; display: block; }
-.con-intro .skip { position: absolute; bottom: 24px; right: 24px; top: auto; left: auto; background: rgba(255,255,255,.14); color: #fff; border: 0; border-radius: 99px; padding: 8px 16px; font: 800 13px Nunito, sans-serif; cursor: pointer; }
-.con-modal { position: fixed; inset: 0; z-index: 92; background: rgba(0,0,0,.72); backdrop-filter: blur(10px); display: grid; place-items: center; padding: 18px; }
-.con-modal-in { width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto; background: #141926; color: #fff; border: 1px solid rgba(255,255,255,.2); border-radius: 22px; padding: 20px; }
-.era-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin: 14px 0; }
-.era-card { background: rgba(255,255,255,.07); border: 2px solid transparent; border-radius: 16px; padding: 12px 10px; color: #fff; cursor: pointer; text-align: center; }
-.era-card.on { border-color: var(--c-acc); background: rgba(242,181,49,.16); }
-.con-gameboot { position: fixed; inset: 0; z-index: 96; background: #05070D; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #fff; }
-.con-gameboot img { width: 112px; height: 112px; border-radius: 26px; animation: gbPop .5s cubic-bezier(.34,1.56,.64,1); }
-@keyframes gbPop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.con-intro .skip { position: absolute; bottom: 24px; right: 24px; top: auto; left: auto; background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.22); border-radius: 99px; padding: 8px 16px; font: 800 13px Nunito, sans-serif; cursor: pointer; backdrop-filter: blur(8px); }
+.con-modal { position: fixed; inset: 0; z-index: 92; background: rgba(0,0,0,.72); backdrop-filter: blur(12px); display: grid; place-items: center; padding: 18px; animation: ccFadeIn .22s ease both; }
+.con-modal-in { width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto; background: #141926; color: #fff; border: 1px solid rgba(255,255,255,.2); border-radius: 22px; padding: 20px; animation: conSubIn .26s var(--sony-ease) both; }
+
+/* Выезжающий снизу Центр управления (PS5 Control Center) */
+.con-cc {
+  position: fixed; inset: 0; z-index: 94; background: rgba(4,6,12,.56); backdrop-filter: blur(10px);
+  display: flex; align-items: flex-end; justify-content: center; padding: 14px; animation: ccFadeIn .2s ease both;
+}
+.con-cc-sheet {
+  width: 100%; max-width: 780px; max-height: 86vh; overflow-y: auto;
+  background: rgba(16,20,30,.92); border: 1px solid rgba(255,255,255,.2); border-radius: 26px;
+  padding: 16px 20px 18px; color: #fff; box-shadow: 0 -10px 44px rgba(0,0,0,.6);
+  animation: ccSlideUp .32s var(--sony-ease) both;
+}
+@keyframes ccFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ccSlideUp { from { opacity: 0; transform: translateY(38px) scale(.97); } to { opacity: 1; transform: none; } }
+.con-cc-handle { width: 44px; height: 4px; border-radius: 99px; background: rgba(255,255,255,.28); margin: 0 auto 12px; }
+.era-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 10px; margin: 12px 0 14px; }
+.era-card {
+  background: rgba(255,255,255,.07); border: 2px solid rgba(255,255,255,.1); border-radius: 16px;
+  padding: 11px 10px; color: #fff; cursor: pointer; text-align: center;
+  transition: transform .2s var(--sony-ease), border-color .2s, background .2s;
+}
+.era-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.38); background: rgba(255,255,255,.13); }
+.era-card.on { border-color: var(--c-acc); background: rgba(242,181,49,.16); box-shadow: 0 0 18px rgba(242,181,49,.22); }
+.era-card.sw.on { border-color: #00E5FF; background: rgba(0,229,255,.16); box-shadow: 0 0 18px rgba(0,229,255,.25); }
+.con-cc-dock { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.12); }
+.con-cc-act {
+  display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.08); color: #fff; border-radius: 99px; padding: 7px 13px;
+  font: 800 12px Nunito, sans-serif; cursor: pointer; transition: transform .18s var(--sony-ease), background .18s, border-color .18s;
+}
+.con-cc-act:hover { background: rgba(255,255,255,.18); border-color: var(--c-acc); transform: translateY(-2px); }
+.con-cc-act.on { border-color: var(--c-acc); background: rgba(242,181,49,.18); }
+
+/* Эпохальные Gameboot-заставки запуска игры */
+.con-gameboot {
+  position: fixed; inset: 0; z-index: 96; background: #05070D; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #fff;
+  animation: ccFadeIn .18s ease both;
+}
+.con-gameboot .gb-bg { position: absolute; inset: -6%; background-size: cover; background-position: center; opacity: .28; filter: blur(12px); animation: ps5KenBurns 3s ease-out forwards; }
+.con-gameboot .gb-sweep { position: absolute; inset: 0; pointer-events: none; }
+.con-gameboot img.gb-icon { position: relative; z-index: 2; width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 14px 40px rgba(0,0,0,.6); animation: gbPop .5s var(--sw-spring) both; }
+.con-gameboot h2, .con-gameboot small { position: relative; z-index: 2; margin: 0; }
+.con-gameboot.gb-PS1 { background: #050609; }
+.con-gameboot.gb-PS1::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 1px, transparent 1px 3px); pointer-events: none; }
+.con-gameboot.gb-PS2 { background: radial-gradient(circle at center, #143A8F 0%, #020510 70%); }
+.con-gameboot.gb-PS3 { background: linear-gradient(135deg, #101324, #2B1A48); }
+.con-gameboot.gb-PS3 .gb-sweep { background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%); animation: ps3Sweep .62s var(--sony-ease) both; }
+@keyframes ps3Sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.con-gameboot.gb-PS4 { background: radial-gradient(circle at center, #1D75E8 0%, #071942 75%); }
+.con-gameboot.gb-PS5 { background: #080A12; }
+.con-gameboot.gb-SWITCH { background: #1E2026; }
+.con-gameboot.gb-SWITCH .gb-ring {
+  position: absolute; width: 140px; height: 140px; border-radius: 26px; border: 4px solid #00E5FF;
+  animation: swRingPulse .62s var(--sony-ease) forwards; pointer-events: none; z-index: 1;
+}
+@keyframes swRingPulse { from { transform: scale(.85); opacity: 1; } to { transform: scale(2.1); opacity: 0; } }
+@keyframes gbPop { from { transform: scale(.64); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
 @media (max-width: 720px) {
   .ps1-bios, .ps1-mc, .ps2-root, .ps2-browser, .ps3-main, .con-grid2 { grid-template-columns: 1fr; }
   .ps1-spheres { display: none; }
   .con-top { padding: 8px 10px; gap: 6px; flex-wrap: wrap; }
+  .sw-tile, .sw-art { width: 126px; }
+  .sw-art { height: 126px; }
 }

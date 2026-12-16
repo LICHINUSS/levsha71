@@ -210,7 +210,7 @@ const Sfx = {
     return p;
   },
 
-  play(name, rate = 1, vol = 1) {
+  play(name, rate = 1, vol = 1, pan = 0) {
     if (!Prefs.get().sound) return;
     const ac = this._ac();
     const fire = (buf) => {
@@ -219,14 +219,20 @@ const Sfx = {
         const s = ac.createBufferSource();
         s.buffer = buf;
         if (rate !== 1) s.playbackRate.value = Math.max(0.5, Math.min(2, rate));
+        let node = s;
         if (vol < 0.99 && ac.createGain) {
           const g = ac.createGain();
           g.gain.value = Math.max(0.05, Math.min(1.2, vol));
-          s.connect(g);
-          g.connect(ac.destination);
-        } else {
-          s.connect(ac.destination);
+          node.connect(g);
+          node = g;
         }
+        if (Math.abs(pan) > 0.01 && typeof ac.createStereoPanner === "function") {
+          const p = ac.createStereoPanner();
+          p.pan.value = Math.max(-0.85, Math.min(0.85, pan));
+          node.connect(p);
+          node = p;
+        }
+        node.connect(ac.destination);
         s.start(0);
       } catch (e) { /* ignore */ }
     };
@@ -335,24 +341,86 @@ const Sfx = {
     this.play("tick", 0.62, 0.34);
     this.buzz("switchOff");
   },
-  gameboot() {
-    this.bell();
-    setTimeout(() => this.coin(), 140);
-    this.buzz("hit");
+  panFor(index, count) {
+    if (!count || count <= 1) return 0;
+    const t = Math.max(0, Math.min(1, index / (count - 1)));
+    return (t - 0.5) * 1.3;
+  },
+
+  gameboot(era = null) {
+    const k = String(era || (Prefs.get().consoleLayout === "SHELF" ? "SWITCH" : Prefs.get().consoleEra) || "PS5").toUpperCase();
+    if (k === "SWITCH") {
+      this.play("pop", 1.32, 0.56);
+      setTimeout(() => this.play("coin", 1.18, 0.64), 95);
+    } else if (k === "PS1") {
+      this.play("bell", 0.88, 0.72);
+      setTimeout(() => this.play("whoosh", 0.9, 0.45), 110);
+    } else if (k === "PS2") {
+      this.play("bell", 0.76, 0.78);
+      setTimeout(() => this.play("coin", 0.82, 0.52), 140);
+    } else if (k === "PS3") {
+      this.play("bell", 1.06, 0.82);
+      setTimeout(() => this.play("coin", 1.14, 0.68), 130);
+    } else if (k === "PS4") {
+      this.play("whoosh", 1.22, 0.5);
+      setTimeout(() => this.play("bell", 1.12, 0.74), 85);
+    } else {
+      this.play("bell", 1.02, 0.78);
+      setTimeout(() => this.play("coin", 1.08, 0.62), 120);
+    }
+    this.buzz("consoleLaunch");
   },
 
   _eraKey(era) { return String(era || Prefs.get().consoleEra || "PS5").toLowerCase(); },
-  navMove(era) {
-    if (Prefs.get().consoleSoundPack === "LAVKA") this.tick();
-    else this.play(`sfx_${this._eraKey(era)}_move`);
+  navMove(era, pan = 0) {
+    if (Prefs.get().consoleSoundPack === "LAVKA") {
+      this.play("tick", this._jit(1, 0.04), 0.46, pan);
+    } else {
+      this.play(`sfx_${this._eraKey(era)}_move`, this._jit(1, 0.025), 0.92, pan);
+    }
+    this.buzz("consoleMove");
+  },
+  navCross(era, pan = 0) {
+    if (Prefs.get().consoleSoundPack === "LAVKA") {
+      this.play("whoosh", this._jit(1.12, 0.04), 0.36, pan);
+      this.play("tick", this._jit(1.06, 0.03), 0.36, pan);
+    } else {
+      this.play(`sfx_${this._eraKey(era)}_move`, this._jit(1.14, 0.03), 0.96, pan);
+    }
+    this.buzz("consoleCross");
   },
   navOk(era) {
-    if (Prefs.get().consoleSoundPack === "LAVKA") this.pop();
-    else this.play(`sfx_${this._eraKey(era)}_ok`);
+    if (Prefs.get().consoleSoundPack === "LAVKA") this.play("pop", this._jit(1.06, 0.03), 0.62);
+    else this.play(`sfx_${this._eraKey(era)}_ok`, 1, 0.95);
+    this.buzz("consoleOk");
   },
   navBack(era) {
-    if (Prefs.get().consoleSoundPack === "LAVKA") this.whoosh();
-    else this.play(`sfx_${this._eraKey(era)}_back`);
+    if (Prefs.get().consoleSoundPack === "LAVKA") this.play("whoosh", 0.9, 0.5);
+    else this.play(`sfx_${this._eraKey(era)}_back`, 1, 0.9);
+    this.buzz("consoleBack");
+  },
+  navEdge(era) {
+    if (Prefs.get().consoleSoundPack === "LAVKA") this.play("tick", 0.68, 0.32);
+    else this.play(`sfx_${this._eraKey(era)}_move`, 0.72, 0.5);
+    this.buzz("consoleEdge");
+  },
+  switchMove(pan = 0) {
+    if (Prefs.get().consoleSoundPack === "LAVKA") {
+      this.play("tick", this._jit(1.18, 0.03), 0.48, pan);
+    } else {
+      this.play("tick", this._jit(1.26, 0.03), 0.44, pan);
+      this.play("pop", this._jit(1.12, 0.025), 0.24, pan);
+    }
+    this.buzz("consoleMove");
+  },
+  switchOk() {
+    this.play("pop", 1.24, 0.54);
+    this.play("tick", 1.38, 0.28);
+    this.buzz("consoleOk");
+  },
+  switchBack() {
+    this.play("pop", 0.82, 0.44);
+    this.buzz("consoleBack");
   },
 
   boot(era) {
@@ -386,6 +454,12 @@ const Sfx = {
         switchOff: 14,
         hit: 35,
         success: [0, 25, 65, 42],
+        consoleMove: 6,
+        consoleCross: [7, 12, 7],
+        consoleOk: [12, 18, 10],
+        consoleBack: 9,
+        consoleEdge: [6, 12, 6],
+        consoleLaunch: [18, 28, 36],
       };
       navigator.vibrate(map[type] || 12);
     } catch (e) { /* ignore */ }
@@ -768,8 +842,12 @@ const Effects = {
     this._fxRaf = requestAnimationFrame(step);
   },
 
+  _inConsole() {
+    return !!(document.getElementById("console-os") || document.body.classList.contains("console-active") || document.querySelector(".console-root"));
+  },
+
   burst(x, y, count = 10, celeb = true) {
-    if (this.reduced() || document.querySelector(".console-root")) return;
+    if (this.reduced() || this._inConsole()) return;
     if (!this._ensureFx()) return;
     const cols = celeb
       ? ["#F2B531", "#FFE28A", "#E0503A", "#FFF4DC"]
@@ -870,7 +948,7 @@ const Effects = {
 
     document.addEventListener("pointerdown", (e) => {
       if (e.button && e.button !== 0) return;
-      if (document.querySelector(".console-root")) return;
+      if (this._inConsole()) return;
       lastTrailX = e.clientX; lastTrailY = e.clientY;
       this.burst(e.clientX, e.clientY, 5, false);
 
@@ -889,7 +967,7 @@ const Effects = {
     }, { passive: true });
 
     document.addEventListener("pointermove", (e) => {
-      if (!e.buttons || this.reduced() || document.querySelector(".console-root")) return;
+      if (!e.buttons || this.reduced() || this._inConsole()) return;
       const dist = Math.hypot(e.clientX - lastTrailX, e.clientY - lastTrailY);
       if (dist > 56) {
         lastTrailX = e.clientX; lastTrailY = e.clientY;
@@ -922,7 +1000,7 @@ const Effects = {
 
     // Автоматические живые звуки и эффекты для каждого типа элемента управления
     document.addEventListener("click", (e) => {
-      if (document.querySelector(".console-root")) return;
+      if (this._inConsole()) return;
       const t = e.target;
       if (!t || !t.closest) return;
 

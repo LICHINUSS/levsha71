@@ -1,5 +1,6 @@
-// Полноэкранный консольный режим (Console OS) для веб-лавки: 5 эпох PlayStation (PS1–PS5),
-// 5 анимированных заставок, Game Hub, Профиль, Настройки, Поиск, Лента, клавиатура, мышь и геймпад.
+// Полноэкранный консольный режим (Console OS) для веб-лавки: 5 эпох PlayStation (PS1–PS5) + полка Nintendo Switch,
+// 5 анимированных заставок, выезжающий Центр управления, стерео-звук, реактивные фоны, Game Hub, Профиль, Настройки,
+// Поиск, Лента, клавиатура, мышь, касания и геймпад.
 "use strict";
 
 const ConsoleOS = {
@@ -10,24 +11,54 @@ const ConsoleOS = {
   ps3Cat: 2, ps3Idx: 0,
   ps4Idx: 1,
   ps5Idx: 0, ps5Media: false,
+  swIdx: 0,
   _el: null, _bgRaf: 0, _gpRaf: 0, _clockIv: 0, _idleTm: 0, _dim: false, _introStop: null,
   _gpLast: 0, _gpState: {},
+  _bgSurge: 0, _ps5BgSlot: 0, _ps5Art: "",
 
   ERAS: [
-    { id: "PS5", year: "2020", ru: "Новое поколение, 4K-витрина и карточки событий", en: "Next-gen 4K showcase & activity cards" },
-    { id: "PS4", year: "2013", ru: "Синий поток, плитки и быстрый старт", en: "Dynamic blue flow & live tiles" },
-    { id: "PS3", year: "2006", ru: "Классическая ось XMB и шёлковые волны", en: "Classic XMB crossbar & silk waves" },
+    { id: "PS5", year: "2020", ru: "4K-витрина, Ken Burns и кольцо фокуса", en: "4K showcase, Ken Burns & focus ring" },
+    { id: "PS4", year: "2013", ru: "Синий поток, △○✕□ и разворот плиток", en: "Blue flow, △○✕□ & unfurling tiles" },
+    { id: "PS3", year: "2006", ru: "Классическая ось XMB и живые волны", en: "Classic XMB crossbar & reactive waves" },
     { id: "PS2", year: "2000", ru: "Космос, 7 сфер и кристальные часы", en: "Cosmic void, 7 orbs & crystal clock" },
-    { id: "PS1", year: "1995", ru: "Серый BIOS и карта памяти", en: "Grey BIOS & Memory Card" },
+    { id: "PS1", year: "1995", ru: "Серый BIOS, CRT и карта памяти", en: "Grey BIOS, CRT & Memory Card" },
   ],
 
   tx(ru, en) { return (typeof Lavka !== "undefined" && Lavka.lang === "en") ? en : ru; },
   apps() { return (App.cat && App.cat.apps) || []; },
   app(id) { return this.apps().find(a => a.id === id) || this.apps()[0] || null; },
   era() { return (typeof Prefs !== "undefined" ? Prefs.get().consoleEra : "PS5") || "PS5"; },
+  layout() { return (typeof Prefs !== "undefined" ? Prefs.get().consoleLayout : "XMB") || "XMB"; },
+  isSwitch() { return this.layout() === "SHELF"; },
+  _ps5List() {
+    const apps = this.apps();
+    if (!this.ps5Media) return apps;
+    const m = apps.filter(a => a.trailer || (a.screenshots || []).length);
+    return m.length ? m : apps;
+  },
   artOf(a) {
     if (!a) return "";
     return Lavka.coverFor(a) || (a.poster ? Lavka.thumb(a.poster) : "") || Lavka.thumb((Lavka.promoFor(a)[0] || (a.screenshots || [])[0] || ""));
+  },
+  pulseBg(strength = 1) {
+    this._bgSurge = Math.min(1.6, Math.max(this._bgSurge, strength));
+  },
+  _playMove(idx, count, cross = false) {
+    if (typeof Sfx === "undefined") return;
+    const pan = Sfx.panFor ? Sfx.panFor(idx, count) : 0;
+    if (this.isSwitch()) Sfx.switchMove(pan);
+    else if (cross) Sfx.navCross(this.era(), pan);
+    else Sfx.navMove(this.era(), pan);
+  },
+  _playOk() {
+    if (typeof Sfx === "undefined") return;
+    if (this.isSwitch()) Sfx.switchOk();
+    else Sfx.navOk(this.era());
+  },
+  _playBack() {
+    if (typeof Sfx === "undefined") return;
+    if (this.isSwitch()) Sfx.switchBack();
+    else Sfx.navBack(this.era());
   },
 
   async enter(playIntro = true) {
@@ -56,7 +87,7 @@ const ConsoleOS = {
 
     const era = this.era();
     this.render();
-    if (playIntro && !(typeof Effects !== "undefined" && Effects.reduced())) {
+    if (playIntro && !this.isSwitch() && !(typeof Effects !== "undefined" && Effects.reduced())) {
       this.playIntro(era);
     }
   },
@@ -93,25 +124,25 @@ const ConsoleOS = {
   },
 
   go(name, appId = null, tab = 0) {
-    if (typeof Sfx !== "undefined") Sfx.navOk(this.era());
+    this._playOk();
     this.route = { name, appId, tab };
     this.render();
   },
 
   back() {
-    if (typeof Sfx !== "undefined") Sfx.navBack(this.era());
-    if (this._el && this._el.querySelector(".con-modal")) {
-      this._el.querySelector(".con-modal").remove();
-      return;
-    }
+    this._playBack();
+    const cc = this._el && this._el.querySelector(".con-cc, .con-modal");
+    if (cc) { cc.remove(); return; }
     if (this.route.name !== "home") {
       this.route = { name: "home", appId: null, tab: 0 };
       this.render();
       return;
     }
-    const era = this.era();
-    if (era === "PS1" && this.ps1Screen === "mc") { this.ps1Screen = "root"; this.render(); return; }
-    if (era === "PS2" && this.ps2Screen === "browser") { this.ps2Screen = "root"; this.render(); return; }
+    if (!this.isSwitch()) {
+      const era = this.era();
+      if (era === "PS1" && this.ps1Screen === "mc") { this.ps1Screen = "root"; this.render(); return; }
+      if (era === "PS2" && this.ps2Screen === "browser") { this.ps2Screen = "root"; this.render(); return; }
+    }
     this.exit();
   },
 
@@ -119,18 +150,30 @@ const ConsoleOS = {
     if (!a) return;
     if (typeof Prefs !== "undefined") Prefs.addRecent(a.id);
     if (typeof ShopAch !== "undefined") ShopAch.unlock("first_install");
-    if (typeof Sfx !== "undefined") Sfx.gameboot();
+    const mode = this.isSwitch() ? "SWITCH" : this.era();
+    if (typeof Sfx !== "undefined") Sfx.gameboot(mode);
 
+    const art = this.artOf(a);
     const gb = document.createElement("div");
-    gb.className = "con-gameboot";
-    gb.innerHTML = `<img src="${esc(a.icon)}" alt=""><h2>${esc(Lavka.L(a, "name"))}</h2><small class="muted">${this.tx("Запуск…", "Launching…")}</small>`;
+    gb.className = `con-gameboot gb-${mode}`;
+    const sub = mode === "PS1" ? "PLAYSTATION · READING DISC…"
+      : mode === "PS2" ? "PlayStation 2"
+      : mode === "PS3" ? "PLAYSTATION 3"
+      : mode === "SWITCH" ? this.tx("Запуск программы…", "Starting software…")
+      : this.tx("Запуск…", "Launching…");
+    gb.innerHTML = `${art && (mode === "PS5" || mode === "PS4") ? `<div class="gb-bg" style="background-image:url('${esc(art)}')"></div>` : ""}
+      ${mode === "PS3" ? `<div class="gb-sweep"></div>` : ""}
+      ${mode === "SWITCH" ? `<div class="gb-ring"></div>` : ""}
+      <img class="gb-icon" src="${esc(a.icon)}" alt="">
+      <h2>${esc(Lavka.L(a, "name"))}</h2>
+      <small class="muted">${esc(sub)}</small>`;
     this._el.appendChild(gb);
     setTimeout(() => {
       gb.remove();
       if (a.web) location.href = a.web;
       else if (Lavka.platform() === "android" && a.apk) location.href = a.apk;
       else this.go("hub", a.id, 0);
-    }, 650);
+    }, 680);
   },
 
   // ---------- 5 заставок (Canvas + WAV) ----------
@@ -201,7 +244,7 @@ const ConsoleOS = {
           ctx.fillStyle = `rgba(90,170,255,${0.18 + 0.12 * Math.sin(p * 6 + i)})`;
           ctx.fillRect(x, y, 22, 46);
         }
-        orbs.forEach((o, i) => {
+        orbs.forEach((o) => {
           const a = o.ang + p * Math.PI * 3.5;
           const x = cx + Math.cos(a) * o.r * (1 - p * 0.45);
           const y = cy + Math.sin(a) * o.r * 0.55 * (1 - p * 0.45);
@@ -279,8 +322,9 @@ const ConsoleOS = {
     if (!this._el) return;
     cancelAnimationFrame(this._bgRaf);
     const era = this.era();
+    const layout = this.layout();
     const acc = (typeof Prefs !== "undefined" ? Prefs.get().consoleAccent : "GOLD") || "GOLD";
-    this._el.className = `era-${era} acc-${acc}`;
+    this._el.className = `era-${era} layout-${layout} acc-${acc}`;
 
     let body = "";
     if (this.route.name === "hub") body = this.viewHub(this.app(this.route.appId));
@@ -288,21 +332,24 @@ const ConsoleOS = {
     else if (this.route.name === "settings") body = this.viewSettings();
     else if (this.route.name === "search") body = this.viewSearch();
     else if (this.route.name === "feed") body = this.viewFeed();
-    else body = this.viewHome(era);
+    else body = layout === "SHELF" ? this.viewSwitchHome() : this.viewHome(era);
 
+    const showPs5Bg = layout !== "SHELF" && era === "PS5" && this.route.name === "home";
+    this._ps5BgSlot = 0;
+    this._ps5Art = "";
     this._el.innerHTML = `<canvas class="con-bg"></canvas>
-      ${era === "PS5" && this.route.name === "home" ? this.ps5BgHtml() : ""}
+      ${showPs5Bg ? this.ps5BgHtml() : ""}
       <div class="con-layer">${body}</div>
       <div class="con-dim${this._dim ? " on" : ""}"></div>`;
 
-    this.bindHandlers();
-    this.startBgCanvas(era);
+    this.bindHandlers(this._el);
+    this.startBgCanvas(layout === "SHELF" ? "SWITCH" : era);
     if (this.route.name === "profile") this.loadProfileData();
     if (this.route.name === "feed") this.loadFeedData();
   },
 
   topBar(title = "", showBack = false) {
-    const era = this.era();
+    const label = this.isSwitch() ? "Switch" : this.era();
     const nick = App.me ? App.me.nick : this.tx("Гость", "Guest");
     const time = new Date().toLocaleTimeString(Lavka.lang === "en" ? "en-GB" : "ru-RU", { hour: "2-digit", minute: "2-digit" });
     return `<div class="con-top">
@@ -312,10 +359,101 @@ const ConsoleOS = {
       <button class="con-icon-btn" data-cgo="search" aria-label="${this.tx("Поиск", "Search")}">🔍</button>
       <button class="con-icon-btn" data-cgo="feed" aria-label="${this.tx("Лента", "Feed")}">💬</button>
       <button class="con-chip" data-cgo="profile">👤 ${esc(nick)}</button>
-      <button class="con-chip" data-cera>${era} ▾</button>
+      <button class="con-chip" data-cera>${label} ▾</button>
       <button class="con-icon-btn" data-cgo="settings" aria-label="${this.tx("Настройки", "Settings")}">⚙</button>
       <span class="con-clock">${time}</span>
     </div>`;
+  },
+
+  // ---------- Nintendo Switch Horizon Shelf ----------
+  _swHeadHtml(cur) {
+    if (!cur) return "";
+    return `<h2 class="sw-title swap-in">${esc(Lavka.L(cur, "name"))}</h2>
+      <p class="sw-sub swap-in">${esc(Lavka.L(cur, "tagline"))} · v${esc(cur.version_name || "1.0")}</p>`;
+  },
+
+  viewSwitchHome() {
+    const apps = this.apps();
+    if (this.swIdx >= apps.length) this.swIdx = 0;
+    const cur = apps[this.swIdx] || null;
+    return this.topBar("Nintendo Switch · Horizon", false) + `<div class="sw-wrap">
+      <div class="sw-head">${this._swHeadHtml(cur)}</div>
+      <div class="sw-shelf">${apps.map((a, i) => `<button class="sw-tile${this.swIdx === i ? " focus" : ""}" data-sw="${i}">
+        <div class="sw-art"><img src="${esc(a.icon)}" alt="${esc(Lavka.L(a, "name"))}"></div>
+        <span class="sw-go">▶ ${this.tx("Играть", "Start")}</span>
+      </button>`).join("")}</div>
+      <div class="sw-dock">
+        <button class="sw-dock-btn" data-cgo="feed"><i style="color:#FF6B5A">💬</i><span>${this.tx("Новости", "News")}</span></button>
+        <button class="sw-dock-btn" data-cgo="search"><i style="color:#FFB830">🔍</i><span>${this.tx("Поиск", "Search")}</span></button>
+        ${cur ? `<button class="sw-dock-btn" data-hub="${esc(cur.id)}"><i style="color:#4DA6FF">ℹ</i><span>${this.tx("Обзор", "Hub")}</span></button>` : ""}
+        <button class="sw-dock-btn" data-cgo="profile"><i style="color:#5BE39C">👤</i><span>${this.tx("Профиль", "Profile")}</span></button>
+        <button class="sw-dock-btn" data-cera><i style="color:#36EEFF">🎮</i><span>${this.tx("Эпохи", "Eras")}</span></button>
+        <button class="sw-dock-btn" data-cgo="settings"><i style="color:#CFD6E4">⚙</i><span>${this.tx("Настройки", "Settings")}</span></button>
+        <button class="sw-dock-btn" data-cgo="exit"><i style="color:#FF5266">⏻</i><span>${this.tx("Лавка", "Shop")}</span></button>
+      </div>
+    </div>`;
+  },
+
+  // ---------- Вспомогательные фрагменты для плавного обновления фокуса без перерисовки DOM ----------
+  _ps1PreviewHtml(cur) {
+    if (!cur) return "";
+    return `<div class="swap-in" style="display:flex;flex-direction:column;gap:10px">
+      <img src="${esc(this.artOf(cur))}" style="width:100%;border-radius:6px;max-height:170px;object-fit:cover" alt="">
+      <h3>${esc(Lavka.L(cur, "name"))}</h3><p style="margin:0;font-size:14px">${esc(Lavka.L(cur, "tagline"))}</p>
+      <div class="btns"><button class="con-btn" data-launch="${esc(cur.id)}">▶ ${this.tx("Играть", "Play")}</button>
+      <button class="con-btn ghost" data-hub="${esc(cur.id)}" style="color:#16181F;border-color:#5C6270">${this.tx("Подробнее", "Hub")}</button></div>
+    </div>`;
+  },
+  _ps2CrystalHtml(cur) {
+    if (!cur) return "";
+    return `<div class="swap-in">
+      <img src="${esc(this.artOf(cur))}" style="width:100%;border-radius:10px;max-height:190px;object-fit:cover" alt="">
+      <h2 style="margin:10px 0 4px">${esc(Lavka.L(cur, "name"))}</h2><p class="muted" style="margin:0 0 12px">${esc(Lavka.L(cur, "tagline"))}</p>
+      <div class="btns"><button class="con-btn" data-launch="${esc(cur.id)}">▶ ${this.tx("Играть", "Play")}</button>
+      <button class="con-btn ghost" data-hub="${esc(cur.id)}">${this.tx("Подробнее", "Hub")}</button></div>
+    </div>`;
+  },
+  _ps3ItemsHtml(list) {
+    return list.length ? list.map((it, i) => {
+      const a = typeof it[1] === "object" ? it[1] : null;
+      return `<button class="ps3-item${this.ps3Idx === i ? " focus" : ""}" data-ps3i="${i}">
+        ${a ? `<img src="${esc(a.icon)}" width="34" height="34" style="border-radius:8px" alt="">` : "<span>▸</span>"}
+        <span>${esc(it[0])}</span></button>`;
+    }).join("") : `<p class="muted">${this.tx("Пока пусто", "Empty")}</p>`;
+  },
+  _ps3PreviewHtml(c, curItem, curApp) {
+    return `<div class="swap-in" style="display:flex;flex-direction:column;gap:12px">${curApp
+      ? `<img class="art" src="${esc(this.artOf(curApp))}" alt="">
+        <h2>${esc(Lavka.L(curApp, "name"))}</h2><p style="margin:0;opacity:.85">${esc(Lavka.L(curApp, "tagline"))}</p>
+        <div class="btns"><button class="con-btn" data-launch="${esc(curApp.id)}">▶ ${this.tx("Играть", "Play")}</button>
+        <button class="con-btn ghost" data-hub="${esc(curApp.id)}">${this.tx("Подробнее", "Hub")}</button></div>`
+      : `<h3>${esc(c.t)}</h3><p style="opacity:.8">${curItem ? esc(curItem[0]) : ""}</p>`}</div>`;
+  },
+  _ps4BandHtml(curApp) {
+    return curApp ? `<img class="swap-in" src="${esc(curApp.icon)}" width="54" height="54" style="border-radius:12px" alt="">
+      <div class="grow swap-in"><h3 style="margin:0">${esc(Lavka.L(curApp, "name"))}</h3><small style="opacity:.85">${esc(Lavka.L(curApp, "tagline"))}</small></div>
+      <button class="con-btn" data-launch="${esc(curApp.id)}">▶ ${this.tx("Запустить", "Start")}</button>
+      <button class="con-btn ghost" data-hub="${esc(curApp.id)}">${this.tx("Обзор", "Overview")}</button>`
+    : `<div class="grow swap-in"><h3 style="margin:0">${this.tx("Что нового в мастерской", "What's New")}</h3><small style="opacity:.85">${this.tx("Лента обновлений и рекордов", "Updates and records feed")}</small></div>
+      <button class="con-btn" data-cgo="feed">${this.tx("Открыть ленту", "Open Feed")}</button>`;
+  },
+  _ps5BottomHtml(cur) {
+    if (!cur) return "";
+    const fav = typeof Prefs !== "undefined" && Prefs.get().consoleFavorites.includes(cur.id);
+    return `<div class="ps5-hub swap-in">
+        <h2>${esc(Lavka.L(cur, "name"))}</h2>
+        <p style="opacity:.88;margin:0 0 14px">${esc(Lavka.L(cur, "tagline"))}</p>
+        <div class="btns">
+          <button class="con-btn white" data-launch="${esc(cur.id)}">▶ ${this.tx("Играть", "Play")}</button>
+          <button class="con-icon-btn" data-hub="${esc(cur.id)}" aria-label="Details">•••</button>
+          <button class="con-icon-btn" data-fav="${esc(cur.id)}" aria-label="Fav">${fav ? "★" : "☆"}</button>
+        </div>
+      </div>
+      <div class="ps5-acts swap-in">
+        <button class="ps5-card" data-lb="${esc(cur.id)}:0"><div class="th" style="background-image:url('${esc(this.artOf(cur))}')"></div><span>🖼 ${this.tx("Снимки и обзор", "Gallery & art")}</span></button>
+        ${cur.trailer ? `<button class="ps5-card" data-lb="${esc(cur.id)}:trailer"><div class="th">▶</div><span>🎬 ${this.tx("Трейлер", "Trailer")}</span></button>` : ""}
+        <button class="ps5-card" data-replay="PS5"><div class="th">✨</div><span>${this.tx("Заставка PS5", "Replay PS5 intro")}</span></button>
+      </div>`;
   },
 
   // ---------- 5 дашбордов эпох ----------
@@ -324,12 +462,12 @@ const ConsoleOS = {
     if (era === "PS1") {
       if (this.ps1Screen === "root") {
         const items = [
-          [this.tx("КАРТА ПАМЯТИ · ИГРЫ", "MEMORY CARD · GAMES"), () => { this.ps1Screen = "mc"; this.render(); }],
+          [this.tx("КАРТА ПАМЯТИ · ИГРЫ", "MEMORY CARD · GAMES"), () => { this._playOk(); this.ps1Screen = "mc"; this.ps1Idx = 0; this.render(); }],
           [this.tx("ПРОФИЛЬ ИГРОКА", "PLAYER PROFILE"), () => this.go("profile")],
           [this.tx("ПОИСК ПО ЛАВКЕ", "SEARCH SHOP"), () => this.go("search")],
           [this.tx("ЛЕНТА МАСТЕРСКОЙ", "WORKSHOP FEED"), () => this.go("feed")],
           [this.tx("НАСТРОЙКИ", "SETTINGS"), () => this.go("settings")],
-          [this.tx("СМЕНИТЬ ЭПОХУ", "CHANGE ERA"), () => this.openEraPicker()],
+          [this.tx("ЦЕНТР УПРАВЛЕНИЯ", "CONTROL CENTER"), () => this.openEraPicker()],
         ];
         this._ps1Actions = items;
         return this.topBar("PS1 BIOS (1995)", false) + `<div class="ps1-bios">
@@ -342,21 +480,17 @@ const ConsoleOS = {
       return this.topBar("MEMORY CARD", true) + `<div class="ps1-mc">
         <div class="ps1-slots">${apps.map((a, i) => `<button class="ps1-slot${this.ps1Idx === i ? " focus" : ""}" data-ps1mc="${i}">
           <img src="${esc(a.icon)}" alt=""><small><b>${esc(Lavka.L(a, "name"))}</b></small></button>`).join("")}</div>
-        <div class="ps1-preview">${cur ? `<img src="${esc(this.artOf(cur))}" style="width:100%;border-radius:6px;max-height:170px;object-fit:cover" alt="">
-          <h3>${esc(Lavka.L(cur, "name"))}</h3><p style="margin:0;font-size:14px">${esc(Lavka.L(cur, "tagline"))}</p>
-          <div class="btns"><button class="con-btn" data-launch="${esc(cur.id)}">▶ ${this.tx("Играть", "Play")}</button>
-          <button class="con-btn ghost" data-hub="${esc(cur.id)}" style="color:#16181F;border-color:#5C6270">${this.tx("Подробнее", "Hub")}</button></div>` : ""}
-        </div></div>`;
+        <div class="ps1-preview">${this._ps1PreviewHtml(cur)}</div></div>`;
     }
 
     if (era === "PS2") {
       if (this.ps2Screen === "root") {
         const items = [
-          [this.tx("Браузер игр", "Browser"), () => { this.ps2Screen = "browser"; this.ps2Idx = 0; this.render(); }],
+          [this.tx("Браузер игр", "Browser"), () => { this._playOk(); this.ps2Screen = "browser"; this.ps2Idx = 0; this.render(); }],
           [this.tx("Профиль и трофеи", "Profile"), () => this.go("profile")],
           [this.tx("Лента событий", "Feed"), () => this.go("feed")],
           [this.tx("Настройки системы", "System Configuration"), () => this.go("settings")],
-          [this.tx("Сменить эпоху", "Change Era"), () => this.openEraPicker()],
+          [this.tx("Центр управления", "Control Center"), () => this.openEraPicker()],
         ];
         this._ps2Actions = items;
         return this.topBar("PS2 (2000)", false) + `<div class="ps2-root"><div></div>
@@ -367,16 +501,13 @@ const ConsoleOS = {
         <div class="ps2-list">${apps.map((a, i) => `<button class="ps2-row${this.ps2Idx === i ? " focus" : ""}" data-ps2b="${i}">
           <img src="${esc(a.icon)}" width="40" height="40" style="border-radius:10px" alt="">
           <span class="grow"><b>${esc(Lavka.L(a, "name"))}</b><small>${esc(a.version_name || "")}</small></span></button>`).join("")}</div>
-        <div class="ps2-crystal">${cur ? `<img src="${esc(this.artOf(cur))}" style="width:100%;border-radius:10px;max-height:190px;object-fit:cover" alt="">
-          <h2 style="margin:10px 0 4px">${esc(Lavka.L(cur, "name"))}</h2><p class="muted" style="margin:0 0 12px">${esc(Lavka.L(cur, "tagline"))}</p>
-          <div class="btns"><button class="con-btn" data-launch="${esc(cur.id)}">▶ ${this.tx("Играть", "Play")}</button>
-          <button class="con-btn ghost" data-hub="${esc(cur.id)}">${this.tx("Подробнее", "Hub")}</button></div>` : ""}</div></div>`;
+        <div class="ps2-crystal">${this._ps2CrystalHtml(cur)}</div></div>`;
     }
 
     if (era === "PS3") {
       const favs = typeof Prefs !== "undefined" ? Prefs.get().consoleFavorites : [];
       const cats = [
-        { ic: "⚙", t: this.tx("Настройки", "Settings"), items: [[this.tx("Настройки консоли", "Console settings"), () => this.go("settings")], [this.tx("Сменить эпоху", "Change era"), () => this.openEraPicker()], [this.tx("Выйти в обычную лавку", "Exit to Phone Shop"), () => this.exit()]] },
+        { ic: "⚙", t: this.tx("Настройки", "Settings"), items: [[this.tx("Настройки консоли", "Console settings"), () => this.go("settings")], [this.tx("Центр управления", "Control Center"), () => this.openEraPicker()], [this.tx("Выйти в обычную лавку", "Exit to Phone Shop"), () => this.exit()]] },
         { ic: "👤", t: this.tx("Профиль", "Profile"), items: [[this.tx("Мой профиль и трофеи", "My profile & trophies"), () => this.go("profile")], [this.tx("Лента мастерской", "Workshop feed"), () => this.go("feed")]] },
         { ic: "🎮", t: this.tx("Игры", "Games"), items: apps.filter(a => (a.category || "games") === "games").map(a => [Lavka.L(a, "name"), a]) },
         { ic: "🕹", t: this.tx("Порты", "Ports"), items: apps.filter(a => a.category === "ports").map(a => [Lavka.L(a, "name"), a]) },
@@ -391,17 +522,8 @@ const ConsoleOS = {
       return this.topBar("XMB™ (2006)", false) + `<div class="ps3-xmb">
         <div class="ps3-cats">${cats.map((x, i) => `<button class="ps3-cat${this.ps3Cat === i ? " focus" : ""}" data-ps3c="${i}"><i>${x.ic}</i><span>${esc(x.t)}</span></button>`).join("")}</div>
         <div class="ps3-main">
-          <div class="ps3-items">${list.length ? list.map((it, i) => {
-            const a = typeof it[1] === "object" ? it[1] : null;
-            return `<button class="ps3-item${this.ps3Idx === i ? " focus" : ""}" data-ps3i="${i}">
-              ${a ? `<img src="${esc(a.icon)}" width="34" height="34" style="border-radius:8px" alt="">` : "<span>▸</span>"}
-              <span>${esc(it[0])}</span></button>`;
-          }).join("") : `<p class="muted">${this.tx("Пока пусто", "Empty")}</p>`}</div>
-          <div class="ps3-preview">${curApp ? `<img class="art" src="${esc(this.artOf(curApp))}" alt="">
-            <h2>${esc(Lavka.L(curApp, "name"))}</h2><p style="margin:0;opacity:.85">${esc(Lavka.L(curApp, "tagline"))}</p>
-            <div class="btns"><button class="con-btn" data-launch="${esc(curApp.id)}">▶ ${this.tx("Играть", "Play")}</button>
-            <button class="con-btn ghost" data-hub="${esc(curApp.id)}">${this.tx("Подробнее", "Hub")}</button></div>`
-            : `<h3>${esc(c.t)}</h3><p style="opacity:.8">${curItem ? esc(curItem[0]) : ""}</p>`}</div>
+          <div class="ps3-items">${this._ps3ItemsHtml(list)}</div>
+          <div class="ps3-preview">${this._ps3PreviewHtml(c, curItem, curApp)}</div>
         </div></div>`;
     }
 
@@ -418,50 +540,148 @@ const ConsoleOS = {
             <div class="go">${isWN ? this.tx("Открыть", "Open") : "▶ " + this.tx("Играть", "Play")}</div>
           </button>`;
         }).join("")}</div>
-        <div class="ps4-band">
-          ${curApp ? `<img src="${esc(curApp.icon)}" width="54" height="54" style="border-radius:12px" alt="">
-            <div class="grow"><h3 style="margin:0">${esc(Lavka.L(curApp, "name"))}</h3><small style="opacity:.85">${esc(Lavka.L(curApp, "tagline"))}</small></div>
-            <button class="con-btn" data-launch="${esc(curApp.id)}">▶ ${this.tx("Запустить", "Start")}</button>
-            <button class="con-btn ghost" data-hub="${esc(curApp.id)}">${this.tx("Обзор", "Overview")}</button>`
-          : `<div class="grow"><h3 style="margin:0">${this.tx("Что нового в мастерской", "What's New")}</h3><small style="opacity:.85">${this.tx("Лента обновлений и рекордов", "Updates and records feed")}</small></div>
-            <button class="con-btn" data-cgo="feed">${this.tx("Открыть ленту", "Open Feed")}</button>`}
-        </div></div>`;
+        <div class="ps4-band">${this._ps4BandHtml(curApp)}</div></div>`;
     }
 
     // PS5 (default)
-    const mediaList = apps.filter(a => a.trailer || (a.screenshots || []).length);
-    const list = this.ps5Media ? mediaList : apps;
-    const cur = list[this.ps5Idx % Math.max(1, list.length)] || apps[0];
-    const fav = cur && typeof Prefs !== "undefined" && Prefs.get().consoleFavorites.includes(cur.id);
+    const list = this._ps5List();
+    if (this.ps5Idx >= list.length) this.ps5Idx = 0;
+    const cur = list[this.ps5Idx] || apps[0];
     return this.topBar("", false) + `<div class="ps5-wrap">
-      <div style="display:flex;align-items:center;gap:16px">
-        <button class="con-chip" data-ps5m="0" style="${!this.ps5Media ? "border-color:var(--c-acc)" : ""}">${this.tx("Игры", "Games")}</button>
-        <button class="con-chip" data-ps5m="1" style="${this.ps5Media ? "border-color:var(--c-acc)" : ""}">${this.tx("Медиа", "Media")}</button>
+      <div style="display:flex;align-items:center;gap:14px">
+        <button class="con-chip" data-ps5m="0" style="${!this.ps5Media ? "border-color:var(--c-acc);background:rgba(255,255,255,.16)" : ""}">${this.tx("Игры", "Games")}</button>
+        <button class="con-chip" data-ps5m="1" style="${this.ps5Media ? "border-color:var(--c-acc);background:rgba(255,255,255,.16)" : ""}">${this.tx("Медиа", "Media")}</button>
       </div>
       <div class="ps5-ribbon">${list.map((a, i) => `<button class="ps5-icon${this.ps5Idx === i ? " focus" : ""}" data-ps5="${i}">
-        <img src="${esc(a.icon)}" alt="${esc(Lavka.L(a, "name"))}"></button>`).join("")}</div>
-      ${cur ? `<div class="ps5-bottom">
-        <div class="ps5-hub">
-          <h2>${esc(Lavka.L(cur, "name"))}</h2>
-          <p style="opacity:.88;margin:0 0 14px">${esc(Lavka.L(cur, "tagline"))}</p>
-          <div class="btns">
-            <button class="con-btn white" data-launch="${esc(cur.id)}">▶ ${this.tx("Играть", "Play")}</button>
-            <button class="con-icon-btn" data-hub="${esc(cur.id)}" aria-label="Details">•••</button>
-            <button class="con-icon-btn" data-fav="${esc(cur.id)}" aria-label="Fav">${fav ? "★" : "☆"}</button>
-          </div>
-        </div>
-        <div class="ps5-acts">
-          <button class="ps5-card" data-lb="${esc(cur.id)}:0"><div class="th" style="background-image:url('${esc(this.artOf(cur))}')"></div><span>🖼 ${this.tx("Снимки и обзор", "Gallery & art")}</span></button>
-          ${cur.trailer ? `<button class="ps5-card" data-lb="${esc(cur.id)}:trailer"><div class="th">▶</div><span>🎬 ${this.tx("Трейлер", "Trailer")}</span></button>` : ""}
-          <button class="ps5-card" data-replay="PS5"><div class="th">✨</div><span>${this.tx("Заставка PS5", "Replay PS5 intro")}</span></button>
-        </div>
-      </div>` : ""}
+        <span class="ps5-icon-in"><img src="${esc(a.icon)}" alt="${esc(Lavka.L(a, "name"))}"></span></button>`).join("")}</div>
+      <div>
+        <div class="ps5-bottom">${this._ps5BottomHtml(cur)}</div>
+        <div class="ps5-cc-bar"><button class="ps5-cc-pill" data-cera>⌃ ${this.tx("Центр управления · Эпохи", "Control Center · Eras")}</button></div>
+      </div>
     </div>`;
   },
+
   ps5BgHtml() {
-    const cur = this.apps()[this.ps5Idx % Math.max(1, this.apps().length)];
+    const list = this._ps5List();
+    const cur = list[this.ps5Idx % Math.max(1, list.length)] || this.apps()[0];
     const art = this.artOf(cur);
-    return `<div class="ps5-hero-bg" style="background-image:url('${esc(art)}')"></div><div class="ps5-hero-vig"></div>`;
+    this._ps5Art = art;
+    this._ps5BgSlot = 0;
+    return `<div class="ps5-bg-wrap">
+      <div class="ps5-bg-layer on" data-ps5bg="0" style="background-image:url('${esc(art)}')"></div>
+      <div class="ps5-bg-layer" data-ps5bg="1"></div>
+      <div class="ps5-hero-vig"></div>
+    </div>`;
+  },
+
+  // Плавное обновление фокуса без сброса DOM и фоновой анимации!
+  syncHomeFocus(changedCat = false) {
+    const r = this._el;
+    if (!r || this.route.name !== "home") return;
+    this.pulseBg(1);
+    const apps = this.apps();
+    const scrollTo = (el) => {
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    };
+
+    if (this.isSwitch()) {
+      const tiles = r.querySelectorAll("[data-sw]");
+      tiles.forEach((b, i) => b.classList.toggle("focus", i === this.swIdx));
+      scrollTo(tiles[this.swIdx]);
+      const cur = apps[this.swIdx] || null;
+      const head = r.querySelector(".sw-head");
+      if (head) head.innerHTML = this._swHeadHtml(cur);
+      const hubBtn = r.querySelector(".sw-dock [data-hub]");
+      if (hubBtn && cur) hubBtn.dataset.hub = cur.id;
+      return;
+    }
+
+    const era = this.era();
+    if (era === "PS1") {
+      if (this.ps1Screen === "root") {
+        r.querySelectorAll("[data-ps1r]").forEach((b, i) => b.classList.toggle("focus", i === this.ps1Idx));
+      } else {
+        const slots = r.querySelectorAll("[data-ps1mc]");
+        slots.forEach((b, i) => b.classList.toggle("focus", i === this.ps1Idx));
+        scrollTo(slots[this.ps1Idx]);
+        const prev = r.querySelector(".ps1-preview");
+        if (prev) { prev.innerHTML = this._ps1PreviewHtml(apps[this.ps1Idx % Math.max(1, apps.length)]); this.bindHandlers(prev); }
+      }
+      return;
+    }
+
+    if (era === "PS2") {
+      if (this.ps2Screen === "root") {
+        r.querySelectorAll("[data-ps2r]").forEach((b, i) => b.classList.toggle("focus", i === this.ps2Idx));
+      } else {
+        const rows = r.querySelectorAll("[data-ps2b]");
+        rows.forEach((b, i) => b.classList.toggle("focus", i === this.ps2Idx));
+        scrollTo(rows[this.ps2Idx]);
+        const cr = r.querySelector(".ps2-crystal");
+        if (cr) { cr.innerHTML = this._ps2CrystalHtml(apps[this.ps2Idx % Math.max(1, apps.length)]); this.bindHandlers(cr); }
+      }
+      return;
+    }
+
+    if (era === "PS3" && this._ps3Cats) {
+      const cats = r.querySelectorAll("[data-ps3c]");
+      cats.forEach((b, i) => b.classList.toggle("focus", i === this.ps3Cat));
+      scrollTo(cats[this.ps3Cat]);
+      const c = this._ps3Cats[this.ps3Cat % this._ps3Cats.length];
+      const list = c.items;
+      const itemsEl = r.querySelector(".ps3-items");
+      if (itemsEl) {
+        if (changedCat) {
+          itemsEl.innerHTML = `<div class="swap-in" style="display:flex;flex-direction:column;gap:6px">${this._ps3ItemsHtml(list)}</div>`;
+          this.bindHandlers(itemsEl);
+        } else {
+          const rows = itemsEl.querySelectorAll("[data-ps3i]");
+          rows.forEach((b, i) => b.classList.toggle("focus", i === this.ps3Idx));
+          scrollTo(rows[this.ps3Idx]);
+        }
+      }
+      const prev = r.querySelector(".ps3-preview");
+      if (prev) {
+        const curItem = list[this.ps3Idx % Math.max(1, list.length)];
+        const curApp = curItem && typeof curItem[1] === "object" ? curItem[1] : null;
+        prev.innerHTML = this._ps3PreviewHtml(c, curItem, curApp);
+        this.bindHandlers(prev);
+      }
+      return;
+    }
+
+    if (era === "PS4" && this._ps4Tiles) {
+      const tiles = r.querySelectorAll("[data-ps4]");
+      tiles.forEach((b, i) => b.classList.toggle("focus", i === this.ps4Idx));
+      scrollTo(tiles[this.ps4Idx]);
+      const cur = this._ps4Tiles[this.ps4Idx % this._ps4Tiles.length];
+      const curApp = cur && cur.id !== "__whatsnew" ? cur : null;
+      const band = r.querySelector(".ps4-band");
+      if (band) { band.innerHTML = this._ps4BandHtml(curApp); this.bindHandlers(band); }
+      return;
+    }
+
+    // PS5: плавный crossfade двух слоёв Ken Burns + Focus Ring
+    const list = this._ps5List();
+    const icons = r.querySelectorAll("[data-ps5]");
+    icons.forEach((b, i) => b.classList.toggle("focus", i === this.ps5Idx));
+    scrollTo(icons[this.ps5Idx]);
+    const cur = list[this.ps5Idx % Math.max(1, list.length)] || apps[0];
+    const nextArt = this.artOf(cur);
+    if (nextArt && nextArt !== this._ps5Art) {
+      this._ps5Art = nextArt;
+      const nextSlot = 1 - this._ps5BgSlot;
+      const curBg = r.querySelector(`[data-ps5bg="${this._ps5BgSlot}"]`);
+      const nextBg = r.querySelector(`[data-ps5bg="${nextSlot}"]`);
+      if (nextBg) {
+        nextBg.style.backgroundImage = `url('${nextArt.replace(/'/g, "\\'")}')`;
+        nextBg.classList.add("on");
+      }
+      if (curBg) curBg.classList.remove("on");
+      this._ps5BgSlot = nextSlot;
+    }
+    const bottom = r.querySelector(".ps5-bottom");
+    if (bottom) { bottom.innerHTML = this._ps5BottomHtml(cur); this.bindHandlers(bottom); }
   },
 
   // ---------- Внутренние экраны Console OS ----------
@@ -560,13 +780,19 @@ const ConsoleOS = {
   viewSettings() {
     const p = typeof Prefs !== "undefined" ? Prefs.get() : {};
     return this.topBar(this.tx("Настройки консоли", "Console Settings"), true) + `<div class="con-sub">
-      <div class="con-panel"><b>${this.tx("Эпоха консоли", "Console Era")}</b>
+      <div class="con-panel"><b>${this.tx("Раскладка интерфейса", "Interface Layout")}</b>
+        <div class="con-tabs" style="margin-top:8px">
+          <button class="con-chip${p.consoleLayout !== "SHELF" ? " focus" : ""}" data-cset-lay="XMB">🎮 PlayStation (PS1–PS5)</button>
+          <button class="con-chip${p.consoleLayout === "SHELF" ? " focus" : ""}" data-cset-lay="SHELF">🕹 ${this.tx("Полка Nintendo Switch", "Nintendo Switch Shelf")}</button>
+        </div></div>
+      <div class="con-panel"><b>${this.tx("Эпоха PlayStation", "PlayStation Era")}</b>
         <div class="con-tabs" style="margin-top:8px">${["PS5", "PS4", "PS3", "PS2", "PS1"].map(e =>
-          `<button class="con-chip${p.consoleEra === e ? " focus" : ""}" data-cset-era="${e}">${e}</button>`).join("")}</div></div>
-      <div class="con-panel"><b>${this.tx("Акцент и звук", "Accent & Sound")}</b>
+          `<button class="con-chip${p.consoleLayout !== "SHELF" && p.consoleEra === e ? " focus" : ""}" data-cset-era="${e}">${e}</button>`).join("")}</div></div>
+      <div class="con-panel"><b>${this.tx("Акцент, звук и отдача", "Accent, Sound & Haptics")}</b>
         <div class="con-tabs" style="margin-top:8px">
           ${["GOLD", "CRYSTAL", "PS5", "SWITCH"].map(a => `<button class="con-chip${p.consoleAccent === a ? " focus" : ""}" data-cset-acc="${a}">${a}</button>`).join("")}
           <button class="con-chip" data-cset-sfx>${this.tx("Звук", "Sound")}: ${p.sound ? "ON" : "OFF"}</button>
+          <button class="con-chip" data-cset-vib>${this.tx("Вибрация", "Haptics")}: ${p.vibration ? "ON" : "OFF"}</button>
           <button class="con-chip" data-cset-pack>${this.tx("Набор", "Pack")}: ${p.consoleSoundPack}</button>
           <button class="con-chip" data-cset-oled>OLED: ${p.consoleOledDim ? "ON" : "OFF"}</button>
         </div></div>
@@ -615,31 +841,71 @@ const ConsoleOS = {
     } catch (e) { box.innerHTML = esc(e.message); }
   },
 
-  // ---------- Модалки эпох и медиа ----------
-  openEraPicker() {
-    if (!this._el || this._el.querySelector(".con-modal")) return;
-    const cur = this.era();
+  // ---------- Выезжающий Центр управления (PS5 Control Center + выбор эпохи и Switch) ----------
+  openEraPicker() { return this.openControlCenter(); },
+  openControlCenter() {
+    if (!this._el || this._el.querySelector(".con-cc, .con-modal")) return;
+    this._playOk();
+    const curEra = this.era();
+    const isSw = this.isSwitch();
+    const p = typeof Prefs !== "undefined" ? Prefs.get() : {};
     const m = document.createElement("div");
-    m.className = "con-modal";
-    m.innerHTML = `<div class="con-modal-in">
-      <h2 style="margin:0">${this.tx("Выберите эпоху консоли", "Choose Console Era")}</h2>
-      <div class="era-cards">${this.ERAS.map(e => `<button class="era-card${e.id === cur ? " on" : ""}" data-pick-era="${e.id}">
-        <b style="font-size:20px;display:block">${e.id}</b><small class="muted">${e.year}</small>
-        <p style="font-size:12px;margin:6px 0 0;opacity:.85">${Lavka.lang === "en" ? e.en : e.ru}</p></button>`).join("")}</div>
-      <div class="btns">
-        <button class="con-btn" data-replay-cur>✨ ${this.tx("Повторить заставку", "Replay intro")}</button>
-        <button class="con-btn ghost" data-mclose>${this.tx("Закрыть", "Close")}</button>
+    m.className = "con-cc";
+    m.innerHTML = `<div class="con-cc-sheet">
+      <div class="con-cc-handle"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+        <h2 style="margin:0;font-size:20px">${this.tx("Центр управления · Эпохи", "Control Center · Eras")}</h2>
+        <button class="con-icon-btn" data-mclose aria-label="${this.tx("Закрыть", "Close")}">✕</button>
+      </div>
+      <div class="era-cards">
+        ${this.ERAS.map(e => `<button class="era-card${!isSw && e.id === curEra ? " on" : ""}" data-pick-era="${e.id}">
+          <b style="font-size:19px;display:block">${e.id}</b><small class="muted">${e.year}</small>
+          <p style="font-size:11px;margin:5px 0 0;opacity:.82;line-height:1.3">${Lavka.lang === "en" ? e.en : e.ru}</p></button>`).join("")}
+        <button class="era-card sw${isSw ? " on" : ""}" data-pick-switch>
+          <b style="font-size:19px;display:block;color:#36EEFF">Switch</b><small class="muted">2017</small>
+          <p style="font-size:11px;margin:5px 0 0;opacity:.85;line-height:1.3">${this.tx("Полка Horizon, бирюзовая рамка и док", "Horizon shelf, cyan pulse & dock")}</p>
+        </button>
+      </div>
+      <div class="con-cc-dock">
+        <button class="con-cc-act${p.sound ? " on" : ""}" data-cc-sfx>🔊 ${this.tx("Звук", "Sound")}: ${p.sound ? "ON" : "OFF"}</button>
+        <button class="con-cc-act${p.vibration ? " on" : ""}" data-cc-vib>📳 ${this.tx("Вибрация", "Haptics")}: ${p.vibration ? "ON" : "OFF"}</button>
+        <button class="con-cc-act${p.consoleOledDim ? " on" : ""}" data-cc-oled>🌙 OLED: ${p.consoleOledDim ? "ON" : "OFF"}</button>
+        ${!isSw ? `<button class="con-cc-act" data-replay-cur>✨ ${this.tx("Заставка", "Intro")}</button>` : ""}
+        <button class="con-cc-act" data-cc-go="profile">👤 ${this.tx("Профиль", "Profile")}</button>
+        <button class="con-cc-act" data-cc-go="settings">⚙ ${this.tx("Настройки", "Settings")}</button>
+        <button class="con-cc-act" data-cc-exit>📱 ${this.tx("Обычная лавка", "Phone Shop")}</button>
       </div>
     </div>`;
-    m.onclick = (e) => { if (e.target === m || e.target.hasAttribute("data-mclose")) m.remove(); };
-    m.querySelector("[data-replay-cur]").onclick = () => { m.remove(); this.playIntro(this.era()); };
+
+    const close = () => { this._playBack(); m.remove(); };
+    m.onclick = (e) => { if (e.target === m || e.target.closest("[data-mclose]")) close(); };
+    const rep = m.querySelector("[data-replay-cur]");
+    if (rep) rep.onclick = () => { m.remove(); this.playIntro(this.era()); };
     for (const b of m.querySelectorAll("[data-pick-era]")) b.onclick = () => {
       const next = b.dataset.pickEra;
       m.remove();
-      if (typeof Prefs !== "undefined") Prefs.set({ consoleEra: next });
+      if (typeof Prefs !== "undefined") Prefs.set({ consoleLayout: "XMB", consoleEra: next });
+      this.route = { name: "home", appId: null, tab: 0 };
       this.render();
-      this.playIntro(next);
+      if (!(typeof Effects !== "undefined" && Effects.reduced())) this.playIntro(next);
     };
+    const swBtn = m.querySelector("[data-pick-switch]");
+    if (swBtn) swBtn.onclick = () => {
+      m.remove();
+      if (typeof Prefs !== "undefined") Prefs.set({ consoleLayout: "SHELF" });
+      if (typeof Sfx !== "undefined") Sfx.switchOk();
+      this.route = { name: "home", appId: null, tab: 0 };
+      this.render();
+    };
+    const sfxBtn = m.querySelector("[data-cc-sfx]");
+    if (sfxBtn) sfxBtn.onclick = () => { Prefs.set({ sound: !Prefs.get().sound }); m.remove(); this.openControlCenter(); };
+    const vibBtn = m.querySelector("[data-cc-vib]");
+    if (vibBtn) vibBtn.onclick = () => { Prefs.set({ vibration: !Prefs.get().vibration }); m.remove(); this.openControlCenter(); };
+    const oledBtn = m.querySelector("[data-cc-oled]");
+    if (oledBtn) oledBtn.onclick = () => { Prefs.set({ consoleOledDim: !Prefs.get().consoleOledDim }); this.resetIdle(); m.remove(); this.openControlCenter(); };
+    for (const b of m.querySelectorAll("[data-cc-go]")) b.onclick = () => { m.remove(); this.go(b.dataset.ccGo); };
+    const ex = m.querySelector("[data-cc-exit]");
+    if (ex) ex.onclick = () => { m.remove(); this.exit(); };
     this._el.appendChild(m);
   },
 
@@ -659,18 +925,18 @@ const ConsoleOS = {
         <button class="con-btn" data-mclose>${this.tx("Закрыть", "Close")}</button>
       </div>
     </div>`;
-    m.onclick = (e) => { if (e.target === m || e.target.hasAttribute("data-mclose")) m.remove(); };
-    if (m.querySelector("#lbPrev")) m.querySelector("#lbPrev").onclick = () => { m.remove(); this.openLightbox(a, (idx - 1 + shots.length) % shots.length); };
-    if (m.querySelector("#lbNext")) m.querySelector("#lbNext").onclick = () => { m.remove(); this.openLightbox(a, (idx + 1) % shots.length); };
-    if (m.querySelector("#lbSw")) m.querySelector("#lbSw").onclick = () => { m.remove(); this.openLightbox(a, isTr ? 0 : "trailer"); };
+    m.onclick = (e) => { if (e.target === m || e.target.hasAttribute("data-mclose")) { this._playBack(); m.remove(); } };
+    if (m.querySelector("#lbPrev")) m.querySelector("#lbPrev").onclick = () => { this._playMove(idx - 1, shots.length); m.remove(); this.openLightbox(a, (idx - 1 + shots.length) % shots.length); };
+    if (m.querySelector("#lbNext")) m.querySelector("#lbNext").onclick = () => { this._playMove(idx + 1, shots.length); m.remove(); this.openLightbox(a, (idx + 1) % shots.length); };
+    if (m.querySelector("#lbSw")) m.querySelector("#lbSw").onclick = () => { this._playOk(); m.remove(); this.openLightbox(a, isTr ? 0 : "trailer"); };
     this._el.appendChild(m);
   },
 
   // ---------- События UI, клавиатура, геймпад и фоны ----------
-  bindHandlers() {
-    const r = this._el; if (!r) return;
+  bindHandlers(scope) {
+    const r = scope || this._el; if (!r) return;
     for (const b of r.querySelectorAll("[data-cback]")) b.onclick = () => this.back();
-    for (const b of r.querySelectorAll("[data-cera]")) b.onclick = () => this.openEraPicker();
+    for (const b of r.querySelectorAll("[data-cera]")) b.onclick = () => this.openControlCenter();
     for (const b of r.querySelectorAll("[data-cgo]")) b.onclick = () => {
       const k = b.dataset.cgo;
       if (k === "exit") this.exit();
@@ -681,67 +947,98 @@ const ConsoleOS = {
     for (const b of r.querySelectorAll("[data-hub]")) b.onclick = () => this.go("hub", b.dataset.hub, 0);
     for (const b of r.querySelectorAll("[data-fav]")) b.onclick = () => {
       if (typeof Prefs !== "undefined") Prefs.toggleFav(b.dataset.fav);
-      if (typeof Sfx !== "undefined") Sfx.pop();
-      this.render();
+      this._playOk();
+      if (this.route.name === "home") this.syncHomeFocus(); else this.render();
     };
     for (const b of r.querySelectorAll("[data-ctab]")) b.onclick = () => {
       this.route.tab = +b.dataset.ctab;
-      if (typeof Sfx !== "undefined") Sfx.navMove(this.era());
+      this._playMove(this.route.tab, 4);
       this.render();
     };
     for (const b of r.querySelectorAll("[data-lb]")) b.onclick = () => {
       const [id, spec] = b.dataset.lb.split(":");
+      this._playOk();
       this.openLightbox(this.app(id), spec);
     };
     for (const b of r.querySelectorAll("[data-replay]")) b.onclick = () => this.playIntro(b.dataset.replay);
 
-    // PS1..PS5 clicks
-    for (const b of r.querySelectorAll("[data-ps1r]")) b.onclick = () => { this.ps1Idx = +b.dataset.ps1r; this._ps1Actions[this.ps1Idx][1](); };
+    // Switch Shelf clicks
+    for (const b of r.querySelectorAll("[data-sw]")) b.onclick = () => {
+      const i = +b.dataset.sw;
+      const apps = this.apps();
+      if (this.swIdx === i && apps[i]) this.launchGame(apps[i]);
+      else { this.swIdx = i; this._playMove(i, apps.length); this.syncHomeFocus(); }
+    };
+
+    // PS1..PS5 clicks (без перезагрузки всего DOM!)
+    for (const b of r.querySelectorAll("[data-ps1r]")) b.onclick = () => {
+      const i = +b.dataset.ps1r;
+      if (this.ps1Idx === i) this._ps1Actions[i][1]();
+      else { this.ps1Idx = i; this._playMove(i, 6); this.syncHomeFocus(); }
+    };
     for (const b of r.querySelectorAll("[data-ps1mc]")) b.onclick = () => {
       const i = +b.dataset.ps1mc;
       if (this.ps1Idx === i) this.go("hub", this.apps()[i].id, 0);
-      else { this.ps1Idx = i; if (typeof Sfx !== "undefined") Sfx.navMove("PS1"); this.render(); }
+      else { this.ps1Idx = i; this._playMove(i, this.apps().length); this.syncHomeFocus(); }
     };
-    for (const b of r.querySelectorAll("[data-ps2r]")) b.onclick = () => { this.ps2Idx = +b.dataset.ps2r; this._ps2Actions[this.ps2Idx][1](); };
+    for (const b of r.querySelectorAll("[data-ps2r]")) b.onclick = () => {
+      const i = +b.dataset.ps2r;
+      if (this.ps2Idx === i) this._ps2Actions[i][1]();
+      else { this.ps2Idx = i; this._playMove(i, 5); this.syncHomeFocus(); }
+    };
     for (const b of r.querySelectorAll("[data-ps2b]")) b.onclick = () => {
       const i = +b.dataset.ps2b;
       if (this.ps2Idx === i) this.go("hub", this.apps()[i].id, 0);
-      else { this.ps2Idx = i; if (typeof Sfx !== "undefined") Sfx.navMove("PS2"); this.render(); }
+      else { this.ps2Idx = i; this._playMove(i, this.apps().length); this.syncHomeFocus(); }
     };
     for (const b of r.querySelectorAll("[data-ps3c]")) b.onclick = () => {
       this.ps3Cat = +b.dataset.ps3c; this.ps3Idx = 0;
-      if (typeof Sfx !== "undefined") Sfx.navMove("PS3");
-      this.render();
+      this._playMove(this.ps3Cat, 6, true);
+      this.syncHomeFocus(true);
     };
     for (const b of r.querySelectorAll("[data-ps3i]")) b.onclick = () => {
       const i = +b.dataset.ps3i;
-      const item = this._ps3Cats[this.ps3Cat].items[i];
+      const list = this._ps3Cats[this.ps3Cat].items;
+      const item = list[i];
       if (this.ps3Idx === i && item) {
         if (typeof item[1] === "function") item[1]();
         else this.go("hub", item[1].id, 0);
-      } else { this.ps3Idx = i; if (typeof Sfx !== "undefined") Sfx.navMove("PS3"); this.render(); }
+      } else { this.ps3Idx = i; this._playMove(i, list.length); this.syncHomeFocus(false); }
     };
     for (const b of r.querySelectorAll("[data-ps4]")) b.onclick = () => {
       const i = +b.dataset.ps4;
       if (this.ps4Idx === i) {
         const t = this._ps4Tiles[i];
         if (t.id === "__whatsnew") this.go("feed"); else this.launchGame(t);
-      } else { this.ps4Idx = i; if (typeof Sfx !== "undefined") Sfx.navMove("PS4"); this.render(); }
+      } else { this.ps4Idx = i; this._playMove(i, this._ps4Tiles.length); this.syncHomeFocus(); }
     };
     for (const b of r.querySelectorAll("[data-ps5]")) b.onclick = () => {
       const i = +b.dataset.ps5;
-      if (this.ps5Idx === i) this.go("hub", this.apps()[i].id, 0);
-      else { this.ps5Idx = i; if (typeof Sfx !== "undefined") Sfx.navMove("PS5"); this.render(); }
+      const list = this._ps5List();
+      if (this.ps5Idx === i && list[i]) this.go("hub", list[i].id, 0);
+      else { this.ps5Idx = i; this._playMove(i, list.length); this.syncHomeFocus(); }
     };
-    for (const b of r.querySelectorAll("[data-ps5m]")) b.onclick = () => { this.ps5Media = b.dataset.ps5m === "1"; this.ps5Idx = 0; this.render(); };
+    for (const b of r.querySelectorAll("[data-ps5m]")) b.onclick = () => {
+      this.ps5Media = b.dataset.ps5m === "1"; this.ps5Idx = 0;
+      this._playMove(this.ps5Media ? 1 : 0, 2);
+      this.render();
+    };
 
     // Settings
-    for (const b of r.querySelectorAll("[data-cset-era]")) b.onclick = () => { Prefs.set({ consoleEra: b.dataset.csetEra }); this.render(); };
-    for (const b of r.querySelectorAll("[data-cset-acc]")) b.onclick = () => { Prefs.set({ consoleAccent: b.dataset.csetAcc }); this.render(); };
+    for (const b of r.querySelectorAll("[data-cset-lay]")) b.onclick = () => {
+      Prefs.set({ consoleLayout: b.dataset.csetLay });
+      this._playOk(); this.render();
+    };
+    for (const b of r.querySelectorAll("[data-cset-era]")) b.onclick = () => {
+      Prefs.set({ consoleLayout: "XMB", consoleEra: b.dataset.csetEra });
+      this._playOk(); this.render();
+    };
+    for (const b of r.querySelectorAll("[data-cset-acc]")) b.onclick = () => { Prefs.set({ consoleAccent: b.dataset.csetAcc }); this._playOk(); this.render(); };
     const ss = r.querySelector("[data-cset-sfx]"); if (ss) ss.onclick = () => { Prefs.set({ sound: !Prefs.get().sound }); this.render(); };
-    const sp = r.querySelector("[data-cset-pack]"); if (sp) sp.onclick = () => { Prefs.set({ consoleSoundPack: Prefs.get().consoleSoundPack === "XMB" ? "LAVKA" : "XMB" }); this.render(); };
-    const so = r.querySelector("[data-cset-oled]"); if (so) so.onclick = () => { Prefs.set({ consoleOledDim: !Prefs.get().consoleOledDim }); this.render(); };
-    const sl = r.querySelector("[data-cset-lang]"); if (sl) sl.onclick = () => { Prefs.set({ lang: sl.dataset.csetLang }); this.render(); };
+    const sv = r.querySelector("[data-cset-vib]"); if (sv) sv.onclick = () => { Prefs.set({ vibration: !Prefs.get().vibration }); this._playOk(); this.render(); };
+    const sp = r.querySelector("[data-cset-pack]"); if (sp) sp.onclick = () => { Prefs.set({ consoleSoundPack: Prefs.get().consoleSoundPack === "XMB" ? "LAVKA" : "XMB" }); this._playOk(); this.render(); };
+    const so = r.querySelector("[data-cset-oled]"); if (so) so.onclick = () => { Prefs.set({ consoleOledDim: !Prefs.get().consoleOledDim }); this.resetIdle(); this._playOk(); this.render(); };
+    const sl = r.querySelector("[data-cset-lang]"); if (sl) sl.onclick = () => { Prefs.set({ lang: sl.dataset.csetLang }); this._playOk(); this.render(); };
     const sf = r.querySelector("[data-cfull]"); if (sf) sf.onclick = () => {
       if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
       else if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
@@ -754,7 +1051,7 @@ const ConsoleOS = {
       sq.selectionStart = sq.selectionEnd = sq.value.length;
       sq.oninput = () => { this._sq = sq.value; this.render(); };
     }
-    for (const b of r.querySelectorAll("[data-csf]")) b.onclick = () => { this._sf = b.dataset.csf; this.render(); };
+    for (const b of r.querySelectorAll("[data-csf]")) b.onclick = () => { this._sf = b.dataset.csf; this._playMove(0, 4); this.render(); };
   },
 
   onKey(e) {
@@ -764,29 +1061,50 @@ const ConsoleOS = {
     if (document.activeElement && document.activeElement.tagName === "INPUT" && e.key !== "Escape") return;
 
     const era = this.era();
+    const isSw = this.isSwitch();
     const move = (dx, dy) => {
-      if (typeof Sfx !== "undefined") Sfx.navMove(era);
       if (this.route.name !== "home") return;
       const n = Math.max(1, this.apps().length);
+      if (isSw) {
+        this.swIdx = (this.swIdx + (dx || dy) + n) % n;
+        this._playMove(this.swIdx, n);
+        this.syncHomeFocus();
+        return;
+      }
       if (era === "PS1") {
         const lim = this.ps1Screen === "root" ? 6 : n;
         this.ps1Idx = (this.ps1Idx + (dy || dx) + lim) % lim;
+        this._playMove(this.ps1Idx, lim);
+        this.syncHomeFocus();
       } else if (era === "PS2") {
         const lim = this.ps2Screen === "root" ? 5 : n;
         this.ps2Idx = (this.ps2Idx + (dy || dx) + lim) % lim;
+        this._playMove(this.ps2Idx, lim);
+        this.syncHomeFocus();
       } else if (era === "PS3") {
-        if (dx) { this.ps3Cat = (this.ps3Cat + dx + 6) % 6; this.ps3Idx = 0; }
-        if (dy && this._ps3Cats) {
+        if (dx) {
+          this.ps3Cat = (this.ps3Cat + dx + 6) % 6;
+          this.ps3Idx = 0;
+          this._playMove(this.ps3Cat, 6, true);
+          this.syncHomeFocus(true);
+        } else if (dy && this._ps3Cats) {
           const lim = Math.max(1, this._ps3Cats[this.ps3Cat].items.length);
           this.ps3Idx = (this.ps3Idx + dy + lim) % lim;
+          this._playMove(this.ps3Idx, lim, false);
+          this.syncHomeFocus(false);
         }
       } else if (era === "PS4") {
         const lim = Math.max(1, (this._ps4Tiles || this.apps()).length);
         this.ps4Idx = (this.ps4Idx + (dx || dy) + lim) % lim;
+        this._playMove(this.ps4Idx, lim);
+        this.syncHomeFocus();
       } else {
-        this.ps5Idx = (this.ps5Idx + (dx || dy) + n) % n;
+        const list = this._ps5List();
+        const lim = Math.max(1, list.length);
+        this.ps5Idx = (this.ps5Idx + (dx || dy) + lim) % lim;
+        this._playMove(this.ps5Idx, lim);
+        this.syncHomeFocus();
       }
-      this.render();
     };
 
     if (e.key === "ArrowLeft") { e.preventDefault(); move(-1, 0); }
@@ -794,12 +1112,17 @@ const ConsoleOS = {
     else if (e.key === "ArrowUp") { e.preventDefault(); move(0, -1); }
     else if (e.key === "ArrowDown") { e.preventDefault(); move(0, 1); }
     else if (e.key === "Escape" || e.key === "Backspace") { e.preventDefault(); this.back(); }
-    else if (e.key === "e" || e.key === "E" || e.key === "y" || e.key === "Y") { e.preventDefault(); this.openEraPicker(); }
+    else if (e.key === "e" || e.key === "E" || e.key === "y" || e.key === "Y") { e.preventDefault(); this.openControlCenter(); }
     else if (e.key === "Enter" || e.key === " ") {
       if (this.route.name !== "home") return;
       e.preventDefault();
-      if (era === "PS1" && this.ps1Screen === "root" && this._ps1Actions) this._ps1Actions[this.ps1Idx][1]();
+      if (isSw) {
+        const cur = this.apps()[this.swIdx];
+        if (cur) this.launchGame(cur);
+      } else if (era === "PS1" && this.ps1Screen === "root" && this._ps1Actions) this._ps1Actions[this.ps1Idx][1]();
+      else if (era === "PS1") { const cur = this.apps()[this.ps1Idx]; if (cur) this.go("hub", cur.id, 0); }
       else if (era === "PS2" && this.ps2Screen === "root" && this._ps2Actions) this._ps2Actions[this.ps2Idx][1]();
+      else if (era === "PS2") { const cur = this.apps()[this.ps2Idx]; if (cur) this.go("hub", cur.id, 0); }
       else if (era === "PS3" && this._ps3Cats) {
         const item = this._ps3Cats[this.ps3Cat].items[this.ps3Idx];
         if (item) { if (typeof item[1] === "function") item[1](); else this.go("hub", item[1].id, 0); }
@@ -807,7 +1130,7 @@ const ConsoleOS = {
         const t = this._ps4Tiles[this.ps4Idx];
         if (t) { if (t.id === "__whatsnew") this.go("feed"); else this.launchGame(t); }
       } else {
-        const cur = this.apps()[this.ps5Idx];
+        const cur = this._ps5List()[this.ps5Idx];
         if (cur) this.launchGame(cur);
       }
     }
@@ -819,7 +1142,7 @@ const ConsoleOS = {
       if (!this.active) return;
       const gps = navigator.getGamepads();
       const gp = gps && gps[0];
-      if (gp && now - this._gpLast > 180) {
+      if (gp && now - this._gpLast > 165) {
         const axX = gp.axes[0] || 0, axY = gp.axes[1] || 0;
         const b = gp.buttons;
         const press = (i) => b[i] && b[i].pressed;
@@ -829,7 +1152,7 @@ const ConsoleOS = {
         else if (press(13) || axY > 0.6) { this._gpLast = now; this.onKey({ key: "ArrowDown", preventDefault() {} }); }
         else if (press(0) && !this._gpState.a) { this._gpLast = now; this.onKey({ key: "Enter", preventDefault() {} }); }
         else if (press(1) && !this._gpState.b) { this._gpLast = now; this.back(); }
-        else if (press(3) && !this._gpState.y) { this._gpLast = now; this.openEraPicker(); }
+        else if (press(3) && !this._gpState.y) { this._gpLast = now; this.openControlCenter(); }
         this._gpState = { a: press(0), b: press(1), y: press(3) };
       }
       this._gpRaf = requestAnimationFrame(poll);
@@ -840,46 +1163,133 @@ const ConsoleOS = {
   startBgCanvas(era) {
     const cv = this._el && this._el.querySelector("canvas.con-bg");
     if (!cv || (typeof Effects !== "undefined" && Effects.reduced())) return;
-    if (era === "PS1") return;
-    cv.width = innerWidth; cv.height = innerHeight;
+    if (era === "PS1" || era === "SWITCH") return;
+    const fit = () => { cv.width = innerWidth; cv.height = innerHeight; };
+    fit();
     const ctx = cv.getContext("2d");
-    const orbs = Array.from({ length: 7 }, (_, i) => ({ ang: (i / 7) * Math.PI * 2, r: 95 + (i % 2) * 35 }));
-    const stars = Array.from({ length: 42 }, () => ({ x: Math.random(), y: Math.random(), s: 1.5 }));
+    const orbs = Array.from({ length: 7 }, (_, i) => ({ ang: (i / 7) * Math.PI * 2, r: 92 + (i % 2) * 38 }));
+    const stars = Array.from({ length: 54 }, () => ({ x: Math.random(), y: Math.random(), s: 1.3 + Math.random() * 1.9, sp: 0.012 + Math.random() * 0.02 }));
+    const symbols = Array.from({ length: 16 }, (_, i) => ({
+      x: Math.random(), y: Math.random(), kind: i % 4,
+      sz: 12 + Math.random() * 14, sp: 0.014 + Math.random() * 0.022,
+      rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.6,
+    }));
+    let phase = 0, lastT = performance.now();
+
+    const drawSymbol = (kind, x, y, sz, rot, alpha) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.strokeStyle = `rgba(175,222,255,${alpha.toFixed(3)})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      if (kind === 0) { // △
+        ctx.moveTo(0, -sz * 0.65); ctx.lineTo(sz * 0.6, sz * 0.5); ctx.lineTo(-sz * 0.6, sz * 0.5); ctx.closePath();
+      } else if (kind === 1) { // ○
+        ctx.arc(0, 0, sz * 0.52, 0, Math.PI * 2);
+      } else if (kind === 2) { // ✕
+        const d = sz * 0.45;
+        ctx.moveTo(-d, -d); ctx.lineTo(d, d); ctx.moveTo(d, -d); ctx.lineTo(-d, d);
+      } else { // □
+        const d = sz * 0.46;
+        ctx.rect(-d, -d, d * 2, d * 2);
+      }
+      ctx.stroke();
+      ctx.restore();
+    };
+
     const loop = (t) => {
       if (!this.active || !document.body.contains(cv)) return;
+      const dt = Math.min(0.05, (t - lastT) / 1000);
+      lastT = t;
+      this._bgSurge = Math.max(0, this._bgSurge - dt * 2.1);
+      const surge = this._bgSurge;
+      phase += dt * (1 + surge * 2.4);
       const sec = t / 1000, W = cv.width, H = cv.height;
       ctx.clearRect(0, 0, W, H);
+
       if (era === "PS2") {
         const cx = W * 0.34, cy = H * 0.52;
         if (this.ps2Screen === "root") {
-          orbs.forEach(o => {
-            const a = o.ang + sec * 0.85;
-            const x = cx + Math.cos(a) * o.r, y = cy + Math.sin(a) * o.r * 0.55;
-            ctx.fillStyle = "rgba(124,200,255,.78)";
-            ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill();
+          orbs.forEach((o, idx) => {
+            const a = o.ang + phase * 0.92;
+            const rad = o.r * (1 + surge * 0.14);
+            const x = cx + Math.cos(a) * rad, y = cy + Math.sin(a) * rad * 0.56;
+            // Световой след (хвост) сферы PS2
+            for (let k = 1; k <= 3; k++) {
+              const ta = a - k * 0.16;
+              const tx = cx + Math.cos(ta) * rad, ty = cy + Math.sin(ta) * rad * 0.56;
+              ctx.fillStyle = `rgba(110,190,255,${(0.24 - k * 0.06) * (1 + surge * 0.6)})`;
+              ctx.beginPath(); ctx.arc(tx, ty, 6.5 - k, 0, Math.PI * 2); ctx.fill();
+            }
+            const g = ctx.createRadialGradient(x, y, 1, x, y, 22 + surge * 10);
+            g.addColorStop(0, `rgba(210,240,255,${Math.min(1, 0.9 + surge * 0.2)})`);
+            g.addColorStop(0.35, `rgba(100,185,255,${0.55 + surge * 0.25})`);
+            g.addColorStop(1, "rgba(40,120,255,0)");
+            ctx.fillStyle = g;
+            ctx.beginPath(); ctx.arc(x, y, 22 + surge * 10, 0, Math.PI * 2); ctx.fill();
+            if (idx === 0) {
+              const cg = ctx.createRadialGradient(cx, cy, 4, cx, cy, 85 + surge * 30);
+              cg.addColorStop(0, `rgba(80,165,255,${0.18 + surge * 0.16})`);
+              cg.addColorStop(1, "rgba(10,30,90,0)");
+              ctx.fillStyle = cg;
+              ctx.beginPath(); ctx.arc(cx, cy, 85 + surge * 30, 0, Math.PI * 2); ctx.fill();
+            }
           });
         } else {
           for (let i = 0; i < 12; i++) {
-            const a = (i / 12) * Math.PI * 2 + sec * 0.12;
-            ctx.strokeStyle = "rgba(124,200,255,.16)"; ctx.lineWidth = 4;
-            ctx.beginPath(); ctx.moveTo(W / 2, H / 2); ctx.lineTo(W / 2 + Math.cos(a) * 260, H / 2 + Math.sin(a) * 260); ctx.stroke();
+            const a = (i / 12) * Math.PI * 2 + phase * 0.16;
+            const len = Math.max(W, H) * 0.42;
+            ctx.strokeStyle = `rgba(124,200,255,${0.14 + surge * 0.12})`; ctx.lineWidth = 3.5;
+            ctx.beginPath(); ctx.moveTo(W / 2, H / 2); ctx.lineTo(W / 2 + Math.cos(a) * len, H / 2 + Math.sin(a) * len); ctx.stroke();
           }
         }
-      } else if (era === "PS3" || era === "PS4") {
-        for (let l = 0; l < 3; l++) {
+      } else if (era === "PS3") {
+        // Реактивные шёлковые волны XMB + звёздная пыль
+        for (let l = 0; l < 4; l++) {
           ctx.beginPath();
-          for (let x = 0; x <= W; x += 28) {
-            const y = H * 0.55 + Math.sin(x * 0.005 + sec * 0.65 + l) * (28 + l * 14);
+          const amp = (28 + l * 13) * (1 + surge * 0.55);
+          for (let x = 0; x <= W; x += 22) {
+            const y = H * (0.50 + l * 0.04) + Math.sin(x * 0.0046 + phase * 0.72 + l * 0.9) * amp
+              + Math.cos(x * 0.0024 - phase * 0.38 + l) * (amp * 0.35);
             if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
           }
-          ctx.strokeStyle = era === "PS4" ? `rgba(140,210,255,${0.14 - l * 0.03})` : `rgba(210,185,255,${0.14 - l * 0.03})`;
-          ctx.lineWidth = 3; ctx.stroke();
+          ctx.strokeStyle = `rgba(218,195,255,${(0.18 - l * 0.032) * (1 + surge * 0.55)})`;
+          ctx.lineWidth = 2.6 + (l === 0 ? 1.4 : 0);
+          ctx.stroke();
         }
-      } else if (era === "PS5") {
         stars.forEach(s => {
-          const y = ((s.y - sec * 0.018 + 10) % 1) * H;
-          ctx.fillStyle = `rgba(242,181,49,${0.25 + 0.35 * Math.sin(sec * 2 + s.x * 12)})`;
+          const y = ((s.y - sec * s.sp + 10) % 1) * H;
+          ctx.fillStyle = `rgba(255,255,255,${0.18 + 0.32 * Math.sin(sec * 2.4 + s.x * 16)})`;
           ctx.fillRect(s.x * W, y, s.s, s.s);
+        });
+      } else if (era === "PS4") {
+        // Синий поток (Blue Flow) + дрейфующие символы PlayStation △ ○ ✕ □
+        for (let l = 0; l < 4; l++) {
+          ctx.beginPath();
+          const amp = (32 + l * 14) * (1 + surge * 0.5);
+          for (let x = 0; x <= W; x += 24) {
+            const y = H * (0.48 + l * 0.05) + Math.sin(x * 0.0042 - phase * 0.65 + l * 0.85) * amp;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = `rgba(130,210,255,${(0.20 - l * 0.035) * (1 + surge * 0.45)})`;
+          ctx.lineWidth = 4 - l * 0.5;
+          ctx.stroke();
+        }
+        symbols.forEach(sym => {
+          const y = ((sym.y - sec * sym.sp + 10) % 1) * H;
+          const x = sym.x * W + Math.sin(sec * 0.5 + sym.rot) * 18;
+          const a = (0.09 + 0.06 * Math.sin(sec * 1.4 + sym.rot)) * (1 + surge * 0.6);
+          drawSymbol(sym.kind, x, y, sym.sz, sym.rot + sec * sym.vr, a);
+        });
+      } else if (era === "PS5") {
+        // Тёплая золотистая объёмная пыльца PS5
+        stars.forEach(s => {
+          const y = ((s.y - sec * s.sp + 10) % 1) * H;
+          const x = s.x * W + Math.sin(sec * 0.6 + s.y * 10) * 12;
+          const a = 0.22 + 0.36 * Math.sin(sec * 2.1 + s.x * 14);
+          ctx.fillStyle = `rgba(242,195,90,${a.toFixed(3)})`;
+          ctx.beginPath(); ctx.arc(x, y, s.s * 0.9, 0, Math.PI * 2); ctx.fill();
         });
       }
       this._bgRaf = requestAnimationFrame(loop);
