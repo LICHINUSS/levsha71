@@ -4,14 +4,49 @@
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
-    "version_code": 35,
-    "version_name": "5.1.0",
-    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.1.0/levsha-5.1.0.apk",
-    "sha256": "dfcc7dd2bc1a8915ee9690e73a23faa67225679bc60523635e173f0b4f2ceefd",
-    "size": 3478697,
-    "changelog": "Добавлено: Полноценная консольная оболочка внутри Консольного режима: подробности об игре, профиль (игры, трофеи, друзья и смена рамок), системные настройки, поиск и лента теперь открываются прямо внутри горизонтального консольного режима без возврата в обычную вертикальную Лавку; У каждого поколения PlayStation (PS1 BIOS, PS2 Crystal, PS3 XMB, PS4 Blue Flow, PS5 Glass Hub) — свой уникальный дизайн и логика для всех этих экранов. Изменено: Переход в обычную вертикальную Лавку теперь происходит только по явной кнопке «Выйти» или из консольных настроек.",
-    "updated": "2026-12-09",
+    "version_code": 36,
+    "version_name": "5.2.0",
+    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.2.0/levsha-5.2.0.apk",
+    "sha256": "a9890203105d143f28d8dc8252da96857cc6dcfe038f142cdca5d73e70a7bef3",
+    "size": 3478693,
+    "changelog": "Добавлено: Экран мастера «Где умирают игроки» для анализа сложных волн и карт; Поддержка учёта игрового времени порта Superfighters в профиле игрока; Полный паритет веб-версии Лавки (браузер и iPhone): Консольный режим PS1–PS5, 28 звуков, подковы-достижения, живой талисман, поиск, «Поделиться» и полные настройки. Исправлено: Исправлена опечатка в английской подписи тихих часов (23:00–07:00). Изменено: В каталоге поддержаны все 5 режимов порта Super K.O. Boxing 2 (Аркада, Выносливость, Круг, Вызов, Спарринг).",
+    "updated": "2026-12-16",
     "history": [
+      {
+        "version_name": "5.2.0",
+        "version_code": 36,
+        "date": "2026-12-16",
+        "changelog": "Добавлено: Экран мастера «Где умирают игроки» для анализа сложных волн и карт; Поддержка учёта игрового времени порта Superfighters в профиле игрока; Полный паритет веб-версии Лавки (браузер и iPhone): Консольный режим PS1–PS5, 28 звуков, подковы-достижения, живой талисман, поиск, «Поделиться» и полные настройки. Исправлено: Исправлена опечатка в английской подписи тихих часов (23:00–07:00). Изменено: В каталоге поддержаны все 5 режимов порта Super K.O. Boxing 2 (Аркада, Выносливость, Круг, Вызов, Спарринг).",
+        "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.2.0/levsha-5.2.0.apk",
+        "sha256": "a9890203105d143f28d8dc8252da96857cc6dcfe038f142cdca5d73e70a7bef3",
+        "size": 3478693,
+        "changes": {
+          "added": [
+            "Экран мастера «Где умирают игроки» для анализа сложных волн и карт",
+            "Поддержка учёта игрового времени порта Superfighters в профиле игрока",
+            "Полный паритет веб-версии Лавки (браузер и iPhone): Консольный режим PS1–PS5, 28 звуков, подковы-достижения, живой талисман, поиск, «Поделиться» и полные настройки"
+          ],
+          "fixed": [
+            "Исправлена опечатка в английской подписи тихих часов (23:00–07:00)"
+          ],
+          "changed": [
+            "В каталоге поддержаны все 5 режимов порта Super K.O. Boxing 2 (Аркада, Выносливость, Круг, Вызов, Спарринг)"
+          ]
+        },
+        "changes_en": {
+          "added": [
+            "Master 'Where players die' analytics screen for wave and land difficulty",
+            "Superfighters playtime-only port tracking in Player and Profile screens",
+            "Full Web/iPhone Levsha Shop parity: PS1–PS5 Console OS, 28 SFX, shop horseshoe achievements, living mascot, Search, Share, and full Settings"
+          ],
+          "fixed": [
+            "Fixed English quiet-hours subtitle typo (23:00–07:00)"
+          ],
+          "changed": [
+            "Added all 5 Super K.O. Boxing 2 game modes (Arcade, Endurance, Circuit, Challenge, Sparring) to catalog parsing"
+          ]
+        }
+      },
       {
         "version_name": "5.1.0",
         "version_code": 35,
@@ -3284,7 +3319,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1797444856,
+  "seq": 1797445329,
   "help": [
     {
       "title": "Установка на Android",
