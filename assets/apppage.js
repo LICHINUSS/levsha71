@@ -299,7 +299,24 @@ const AppPage = {
       <div class="btns"><button class="btn small rvSend" type="button">${this.x("rev_send")}</button>
       ${mine ? `<button class="btn small ghost danger rvDel" type="button">${this.x("rev_del")}</button>` : ""}</div></div>`;
     const paint = () => form.querySelectorAll("[data-r]").forEach(b => b.classList.toggle("on", +b.dataset.r <= rating));
-    form.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { rating = +b.dataset.r; paint(); if (typeof Sfx !== "undefined") Sfx.tick(); });
+    form.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
+      rating = +b.dataset.r;
+      paint();
+      if (typeof Sfx !== "undefined") Sfx.starNote(rating);
+      form.querySelectorAll("[data-r]").forEach((el, idx) => {
+        if (idx < rating) {
+          setTimeout(() => {
+            el.classList.remove("shoe-pop");
+            void el.offsetWidth;
+            el.classList.add("shoe-pop");
+          }, idx * 42);
+        }
+      });
+      if (typeof Effects !== "undefined" && Effects.burst) {
+        const r = b.getBoundingClientRect();
+        Effects.burst(r.left + r.width / 2, r.top + r.height / 2, 6 + rating * 2, rating >= 4);
+      }
+    });
     paint();
     form.querySelector(".rvSend").onclick = async (e) => {
       if (!rating) { Lavka.toast(this.x("rev_mine") + " — 1…5"); return; }

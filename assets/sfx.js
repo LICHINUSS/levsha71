@@ -210,38 +210,131 @@ const Sfx = {
     return p;
   },
 
-  play(name, rate = 1) {
+  play(name, rate = 1, vol = 1) {
     if (!Prefs.get().sound) return;
     const ac = this._ac();
-    if (ac && this._buf.has(name)) {
-      try {
-        const s = ac.createBufferSource();
-        s.buffer = this._buf.get(name);
-        if (rate !== 1) s.playbackRate.value = rate;
-        s.connect(ac.destination);
-        s.start(0);
-        return;
-      } catch (e) { /* fallback */ }
-    }
-    this._load(name).then(buf => {
+    const fire = (buf) => {
       if (!buf || !Prefs.get().sound) return;
       try {
-        const s = this._ac().createBufferSource();
+        const s = ac.createBufferSource();
         s.buffer = buf;
-        if (rate !== 1) s.playbackRate.value = rate;
-        s.connect(this._ac().destination);
+        if (rate !== 1) s.playbackRate.value = Math.max(0.5, Math.min(2, rate));
+        if (vol < 0.99 && ac.createGain) {
+          const g = ac.createGain();
+          g.gain.value = Math.max(0.05, Math.min(1.2, vol));
+          s.connect(g);
+          g.connect(ac.destination);
+        } else {
+          s.connect(ac.destination);
+        }
         s.start(0);
       } catch (e) { /* ignore */ }
-    });
+    };
+    if (ac && this._buf.has(name)) {
+      fire(this._buf.get(name));
+      return;
+    }
+    this._load(name).then(fire);
   },
 
-  tick() { this.play("tick"); },
-  pop() { this.play("pop", 0.94 + Math.random() * 0.14); },
-  coin() { this.play("coin"); },
-  anvil() { this.play("anvil", 0.96 + Math.random() * 0.08); },
-  bell() { this.play("bell"); },
-  steam() { this.play("steam"); },
-  whoosh() { this.play("whoosh"); },
+  _jit(base, spread = 0.05) { return base + (Math.random() - 0.5) * 2 * spread; },
+  _lastDown: 0,
+  _lastPop: 0,
+
+  tick() { this.play("tick", this._jit(1, 0.05), 0.45); },
+  pop() { this.play("pop", 0.92 + Math.random() * 0.2, 0.6); },
+  coin() { this.play("coin", this._jit(1, 0.03), 0.8); },
+  anvil() { this.play("anvil", 0.94 + Math.random() * 0.14, 0.9); },
+  bell() { this.play("bell", 1, 0.85); },
+  steam() { this.play("steam", 1, 0.7); },
+  whoosh() { this.play("whoosh", this._jit(1, 0.05), 0.55); },
+
+  // Живая игрушечная звуковая палитра (полная пара с Android Sounds.kt)
+  tapDown() {
+    const now = performance.now();
+    if (now - this._lastDown < 30) return;
+    this._lastDown = now;
+    this.play("tick", this._jit(0.82, 0.05), 0.24);
+    this.buzz("soft");
+  },
+  tapUp(pitch = 1) {
+    const now = performance.now();
+    if (now - this._lastPop < 26) return;
+    this._lastPop = now;
+    this.play("pop", this._jit(1.02 * pitch, 0.06), 0.44);
+    this.buzz("jelly");
+  },
+  buttonClick() {
+    const now = performance.now();
+    if (now - this._lastPop < 26) return;
+    this._lastPop = now;
+    this.play("pop", this._jit(1.06, 0.05), 0.56);
+    this.play("tick", this._jit(1.18, 0.04), 0.22);
+    this.buzz("bounce");
+  },
+  chipTick(step = 0) {
+    const scale = [0.92, 0.99, 1.06, 1.14, 1.22];
+    const r = scale[Math.abs(step) % scale.length];
+    this.play("tick", this._jit(r, 0.03), 0.36);
+    this.play("pop", this._jit(r * 1.04, 0.03), 0.22);
+    this.buzz("tap");
+  },
+  switchOn() {
+    this.play("pop", this._jit(1.22, 0.03), 0.5);
+    this.play("tick", 1.32, 0.2);
+    this.buzz("switchOn");
+  },
+  switchOff() {
+    this.play("pop", this._jit(0.76, 0.03), 0.42);
+    this.buzz("switchOff");
+  },
+  tabHop(idx = 0) {
+    const notes = [0.88, 1.0, 1.13, 1.27];
+    const r = notes[Math.max(0, Math.min(notes.length - 1, idx))];
+    this.play("pop", r, 0.48);
+    this.play("tick", r * 1.1, 0.2);
+    this.buzz("tab");
+  },
+  starNote(stars = 1) {
+    const notes = [0.84, 0.96, 1.08, 1.22, 1.38];
+    const r = notes[Math.max(0, Math.min(notes.length - 1, stars - 1))];
+    this.play("pop", r, 0.46);
+    this.play("coin", r, 0.34 + stars * 0.06);
+    this.buzz(stars >= 5 ? "success" : "star");
+  },
+  cardOpen() {
+    const now = performance.now();
+    if (now - this._lastPop < 28) return;
+    this._lastPop = now;
+    this.play("whoosh", this._jit(1.18, 0.05), 0.32);
+    this.play("pop", this._jit(1.06, 0.04), 0.32);
+    this.buzz("jelly");
+  },
+  backSoft() {
+    this.play("pop", this._jit(0.80, 0.04), 0.34);
+    this.play("whoosh", 0.86, 0.2);
+    this.buzz("soft");
+  },
+  likePop(on = true) {
+    if (on) {
+      this.play("pop", 1.24, 0.54);
+      this.play("coin", 1.14, 0.42);
+      this.buzz("bounce");
+    } else {
+      this.play("pop", 0.78, 0.36);
+      this.buzz("soft");
+    }
+  },
+  secretTap(step = 1) {
+    const r = Math.min(1.65, 0.86 + Math.min(7, step) * 0.1);
+    this.play("tick", r, 0.44);
+    this.play("pop", r * 1.05, 0.32);
+    this.buzz(step >= 7 ? "success" : "star");
+  },
+  lockedShake() {
+    this.play("tick", 0.62, 0.34);
+    this.buzz("switchOff");
+  },
   gameboot() {
     this.bell();
     setTimeout(() => this.coin(), 140);
@@ -282,9 +375,19 @@ const Sfx = {
   buzz(type = "tap") {
     if (!Prefs.get().vibration || !navigator.vibrate) return;
     try {
-      if (type === "hit") navigator.vibrate(35);
-      else if (type === "success") navigator.vibrate([0, 25, 70, 40]);
-      else navigator.vibrate(12);
+      const map = {
+        soft: 7,
+        tap: 11,
+        jelly: 14,
+        tab: 15,
+        star: [10, 16, 12],
+        bounce: [14, 22, 10],
+        switchOn: [10, 16, 16],
+        switchOff: 14,
+        hit: 35,
+        success: [0, 25, 65, 42],
+      };
+      navigator.vibrate(map[type] || 12);
     } catch (e) { /* ignore */ }
   },
 };
@@ -576,6 +679,353 @@ const Effects = {
       }, 2200);
     };
   },
+
+  // ---------- Глобальный живой игрушечный отклик: искры от касаний, отдача, пилюля вкладок и тёплый уют ----------
+  _fxCv: null,
+  _fxCtx: null,
+  _fxParts: [],
+  _fxRings: [],
+  _fxRaf: 0,
+  _fxLast: 0,
+  _toyReady: false,
+
+  _ensureFx() {
+    if (this._fxCv && document.body.contains(this._fxCv)) return this._fxCtx;
+    const cv = document.createElement("canvas");
+    cv.className = "fx-canvas";
+    cv.id = "toy-fx-canvas";
+    const resize = () => {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.floor(innerWidth * dpr);
+      cv.height = Math.floor(innerHeight * dpr);
+      cv.style.width = innerWidth + "px";
+      cv.style.height = innerHeight + "px";
+      if (this._fxCtx) this._fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    document.body.appendChild(cv);
+    this._fxCv = cv;
+    this._fxCtx = cv.getContext("2d");
+    resize();
+    addEventListener("resize", resize);
+    return this._fxCtx;
+  },
+
+  _runFx() {
+    if (this._fxRaf) return;
+    this._fxLast = performance.now();
+    const step = (now) => {
+      const dt = Math.min(0.05, (now - this._fxLast) / 1000);
+      this._fxLast = now;
+      const ctx = this._fxCtx;
+      if (!ctx) { this._fxRaf = 0; return; }
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (let i = this._fxRings.length - 1; i >= 0; i--) {
+        const r = this._fxRings[i];
+        r.life -= dt;
+        if (r.life <= 0) { this._fxRings.splice(i, 1); continue; }
+        const p = 1 - r.life / r.max;
+        const e = 1 - (1 - p) * (1 - p);
+        ctx.save();
+        ctx.globalAlpha = (1 - p) * 0.36;
+        ctx.strokeStyle = r.color;
+        ctx.lineWidth = 2.4 * (1 - p) + 0.8;
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 7 + e * r.rad, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+      for (let i = this._fxParts.length - 1; i >= 0; i--) {
+        const p = this._fxParts[i];
+        p.life -= dt;
+        if (p.life <= 0) { this._fxParts.splice(i, 1); continue; }
+        p.vx *= Math.max(0.5, 1 - dt * 1.8);
+        p.vy += 310 * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.rot += p.vr * dt;
+        const ratio = p.life / p.max;
+        const sz = p.sz * (0.45 + 0.55 * ratio);
+        ctx.save();
+        ctx.globalAlpha = Math.min(0.9, ratio * 1.4);
+        ctx.fillStyle = p.color;
+        if (p.pix) {
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillRect(-sz / 2, -sz / 2, sz, sz);
+        } else {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, sz * 0.55, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+      if (this._fxParts.length || this._fxRings.length) {
+        this._fxRaf = requestAnimationFrame(step);
+      } else {
+        this._fxRaf = 0;
+      }
+    };
+    this._fxRaf = requestAnimationFrame(step);
+  },
+
+  burst(x, y, count = 10, celeb = true) {
+    if (this.reduced() || document.querySelector(".console-root")) return;
+    if (!this._ensureFx()) return;
+    const cols = celeb
+      ? ["#F2B531", "#FFE28A", "#E0503A", "#FFF4DC"]
+      : ["#F2B531", "#FFE28A", "#FFC56B", "#FFF4DC"];
+    if (this._fxRings.length < 10) {
+      this._fxRings.push({ x, y, life: celeb ? 0.42 : 0.32, max: celeb ? 0.42 : 0.32, rad: celeb ? 54 : 34, color: "#F2B531" });
+    }
+    const spdBase = celeb ? 210 : 120;
+    for (let i = 0; i < count; i++) {
+      if (this._fxParts.length >= 60) this._fxParts.shift();
+      const ang = (i / Math.max(1, count)) * Math.PI * 2 + (Math.random() - 0.5) * 0.85;
+      const spd = spdBase * (0.45 + Math.random() * 0.85);
+      const max = (celeb ? 0.54 : 0.38) + Math.random() * 0.22;
+      this._fxParts.push({
+        x: x + (Math.random() - 0.5) * 6,
+        y: y + (Math.random() - 0.5) * 6,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - (celeb ? 85 : 46),
+        sz: (celeb ? 5.5 : 4) + Math.random() * 3.5,
+        life: max, max,
+        color: cols[Math.floor(Math.random() * cols.length)],
+        rot: Math.random() * 6.28,
+        vr: (Math.random() - 0.5) * 6,
+        pix: Math.random() > 0.45,
+      });
+    }
+    this._runFx();
+  },
+
+  cozyAura(container) {
+    if (!container || this.reduced() || container.querySelector(".cozy-cv")) return;
+    const cv = document.createElement("canvas");
+    cv.className = "cozy-cv";
+    container.appendChild(cv);
+    const resize = () => { cv.width = container.clientWidth || 360; cv.height = container.clientHeight || 196; };
+    resize();
+    const ctx = cv.getContext("2d");
+    const motes = Array.from({ length: 13 }, () => ({
+      x: Math.random(), y: Math.random(),
+      spd: 0.28 + Math.random() * 0.45,
+      r: 1.6 + Math.random() * 2.4,
+      ph: Math.random() * 6.28,
+    }));
+    const t0 = performance.now();
+    let raf = 0;
+    const loop = (now) => {
+      if (!document.body.contains(cv) || this.reduced()) { cancelAnimationFrame(raf); return; }
+      const sec = (now - t0) / 1000;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      for (const m of motes) {
+        const p = (sec * 0.10 * m.spd + m.y) % 1;
+        const x = cv.width * (0.06 + 0.88 * m.x) + Math.sin(sec * 0.85 + m.ph) * 14;
+        const y = cv.height * (1.02 - p * 1.08);
+        const a = Math.sin(p * Math.PI) * (0.55 + 0.45 * Math.sin(sec * 2.2 + m.ph)) * 0.55;
+        ctx.fillStyle = "rgba(255, 226, 138, " + (a * 0.35).toFixed(3) + ")";
+        ctx.beginPath(); ctx.arc(x, y, m.r * 2.1, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(255, 236, 175, " + a.toFixed(3) + ")";
+        ctx.beginPath(); ctx.arc(x, y, m.r, 0, Math.PI * 2); ctx.fill();
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+  },
+
+  syncTabPill() {
+    const bar = document.querySelector(".tabbar");
+    if (!bar) return;
+    let pill = bar.querySelector(".tab-jelly-pill");
+    if (!pill) {
+      pill = document.createElement("span");
+      pill.className = "tab-jelly-pill";
+      pill.setAttribute("aria-hidden", "true");
+      bar.prepend(pill);
+    }
+    const cur = bar.querySelector('a[aria-current]');
+    if (!cur) return;
+    const br = bar.getBoundingClientRect();
+    const cr = cur.getBoundingClientRect();
+    const targetX = cr.left - br.left + (cr.width - 54) / 2;
+    const prevX = parseFloat(pill.dataset.x || String(targetX));
+    const travel = Math.abs(targetX - prevX);
+    pill.dataset.x = String(targetX);
+    pill.style.setProperty("--px", targetX.toFixed(1) + "px");
+    if (travel > 4 && !this.reduced()) {
+      pill.classList.remove("stretch");
+      void pill.offsetWidth;
+      pill.classList.add("stretch");
+    }
+  },
+
+  initToyFeel() {
+    if (this._toyReady) return;
+    this._toyReady = true;
+
+    const SEL = ".btn, .chip, .rpill, .iconbtn, .glass-btn, .tabbar a, .row.link, .row.card-row, .card, .shelf-card, .app-card, .like, .vote, .ach-card, .pill-btn, .console-pill, .prof-circle, .tappable, details summary, .ver-tap";
+    let downEl = null;
+    let lastTrailX = 0, lastTrailY = 0;
+
+    document.addEventListener("pointerdown", (e) => {
+      if (e.button && e.button !== 0) return;
+      if (document.querySelector(".console-root")) return;
+      lastTrailX = e.clientX; lastTrailY = e.clientY;
+      this.burst(e.clientX, e.clientY, 5, false);
+
+      const el = e.target && e.target.closest ? e.target.closest(SEL) : null;
+      downEl = el;
+      if (el) {
+        const r = el.getBoundingClientRect();
+        if (r.width > 0) {
+          const bias = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+          el.style.setProperty("--tilt", (bias * 1.8).toFixed(2) + "deg");
+        }
+        if (!el.closest(".rate") && !el.classList.contains("mascot-live") && !el.classList.contains("ver-tap")) {
+          Sfx.tapDown();
+        }
+      }
+    }, { passive: true });
+
+    document.addEventListener("pointermove", (e) => {
+      if (!e.buttons || this.reduced() || document.querySelector(".console-root")) return;
+      const dist = Math.hypot(e.clientX - lastTrailX, e.clientY - lastTrailY);
+      if (dist > 56) {
+        lastTrailX = e.clientX; lastTrailY = e.clientY;
+        if (!this._ensureFx()) return;
+        if (this._fxParts.length < 44) {
+          this._fxParts.push({
+            x: e.clientX, y: e.clientY,
+            vx: (Math.random() - 0.5) * 40, vy: -35 - Math.random() * 25,
+            sz: 3.5 + Math.random() * 2.5, life: 0.36, max: 0.36,
+            color: "#FFE28A", rot: 0, vr: 3, pix: false,
+          });
+          this._runFx();
+        }
+      }
+    }, { passive: true });
+
+    const rebound = (el) => {
+      if (!el || this.reduced()) return;
+      el.classList.remove("toy-rebound");
+      void el.offsetWidth;
+      el.classList.add("toy-rebound");
+      clearTimeout(el._toyT);
+      el._toyT = setTimeout(() => el.classList.remove("toy-rebound"), 460);
+    };
+
+    document.addEventListener("pointerup", () => {
+      if (downEl) { rebound(downEl); downEl = null; }
+    }, { passive: true });
+    document.addEventListener("pointercancel", () => { downEl = null; }, { passive: true });
+
+    // Автоматические живые звуки и эффекты для каждого типа элемента управления
+    document.addEventListener("click", (e) => {
+      if (document.querySelector(".console-root")) return;
+      const t = e.target;
+      if (!t || !t.closest) return;
+
+      const stamp = t.closest("footer img, .detail-head .icon, .app-head .icon");
+      if (stamp) {
+        rebound(stamp);
+        Sfx.coin();
+        Sfx.buzz("bounce");
+        const r = stamp.getBoundingClientRect();
+        this.burst(r.left + r.width / 2, r.top + r.height / 2, 14, true);
+        return;
+      }
+
+      const ach = t.closest(".ach-card");
+      if (ach) {
+        const r = ach.getBoundingClientRect();
+        if (ach.classList.contains("on")) {
+          rebound(ach);
+          Sfx.coin();
+          Sfx.buzz("bounce");
+          this.burst(r.left + r.width / 2, r.top + r.height * 0.35, 14, true);
+        } else {
+          ach.classList.remove("toy-shake");
+          void ach.offsetWidth;
+          ach.classList.add("toy-shake");
+          Sfx.lockedShake();
+        }
+        return;
+      }
+
+      const tab = t.closest(".tabbar a");
+      if (tab) {
+        const tabs = [...document.querySelectorAll(".tabbar a")];
+        Sfx.tabHop(tabs.indexOf(tab));
+        const r = tab.getBoundingClientRect();
+        this.burst(r.left + r.width / 2, r.top + 18, 9, true);
+        setTimeout(() => this.syncTabPill(), 20);
+        return;
+      }
+
+      if (t.closest(".rate button, .mascot-live, .ver-tap")) return;
+
+      const btn = t.closest(".btn");
+      if (btn && !btn.disabled) {
+        Sfx.buttonClick();
+        const r = btn.getBoundingClientRect();
+        this.burst(e.clientX || (r.left + r.width / 2), e.clientY || (r.top + r.height / 2), btn.classList.contains("ghost") ? 6 : 12, !btn.classList.contains("ghost"));
+        return;
+      }
+
+      const like = t.closest(".like, .vote");
+      if (like) {
+        const willBeOn = !like.classList.contains("on");
+        Sfx.likePop(willBeOn);
+        if (willBeOn) {
+          const r = like.getBoundingClientRect();
+          this.burst(r.left + r.width / 2, r.top + r.height / 2, 12, true);
+        }
+        return;
+      }
+
+      if (t.closest(".iconbtn, .glass-btn")) {
+        const back = t.closest(".iconbtn, .glass-btn").getAttribute("aria-label") || "";
+        if (/назад|back|закрыть|close/i.test(back)) Sfx.backSoft();
+        else Sfx.chipTick(1);
+        return;
+      }
+
+      if (t.closest(".chip, .rpill, .pill-btn, .console-pill, .prof-circle, details summary")) {
+        Sfx.chipTick(Math.floor(Math.random() * 5));
+        return;
+      }
+
+      if (t.closest(".card, .shelf-card, .app-card, .row.link, .row.card-row")) {
+        Sfx.cardOpen();
+      }
+    }, true);
+
+    // Пружинистые переключатели .switch
+    document.addEventListener("change", (e) => {
+      const inp = e.target;
+      if (inp && inp.type === "checkbox" && inp.closest(".switch")) {
+        if (inp.checked) Sfx.switchOn(); else Sfx.switchOff();
+        const sw = inp.closest(".switch").querySelector("i");
+        if (sw) {
+          const r = sw.getBoundingClientRect();
+          this.burst(r.left + r.width / 2, r.top + r.height / 2, inp.checked ? 10 : 4, inp.checked);
+        }
+      }
+    });
+
+    // Подхватываем .home-banner / .hero / .detail-hero для тёплой ауры
+    const scanAura = () => {
+      document.querySelectorAll(".home-banner, .hero, .detail-hero").forEach(el => this.cozyAura(el));
+      this.syncTabPill();
+    };
+    scanAura();
+    addEventListener("resize", () => this.syncTabPill());
+    addEventListener("hashchange", () => setTimeout(() => this.syncTabPill(), 30));
+  },
 };
 
-document.addEventListener("DOMContentLoaded", () => Prefs.apply());
+document.addEventListener("DOMContentLoaded", () => {
+  Prefs.apply();
+  Effects.initToyFeel();
+});

@@ -415,6 +415,7 @@ const App = {
     const [view, arg] = h.split("/");
     const tab = { home: "home", catalog: "catalog", app: "catalog", search: "catalog", feed: "feed", post: "feed" }[view] || (view === "home" ? "home" : "me");
     for (const b of document.querySelectorAll(".tabbar a")) b.toggleAttribute("aria-current", b.dataset.tab === tab);
+    if (typeof Effects !== "undefined" && Effects.syncTabPill) requestAnimationFrame(() => Effects.syncTabPill());
     const main = $("app");
     main.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel short"></div>';
     window.scrollTo(0, 0);
@@ -428,7 +429,16 @@ const App = {
     const extra = this.extraViews && this.extraViews[view];
     (extra ? extra(arg) : (views[view] || views.home)()).catch(e => { main.innerHTML = `<p class="empty">${esc(e.message)}</p>`; });
   },
-  page(html) { $("app").innerHTML = html; },
+  page(html) {
+    const el = $("app");
+    el.innerHTML = html;
+    el.classList.remove("view-enter");
+    void el.offsetWidth;
+    el.classList.add("view-enter");
+    if (typeof Effects !== "undefined" && Effects.cozyAura) {
+      el.querySelectorAll(".home-banner, .detail-hero").forEach(h => Effects.cozyAura(h));
+    }
+  },
   head(title, back) {
     return `<div class="vhead">${back ? `<a class="iconbtn" href="${back}" aria-label="${w("back")}">‹</a>` : ""}<h1>${esc(title)}</h1></div>`;
   },
@@ -1773,7 +1783,7 @@ const App = {
   async about() {
     const cat = this.cat || await Lavka.loadCatalog(); this.cat = cat;
     const h = cat && cat.store && cat.store.history && cat.store.history[0];
-    const ver = (cat && cat.store && cat.store.version_name) || (h && h.version_name) || "5.2.0";
+    const ver = (cat && cat.store && cat.store.version_name) || (h && h.version_name) || "5.3.0";
     this.page(this.head(w("about_t"), "#me") + `<div class="panel center"><img class="px" src="assets/stamp_256.png" alt="" width="96">
         <h2>${esc(Lavka.t("brand"))}</h2>
         <button type="button" class="ver-tap" id="aboutVer">v${esc(ver)}</button>
@@ -1783,9 +1793,13 @@ const App = {
       ${h ? `<h2 class="sec">${w("whatsnew")} · v${esc(h.version_name)}</h2><div class="panel">${AppPage.changes(h)}</div>` : ""}
       <div class="btns"><a class="btn" href="#roadmap">${w("road_t")}</a><a class="btn ghost" href="#ideas">${w("ideas_t")}</a></div>`);
     let taps = 0;
-    $("aboutVer").onclick = () => {
+    $("aboutVer").onclick = (ev) => {
       taps++;
-      if (typeof Sfx !== "undefined") Sfx.tick();
+      if (typeof Sfx !== "undefined") Sfx.secretTap(taps);
+      if (typeof Effects !== "undefined" && Effects.burst) {
+        const r = ev.currentTarget.getBoundingClientRect();
+        Effects.burst(r.left + r.width / 2, r.top + r.height / 2, taps >= 7 ? 20 : 6, taps >= 5);
+      }
       if (taps >= 3 && taps < 7) this.toast(w("secret_clue"));
       if (taps >= 7) {
         taps = 0;
