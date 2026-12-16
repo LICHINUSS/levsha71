@@ -393,24 +393,22 @@ table.cmp td.win { font-weight: 900; color: var(--green); }
   font: 800 13px Nunito, sans-serif; cursor: pointer; }
 .fx-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 98; }
 
-.forge-intro { position: fixed; inset: 0; z-index: 99; background: radial-gradient(circle at center, var(--choco), var(--choco-deep));
-  display: grid; place-items: center; color: #fff; transition: opacity .3s, transform .3s; }
-.forge-intro.out { opacity: 0; transform: scale(1.04); pointer-events: none; }
-.forge-glow { position: absolute; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(242,181,49,.28), transparent 70%); }
-.forge-stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.forge-mascot-wrap { position: relative; animation: forgeDrop .55s cubic-bezier(.34,1.56,.64,1); }
-.forge-mascot { width: 120px; height: 120px; object-fit: contain; }
-.forge-flea { position: absolute; width: 30px; right: 2px; top: 8px; }
-.forge-stamp-wrap { position: relative; width: 96px; height: 96px; display: grid; place-items: center; opacity: 0; transform: scale(1.7); transition: opacity .15s, transform .22s cubic-bezier(.2,1.6,.4,1); }
-.forge-intro.slam .forge-stamp-wrap { opacity: 1; transform: scale(1); }
-.forge-stamp { width: 84px; height: 84px; }
-.forge-ring { position: absolute; inset: -16px; border-radius: 50%; border: 3px solid var(--gold); opacity: 0; transform: scale(.4); }
-.forge-intro.slam .forge-ring { animation: ringOut .6s ease-out; }
-.forge-pill { background: rgba(255,255,255,.1); border: 1px solid rgba(242,181,49,.4); border-radius: 99px;
-  padding: 6px 16px; font: 900 13px Nunito, sans-serif; letter-spacing: 1px; color: var(--gold); }
-.forge-skip { position: absolute; bottom: 26px; border: 0; background: none; color: rgba(255,255,255,.65); font: 700 14px Nunito, sans-serif; cursor: pointer; }
-@keyframes forgeDrop { from { transform: translateY(-40px) scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes ringOut { 0% { opacity: .9; transform: scale(.4); } 100% { opacity: 0; transform: scale(2.2); } }
+.forge-intro { position: fixed; inset: 0; z-index: 99; background: #000; overflow: hidden;
+  display: grid; place-items: center; color: #fff; transition: opacity .26s ease, transform .26s ease; }
+.forge-intro.out { opacity: 0 !important; transform: scale(1.04) !important; pointer-events: none; }
+.forge-cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.forge-stage { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 0 20px; }
+.forge-hero-wrap { position: relative; width: 176px; height: 176px; display: grid; place-items: center; margin-bottom: 6px; }
+.forge-mascot-wrap { position: relative; opacity: 0; will-change: transform, opacity; }
+.forge-mascot { width: 164px; height: 164px; object-fit: contain; display: block; }
+.forge-flea { position: absolute; width: 34px; right: 2px; top: 10px; }
+.forge-stamp { position: absolute; right: -4px; bottom: -4px; width: 64px; height: 64px; opacity: 0; will-change: transform, opacity; }
+.forge-title { margin: 4px 0 0; font: 900 clamp(28px, 6vw, 38px)/1.12 Nunito, sans-serif; color: var(--gold); opacity: 0; will-change: transform, opacity; }
+.forge-sub { margin: 0 0 10px; font: 700 14px/1.35 Nunito, sans-serif; color: rgba(255,244,225,.88); opacity: 0; will-change: transform, opacity; }
+.forge-pill { background: rgba(242,181,49,.22); border: 1px solid rgba(242,181,49,.55); border-radius: 99px; opacity: 0;
+  padding: 5px 15px; font: 900 11px Nunito, sans-serif; letter-spacing: 1.5px; color: var(--gold); will-change: transform, opacity; }
+.forge-skip { position: absolute; z-index: 3; bottom: 26px; border: 0; background: none; color: rgba(255,245,230,.85);
+  font: 700 13px Nunito, sans-serif; cursor: pointer; opacity: 0; }
 
 .onb-dots { display: flex; justify-content: center; gap: 8px; margin: 14px 0; }
 .onb-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--border); transition: width .34s cubic-bezier(.34, 1.56, .64, 1), background .22s; }

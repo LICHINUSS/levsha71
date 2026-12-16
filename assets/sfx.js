@@ -341,6 +341,22 @@ const Sfx = {
     this.play("tick", 0.62, 0.34);
     this.buzz("switchOff");
   },
+  introGather() {
+    this.play("whoosh", 0.72, 0.34);
+    this.play("steam", 0.84, 0.22);
+    this.buzz("soft");
+  },
+  introSingularity() {
+    this.play("whoosh", 1.12, 0.52);
+    this.play("tick", 1.48, 0.18);
+    this.buzz("consoleLaunch");
+  },
+  introSupernova() {
+    this.play("anvil", 0.96, 0.78);
+    this.play("bell", 1.04, 0.72);
+    this.play("coin", 1.14, 0.44);
+    this.buzz("hit");
+  },
   panFor(index, count) {
     if (!count || count <= 1) return 0;
     const t = Math.max(0, Math.min(1, index / (count - 1)));
@@ -613,50 +629,359 @@ const Effects = {
     raf = requestAnimationFrame(loop);
   },
 
-  forgeIntro(onDone) {
+  forgeIntro(onDone, force = false) {
     if (this.reduced() || Prefs.get().consoleMode) { onDone && onDone(); return; }
-    try {
-      if (sessionStorage.getItem("levsha_intro_seen")) { onDone && onDone(); return; }
-      sessionStorage.setItem("levsha_intro_seen", "1");
-    } catch (e) {}
+    if (!force) {
+      try {
+        if (sessionStorage.getItem("levsha_intro_seen")) { onDone && onDone(); return; }
+        sessionStorage.setItem("levsha_intro_seen", "1");
+      } catch (e) {}
+    }
 
     const ov = document.createElement("div");
     ov.className = "forge-intro";
     const en = typeof Lavka !== "undefined" && Lavka.lang === "en";
-    ov.innerHTML = `<div class="forge-glow"></div>
+    ov.innerHTML = `<canvas class="forge-cv"></canvas>
       <div class="forge-stage">
-        <div class="forge-mascot-wrap">
-          <img class="px forge-mascot" src="assets/mascot_wave1.png" alt="">
-          <img class="px forge-flea" src="assets/flea.png" alt="">
-        </div>
-        <div class="forge-stamp-wrap">
-          <div class="forge-ring"></div>
+        <div class="forge-hero-wrap">
+          <div class="forge-mascot-wrap">
+            <img class="px forge-mascot" src="assets/mascot_wave1.png" alt="">
+            <img class="px forge-flea" src="assets/flea.png" alt="">
+          </div>
           <img class="px forge-stamp" src="assets/stamp_256.png" alt="71">
         </div>
+        <h1 class="forge-title">${en ? "Levsha's Shop" : "Лавка Левши"}</h1>
+        <p class="forge-sub">${en ? "games and apps from the workshop" : "игры и приложения мастерской"}</p>
         <div class="forge-pill">${en ? "WORKSHOP · LEVSHA 71" : "МАСТЕРСКАЯ · ЛЕВША 71"}</div>
       </div>
       <button class="forge-skip" type="button">${en ? "Tap to skip" : "Нажмите, чтобы пропустить"}</button>`;
     document.body.appendChild(ov);
 
-    let done = false;
+    const cv = ov.querySelector(".forge-cv");
+    const ctx = cv.getContext("2d");
+    const mascotWrap = ov.querySelector(".forge-mascot-wrap");
+    const stampEl = ov.querySelector(".forge-stamp");
+    const titleEl = ov.querySelector(".forge-title");
+    const subEl = ov.querySelector(".forge-sub");
+    const pillEl = ov.querySelector(".forge-pill");
+    const skipEl = ov.querySelector(".forge-skip");
+
+    let W = innerWidth, H = innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+    const resize = () => {
+      W = innerWidth; H = innerHeight; dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr);
+      cv.style.width = W + "px"; cv.style.height = H + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    addEventListener("resize", resize);
+
+    const smoothstep = (e0, e1, x) => {
+      const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+      return t * t * (3 - 2 * t);
+    };
+    const easeOut = (x) => {
+      const t = Math.max(0, Math.min(1, x));
+      return 1 - (1 - t) * (1 - t) * (1 - t);
+    };
+    const pal = [[255, 233, 163], [242, 181, 49], [255, 123, 71], [255, 248, 232]];
+    const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
+
+    const fireflies = Array.from({ length: 48 }, (_, i) => ({
+      ang: (i / 48) * Math.PI * 2 + (Math.random() - 0.5) * 0.25,
+      r0: 0.72 + Math.random() * 0.42,
+      dir: i % 2 === 0 ? 1 : -1,
+      spin: 1.9 + Math.random() * 2.1,
+      delay: Math.random() * 0.48,
+      orbit: 0.13 + Math.random() * 0.16,
+      cfreq: 4.2 + Math.random() * 4.6,
+      cph: Math.random() * 6.28,
+      sz: 2.0 + Math.random() * 2.5,
+      ci: i % 4,
+    }));
+    const embers = Array.from({ length: 72 }, (_, i) => {
+      const depth = 0.35 + Math.random() * 0.65;
+      return {
+        bx: Math.random(),
+        sy: -0.35 + Math.random() * 1.15,
+        spd: (0.13 + Math.random() * 0.16) * (0.65 + 0.55 * depth),
+        swayA: 10 + Math.random() * 20,
+        swayF: 1.1 + Math.random() * 1.3,
+        ph: Math.random() * 6.28,
+        sz: (1.5 + Math.random() * 2.2) * (0.65 + 0.55 * depth),
+        depth,
+        ci: i % 4,
+      };
+    });
+
+    const ffPos = (f, tSec, cx, cy, minDim) => {
+      const local = Math.max(0, Math.min(1, (tSec - f.delay) / (2.22 - f.delay)));
+      let rNorm;
+      if (local < 0.52) {
+        const u = easeOut(local / 0.52);
+        rNorm = f.r0 * (1 - u) + f.orbit * u;
+      } else if (local < 0.80) {
+        const u = (local - 0.52) / 0.28;
+        const struggle = Math.sin(tSec * f.cfreq + f.cph) * 0.065 * (1 - u * 0.4);
+        rNorm = Math.max(0.05, f.orbit * (1 - u * 0.22) + struggle);
+      } else {
+        const u = (local - 0.80) / 0.20;
+        rNorm = f.orbit * 0.78 * Math.pow(1 - u, 2.3);
+      }
+      const sp = f.dir * (local * f.spin + (local > 0.52 ? Math.pow(local - 0.52, 2) * 8.5 : 0));
+      const a = f.ang + sp;
+      const rad = rNorm * minDim;
+      return {
+        x: cx + Math.cos(a) * rad,
+        y: cy + Math.sin(a) * rad,
+        al: smoothstep(0, 0.14, local) * (1 - smoothstep(0.92, 1, local)),
+      };
+    };
+
+    let done = false, raf = 0, firedG = false, firedS = false, firedF = false;
+    const t0 = performance.now();
     const finish = () => {
       if (done) return;
       done = true;
+      cancelAnimationFrame(raf);
+      removeEventListener("resize", resize);
+      removeEventListener("keydown", onKey);
       ov.classList.add("out");
-      setTimeout(() => { ov.remove(); onDone && onDone(); }, 300);
+      setTimeout(() => { ov.remove(); onDone && onDone(); }, 260);
     };
-    ov.onclick = finish;
     const onKey = (e) => { if (e.key === "Escape" || e.key === "Enter" || e.key === " ") finish(); };
-    addEventListener("keydown", onKey, { once: true });
+    ov.onclick = finish;
+    addEventListener("keydown", onKey);
 
-    setTimeout(() => {
+    const frame = (now) => {
       if (done) return;
-      ov.classList.add("slam");
-      Sfx.anvil();
-      Sfx.buzz("hit");
-      Effects.sparks(innerWidth / 2, innerHeight / 2 + 20, 32);
-    }, 620);
-    setTimeout(finish, 2100);
+      const sec = (now - t0) / 1000;
+      if (!firedG && sec >= 0.14) { firedG = true; Sfx.introGather(); }
+      if (!firedS && sec >= 1.38) { firedS = true; Sfx.introSingularity(); }
+      if (!firedF && sec >= 2.24) { firedF = true; Sfx.introSupernova(); }
+      if (sec >= 4.78) { finish(); return; }
+
+      const cx = W / 2, cy = H * 0.45;
+      const minDim = Math.max(1, Math.min(W, H));
+      const maxDim = Math.max(1, Math.max(W, H));
+      const warm = smoothstep(2.22, 3.05, sec);
+
+      // Фон: от глубокой тьмы к тёплому горну мастерской
+      const bg = ctx.createRadialGradient(cx, cy, 10, cx, cy, maxDim * 0.72);
+      const r0 = Math.round(10 + 48 * warm), g0 = Math.round(6 + 21 * warm), b0 = Math.round(11 + 1 * warm);
+      const r1 = Math.round(5 + 24 * warm), g1 = Math.round(3 + 10 * warm), b1 = Math.round(7 - 1 * warm);
+      bg.addColorStop(0, `rgb(${r0},${g0},${b0})`);
+      bg.addColorStop(0.55, `rgb(${r1},${g1},${b1})`);
+      bg.addColorStop(1, "rgb(4,2,4)");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Акт 1 & 2: светлячки, борьба потоков и чёрная дыра
+      if (sec < 2.34) {
+        const holeGrow = smoothstep(0.85, 1.82, sec);
+        const pre = smoothstep(1.94, 2.25, sec);
+        const fadeOut = 1 - smoothstep(2.22, 2.32, sec);
+        const hE = holeGrow * fadeOut;
+
+        if (hE > 0.005) {
+          const nebR = Math.max(1, minDim * (0.44 - pre * 0.18));
+          const ng = ctx.createRadialGradient(cx, cy, 2, cx, cy, nebR);
+          ng.addColorStop(0, rgba([255, 184, 77], (0.28 + pre * 0.22) * hE));
+          ng.addColorStop(0.5, rgba([217, 74, 43], 0.14 * hE));
+          ng.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = ng;
+          ctx.beginPath(); ctx.arc(cx, cy, nebR, 0, Math.PI * 2); ctx.fill();
+
+          const boost = 1 + pre * 2.4;
+          ctx.lineCap = "round";
+          for (let k = 0; k < 14; k++) {
+            const ba = (k / 14) * Math.PI * 2 + sec * 0.95 * boost;
+            const outR = minDim * (0.58 - pre * 0.22 + 0.08 * Math.sin(sec * 2.1 + k));
+            const inR = minDim * (0.045 * (1 - pre * 0.72));
+            const ca = ba + 0.65 + pre * 0.55;
+            const cr = (outR + inR) * 0.44;
+            ctx.strokeStyle = rgba(k % 3 === 0 ? [255, 122, 69] : [255, 223, 142], (0.14 + pre * 0.18) * hE);
+            ctx.lineWidth = 1.6 + pre * 1.4;
+            ctx.beginPath();
+            ctx.moveTo(cx + Math.cos(ba) * outR, cy + Math.sin(ba) * outR);
+            ctx.quadraticCurveTo(cx + Math.cos(ca) * cr, cy + Math.sin(ca) * cr, cx + Math.cos(ba + 1.25) * inR, cy + Math.sin(ba + 1.25) * inR);
+            ctx.stroke();
+          }
+        }
+
+        ctx.lineCap = "round";
+        for (const f of fireflies) {
+          if (sec < f.delay) continue;
+          const head = ffPos(f, sec, cx, cy, minDim);
+          if (head.al <= 0.01) continue;
+          const col = pal[f.ci];
+          let px = head.x, py = head.y;
+          for (let s = 1; s <= 10; s++) {
+            const pt = ffPos(f, Math.max(f.delay, sec - s * 0.014), cx, cy, minDim);
+            const k = Math.pow(1 - s / 11, 1.4);
+            ctx.strokeStyle = rgba(col, head.al * k * 0.50);
+            ctx.lineWidth = Math.max(0.8, f.sz * 1.45 * k);
+            ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(pt.x, pt.y); ctx.stroke();
+            px = pt.x; py = pt.y;
+          }
+          const hR = Math.max(2, f.sz * 4.4);
+          const og = ctx.createRadialGradient(head.x, head.y, 0.5, head.x, head.y, hR);
+          og.addColorStop(0, rgba([255, 255, 255], head.al * 0.92));
+          og.addColorStop(0.28, rgba(col, head.al * 0.62));
+          og.addColorStop(0.62, rgba(col, head.al * 0.16));
+          og.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = og;
+          ctx.beginPath(); ctx.arc(head.x, head.y, hR, 0, Math.PI * 2); ctx.fill();
+        }
+
+        if (hE > 0.01) {
+          const pulse = 1 + Math.sin(sec * 9.5) * 0.045 * (1 - pre);
+          const baseR = minDim * (0.088 * holeGrow * pulse * (1 - pre * 0.82));
+          const haloR = Math.max(1, baseR * 2.5 + 18);
+          const hg = ctx.createRadialGradient(cx, cy, Math.max(1, baseR * 0.7), cx, cy, haloR);
+          hg.addColorStop(0, rgba([255, 244, 209], (0.78 + pre * 0.22) * hE));
+          hg.addColorStop(0.42, rgba([242, 181, 49], 0.55 * hE));
+          hg.addColorStop(0.75, rgba([224, 80, 58], 0.24 * hE));
+          hg.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = hg;
+          ctx.beginPath(); ctx.arc(cx, cy, haloR, 0, Math.PI * 2); ctx.fill();
+
+          const ringR = Math.max(4, baseR * 1.24);
+          for (let a = 0; a < 3; a++) {
+            const sa = sec * (2.9 + a * 0.95) * (a % 2 === 0 ? 1 : -1);
+            ctx.strokeStyle = rgba(a === 0 ? [255, 241, 194] : [242, 181, 49], 0.72 * hE);
+            ctx.lineWidth = 3 - a * 0.6;
+            ctx.beginPath(); ctx.arc(cx, cy, ringR, sa, sa + (2.0 - a * 0.3)); ctx.stroke();
+          }
+          if (baseR > 2) {
+            ctx.fillStyle = `rgba(2,1,4,${fadeOut.toFixed(3)})`;
+            ctx.beginPath(); ctx.arc(cx, cy, baseR, 0, Math.PI * 2); ctx.fill();
+          }
+          const ig = smoothstep(2.08, 2.24, sec);
+          if (ig > 0.01) {
+            const igR = Math.max(1, minDim * 0.075 * ig + 6);
+            const igg = ctx.createRadialGradient(cx, cy, 1, cx, cy, igR);
+            igg.addColorStop(0, "#fff");
+            igg.addColorStop(0.5, rgba([255, 229, 153], 0.8));
+            igg.addColorStop(1, "rgba(0,0,0,0)");
+            ctx.fillStyle = igg;
+            ctx.beginPath(); ctx.arc(cx, cy, igR, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      }
+
+      // Акт 3: эпичная мягкая золотая вспышка, растушёванные лучи и волны
+      if (sec >= 2.22) {
+        const flashT = Math.min(1, (sec - 2.22) / 1.18);
+        const rayT = Math.min(1, (sec - 2.22) / 1.85);
+        if (rayT < 1) {
+          const rA = smoothstep(0, 0.14, rayT) * (1 - smoothstep(0.26, 1, rayT)) * 0.26;
+          const rLen = maxDim * (0.42 + 0.52 * easeOut(rayT));
+          ctx.lineCap = "round";
+          for (let k = 0; k < 10; k++) {
+            const a = (k / 10) * Math.PI * 2 + sec * 0.12;
+            const ex = cx + Math.cos(a) * rLen, ey = cy + Math.sin(a) * rLen;
+            const lg = ctx.createLinearGradient(cx, cy, ex, ey);
+            lg.addColorStop(0, rgba([255, 244, 204], rA));
+            lg.addColorStop(0.45, rgba([242, 181, 49], rA * 0.35));
+            lg.addColorStop(1, "rgba(0,0,0,0)");
+            ctx.strokeStyle = lg;
+            ctx.lineWidth = 34;
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(ex, ey); ctx.stroke();
+            ctx.lineWidth = 14;
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(ex, ey); ctx.stroke();
+          }
+        }
+        if (flashT < 1) {
+          for (let w = 0; w < 2; w++) {
+            const wt = Math.max(0, Math.min(1, (sec - 2.24 - w * 0.18) / 0.96));
+            if (wt > 0.001 && wt < 1) {
+              const wr = Math.max(2, minDim * (0.14 + easeOut(wt) * 0.92));
+              const wa = Math.pow(1 - wt, 1.7) * (w === 0 ? 0.42 : 0.22);
+              const wg = ctx.createRadialGradient(cx, cy, wr * 0.72, cx, cy, wr);
+              wg.addColorStop(0, "rgba(0,0,0,0)");
+              wg.addColorStop(0.54, rgba([255, 229, 154], wa));
+              wg.addColorStop(0.82, rgba([242, 181, 49], wa * 0.45));
+              wg.addColorStop(1, "rgba(0,0,0,0)");
+              ctx.fillStyle = wg;
+              ctx.beginPath(); ctx.arc(cx, cy, wr, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+          const bA = smoothstep(0, 0.12, flashT) * (1 - smoothstep(0.16, 0.92, flashT)) * 0.92;
+          if (bA > 0.005) {
+            const bR = Math.max(1, maxDim * (0.38 + easeOut(flashT) * 0.95));
+            const fg = ctx.createRadialGradient(cx, cy, 4, cx, cy, bR);
+            fg.addColorStop(0, rgba([255, 254, 248], bA));
+            fg.addColorStop(0.45, rgba([255, 227, 148], bA * 0.80));
+            fg.addColorStop(0.75, rgba([242, 181, 49], bA * 0.36));
+            fg.addColorStop(1, "rgba(0,0,0,0)");
+            ctx.fillStyle = fg;
+            ctx.beginPath(); ctx.arc(cx, cy, bR, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      }
+
+      // Акт 4: падающие сверху вниз мягкие светящиеся золотые частицы-огоньки
+      if (sec >= 2.30) {
+        const fs = sec - 2.30;
+        const fIn = smoothstep(0, 0.65, fs);
+        for (const e of embers) {
+          const yn = e.sy + fs * e.spd;
+          if (yn < -0.05 || yn > 1.08) continue;
+          const x = e.bx * W + Math.sin(fs * e.swayF + e.ph) * e.swayA;
+          const y = yn * H;
+          const edge = smoothstep(-0.04, 0.10, yn) * (1 - smoothstep(0.84, 1.05, yn));
+          const tw = 0.62 + 0.38 * Math.sin(fs * 3.1 + e.ph);
+          const a = fIn * edge * tw * (0.36 + 0.54 * e.depth);
+          if (a <= 0.01) continue;
+          const col = pal[e.ci];
+          const er = Math.max(2, e.sz * 3.8);
+          const eg = ctx.createRadialGradient(x, y, 0.5, x, y, er);
+          eg.addColorStop(0, rgba(e.depth > 0.72 ? [255, 255, 255] : col, a));
+          eg.addColorStop(0.32, rgba(col, a * 0.55));
+          eg.addColorStop(0.68, rgba(col, a * 0.14));
+          eg.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = eg;
+          ctx.beginPath(); ctx.arc(x, y, er, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // Мягкое появление маскота, клейма «71» и титров сквозь падающие искры
+      const mR = easeOut((sec - 2.68) / 0.78);
+      const sR = easeOut((sec - 2.94) / 0.60);
+      const tR = easeOut((sec - 3.00) / 0.64);
+      const pR = easeOut((sec - 3.22) / 0.54);
+      const breath = sec > 2.6 ? Math.sin((sec - 2.6) * 2.4) * 3.5 : 0;
+
+      if (mR > 0.01) {
+        const haloR = Math.max(1, minDim * 0.48 * (1 + Math.sin(sec * 2) * 0.04));
+        const mh = ctx.createRadialGradient(cx, cy, 8, cx, cy, haloR);
+        mh.addColorStop(0, rgba([242, 181, 49], 0.26 * mR));
+        mh.addColorStop(0.55, rgba([224, 80, 58], 0.10 * mR));
+        mh.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = mh;
+        ctx.beginPath(); ctx.arc(cx, cy, haloR, 0, Math.PI * 2); ctx.fill();
+      }
+
+      mascotWrap.style.opacity = mR.toFixed(3);
+      mascotWrap.style.transform = `translateY(${((1 - mR) * 28 + breath).toFixed(1)}px) scale(${(0.86 + 0.14 * mR).toFixed(3)})`;
+      stampEl.style.opacity = sR.toFixed(3);
+      stampEl.style.transform = `scale(${(0.68 + 0.32 * sR).toFixed(3)}) rotate(${((1 - sR) * -18).toFixed(1)}deg)`;
+      titleEl.style.opacity = tR.toFixed(3);
+      titleEl.style.transform = `translateY(${((1 - tR) * 18).toFixed(1)}px) scale(${(0.94 + 0.06 * tR).toFixed(3)})`;
+      subEl.style.opacity = (tR * 0.88).toFixed(3);
+      subEl.style.transform = `translateY(${((1 - tR) * 12).toFixed(1)}px)`;
+      pillEl.style.opacity = pR.toFixed(3);
+      pillEl.style.transform = `translateY(${((1 - pR) * 12).toFixed(1)}px)`;
+      skipEl.style.opacity = (smoothstep(0.65, 1.25, sec) * (1 - smoothstep(4.0, 4.4, sec)) * 0.45).toFixed(3);
+
+      const endFade = 1 - smoothstep(4.22, 4.76, sec);
+      ov.style.opacity = endFade.toFixed(3);
+      ov.style.transform = `scale(${(1 + (1 - endFade) * 0.045).toFixed(4)})`;
+
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
   },
 
   onboardingModal(force = false) {
@@ -843,30 +1168,27 @@ const Effects = {
   },
 
   _inConsole() {
-    return !!(document.getElementById("console-os") || document.body.classList.contains("console-active") || document.querySelector(".console-root"));
+    return !!(document.getElementById("console-os") || document.body.classList.contains("console-active") || document.querySelector(".console-root") || document.querySelector(".forge-intro"));
   },
 
-  burst(x, y, count = 10, celeb = true) {
+  burst(x, y, count = 8, celeb = true) {
     if (this.reduced() || this._inConsole()) return;
     if (!this._ensureFx()) return;
     const cols = celeb
       ? ["#F2B531", "#FFE28A", "#E0503A", "#FFF4DC"]
       : ["#F2B531", "#FFE28A", "#FFC56B", "#FFF4DC"];
-    if (this._fxRings.length < 10) {
-      this._fxRings.push({ x, y, life: celeb ? 0.42 : 0.32, max: celeb ? 0.42 : 0.32, rad: celeb ? 54 : 34, color: "#F2B531" });
-    }
-    const spdBase = celeb ? 210 : 120;
+    const spdBase = celeb ? 190 : 110;
     for (let i = 0; i < count; i++) {
-      if (this._fxParts.length >= 60) this._fxParts.shift();
+      if (this._fxParts.length >= 52) this._fxParts.shift();
       const ang = (i / Math.max(1, count)) * Math.PI * 2 + (Math.random() - 0.5) * 0.85;
       const spd = spdBase * (0.45 + Math.random() * 0.85);
-      const max = (celeb ? 0.54 : 0.38) + Math.random() * 0.22;
+      const max = (celeb ? 0.50 : 0.36) + Math.random() * 0.20;
       this._fxParts.push({
         x: x + (Math.random() - 0.5) * 6,
         y: y + (Math.random() - 0.5) * 6,
         vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - (celeb ? 85 : 46),
-        sz: (celeb ? 5.5 : 4) + Math.random() * 3.5,
+        vy: Math.sin(ang) * spd - (celeb ? 76 : 42),
+        sz: (celeb ? 5.0 : 3.6) + Math.random() * 3.0,
         life: max, max,
         color: cols[Math.floor(Math.random() * cols.length)],
         rot: Math.random() * 6.28,
@@ -1036,7 +1358,7 @@ const Effects = {
         const tabs = [...document.querySelectorAll(".tabbar a")];
         Sfx.tabHop(tabs.indexOf(tab));
         const r = tab.getBoundingClientRect();
-        this.burst(r.left + r.width / 2, r.top + 18, 9, true);
+        this.burst(r.left + r.width / 2, r.top + 18, 5, false);
         setTimeout(() => this.syncTabPill(), 20);
         return;
       }

@@ -1783,7 +1783,7 @@ const App = {
   async about() {
     const cat = this.cat || await Lavka.loadCatalog(); this.cat = cat;
     const h = cat && cat.store && cat.store.history && cat.store.history[0];
-    const ver = (cat && cat.store && cat.store.version_name) || (h && h.version_name) || "5.4.0";
+    const ver = (cat && cat.store && cat.store.version_name) || (h && h.version_name) || "5.5.0";
     this.page(this.head(w("about_t"), "#me") + `<div class="panel center"><img class="px" src="assets/stamp_256.png" alt="" width="96">
         <h2>${esc(Lavka.t("brand"))}</h2>
         <button type="button" class="ver-tap" id="aboutVer">v${esc(ver)}</button>
