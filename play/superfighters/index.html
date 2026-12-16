@@ -3,14 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Superfighters</title>
+  <title>Superfighters — Лавка Левши</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="../../apps/superfighters/icon.png">
+  <link rel="apple-touch-icon" href="../../apps/superfighters/icon.png">
+
   <link rel="stylesheet" href="player.css">
   <script defer src="pack.js"></script>
   <script defer src="sfx.js"></script>
   <script defer src="ambient-fullscreen.js"></script>
-  <script defer src="runtime/ruffle.js"></script>
-  <script defer src="lavka-sync.js"></script>
+  <script defer src="../ruffle/ruffle.js"></script>
+  <script defer src="web-shell.js"></script>
   <script defer src="controls.js"></script>
+  <script defer src="qr.js"></script>
   <script defer src="online.js"></script>
   <script defer src="player.js"></script>
 </head>
@@ -19,6 +25,7 @@
 
   <div id="remote-video-wrap" hidden>
     <video id="remote-video" autoplay playsinline hidden></video>
+    <canvas id="remote-canvas" width="800" height="600" hidden></canvas>
   </div>
 
   <!-- Loading Splash -->
@@ -31,6 +38,10 @@
     <div class="sf-splash-bar"><span class="sf-splash-fill"></span></div>
   </div>
 
+  <div id="web-bar" style="position:fixed;top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));z-index:22;display:flex;flex-direction:column;align-items:flex-end;gap:4px;opacity:0.84">
+    <a class="sf-pill" href="../../app.html#superfighters" style="text-decoration:none;color:#ffd447">← ЛАВКА</a>
+    <div style="display:flex;gap:4px"><button type="button" class="sf-pill" id="wb-ratio">ПОЛЯ</button><button type="button" class="sf-pill" id="wb-fs">⛶</button><button type="button" class="sf-pill" id="wb-mute">🔊</button></div>
+  </div>
   <!-- Top-left quick bar -->
   <div id="sf-topbar">
     <button type="button" class="sf-pill" id="sf-btn-mode">1P</button>
@@ -359,18 +370,19 @@
 
       <div class="sf-tabs" id="sf-online-tabs">
         <button type="button" class="sf-tab active" data-otab="room">КОМНАТА</button>
+        <button type="button" class="sf-tab" data-otab="lan">РЯДОМ 📡</button>
         <button type="button" class="sf-tab" data-otab="lobby">ОТКРЫТЫЕ <span id="sf-lobby-count">0</span></button>
         <button type="button" class="sf-tab" data-otab="friends">ДРУЗЬЯ</button>
       </div>
 
-      <div class="sf-status-line" id="sf-net-status">Выберите: создать комнату, войти по коду или выбрать открытую комнату.</div>
+      <div class="sf-status-line" id="sf-net-status">Выберите: создать комнату, играть рядом по Wi-Fi/модему или войти по коду.</div>
 
-      <!-- TAB 1: ROOM -->
+      <!-- TAB 1: ROOM (Internet WebRTC + Smart Auto + WebCodecs) -->
       <div class="sf-tab-panel" data-opanel="room">
         <div id="sf-online-choose-box" class="sf-online-cols">
           <div class="sf-card">
             <h3>СОЗДАТЬ КОМНАТУ (ИГРОК 1)</h3>
-            <p>Игра идёт на вашем устройстве. Друзья подключаются с Android, iPhone или ПК по ссылке, коду или приглашению. Поддерживаются 2 игрока + до 2 зрителей!</p>
+            <p>Игра идёт на вашем устройстве. Друзья подключаются с Android, iPhone или ПК по ссылке, коду или приглашению. 2 игрока + до 2 зрителей!</p>
 
             <div class="sf-mini-opt">
               <span>Режим:</span>
@@ -382,13 +394,20 @@
             </div>
 
             <div class="sf-mini-opt">
-              <span>Стрим:</span>
+              <span>Качество:</span>
               <div class="sf-seg" id="sf-quality-seg">
-                <button type="button" data-qual="low">4G</button>
-                <button type="button" class="active" data-qual="med">НОРМА</button>
-                <button type="button" data-qual="high">WI-FI 60</button>
+                <button type="button" class="active" data-qual="auto">АВТО</button>
+                <button type="button" data-qual="eco">4G</button>
+                <button type="button" data-qual="std">24 FPS</button>
+                <button type="button" data-qual="max">МАКС</button>
               </div>
             </div>
+            <div class="sf-qual-desc" id="sf-qual-desc">АВТО: сам подстраивает чёткость и кадры (родные 24 FPS) под ваш Wi-Fi или мобильный 4G без «мыла».</div>
+
+            <label class="sf-check-line" title="Убирает скрытый буфер видеоплеера на современных телефонах (при ошибке сам откатится)">
+              <input type="checkbox" id="sf-opt-webcodecs" checked>
+              <span>⚡ Быстрый декодер (меньше задержка)</span>
+            </label>
 
             <label class="sf-check-line">
               <input type="checkbox" id="sf-opt-public" checked>
@@ -425,11 +444,15 @@
               <p id="sf-room-role-hint"></p>
             </div>
             <div id="sf-host-live-qual" class="sf-seg" hidden>
-              <button type="button" data-qual="low">4G</button>
-              <button type="button" data-qual="med">НОРМА</button>
-              <button type="button" data-qual="high">WI-FI 60</button>
+              <button type="button" class="active" data-qual="auto">АВТО</button>
+              <button type="button" data-qual="eco">4G</button>
+              <button type="button" data-qual="std">24 FPS</button>
+              <button type="button" data-qual="max">МАКС</button>
             </div>
           </div>
+
+          <div id="sf-net-diag" class="sf-net-diag" hidden></div>
+          <div id="sf-net-tip" class="sf-net-tip" hidden></div>
 
           <!-- Party / Spectators Roster -->
           <div id="sf-party-box" class="sf-party-box" hidden>
@@ -438,10 +461,68 @@
           </div>
 
           <div class="sf-active-actions">
-            <button type="button" class="sf-cta" id="sf-btn-share">🔗 ПОДЕЛИТЬСЯ ССЫЛКОЙ</button>
+            <button type="button" class="sf-cta" id="sf-btn-share">🔗 ССЫЛКА</button>
             <button type="button" class="sf-cta secondary" id="sf-btn-copy">📋 КОД</button>
+            <button type="button" class="sf-cta secondary" id="sf-btn-swap-host" hidden>⇄ СМЕНИТЬ ХОСТА</button>
             <button type="button" class="sf-cta danger" id="sf-btn-leave">✕ ВЫЙТИ</button>
           </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: LOCAL HOTSPOT / WI-FI LAN (0 ₽, 0 MB Mobile Data, 1-5 ms Ping!) -->
+      <div class="sf-tab-panel" data-opanel="lan" hidden>
+        <div id="sf-lan-apk-ui" class="sf-online-cols">
+          <div class="sf-card">
+            <h3>📡 СОЗДАТЬ РЯДОМ (WI-FI / МОДЕМ)</h3>
+            <p>Для игры рядом (институт, дом) <b>без мобильного интернета МТС</b> и лагов (пинг 1–5 мс)! Включите «Точку доступа» или подключитесь к одному Wi-Fi.</p>
+            <div class="sf-mini-opt">
+              <span>Чёткость:</span>
+              <div class="sf-seg" id="sf-lan-qual-seg">
+                <button type="button" class="active" data-lanqual="std">24 FPS</button>
+                <button type="button" data-lanqual="hd">HD ПИКСЕЛЬ</button>
+              </div>
+            </div>
+            <div id="sf-lan-host-idle">
+              <button type="button" class="sf-cta" id="sf-lan-start-host" style="width:100%;margin-top:8px">📡 ЗАПУСТИТЬ ЛОКАЛЬНУЮ ИГРУ</button>
+            </div>
+            <div id="sf-lan-host-active" hidden>
+              <div class="sf-lan-qr-row">
+                <div id="sf-lan-qr" class="sf-lan-qr-box"></div>
+                <div class="sf-lan-meta">
+                  <div class="sf-lan-url" id="sf-lan-url">http://192.168.43.1:7171/</div>
+                  <p style="margin:4px 0;font-size:10px;opacity:.85">Друг на iPhone / Android / ПК: подключитесь к вашей точке доступа и наведите камеру на QR-код (или откройте ссылку)!</p>
+                  <div id="sf-lan-peers" class="sf-list-item-sub">Ждём подключения гостя…</div>
+                </div>
+              </div>
+              <div class="sf-active-actions" style="margin-top:8px">
+                <button type="button" class="sf-cta secondary" id="sf-lan-copy-url">📋 ССЫЛКА</button>
+                <button type="button" class="sf-cta danger" id="sf-lan-stop-host">✕ ОСТАНОВИТЬ</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sf-card">
+            <div class="sf-list-head">
+              <h3>ПОДКЛЮЧИТЬСЯ РЯДОМ</h3>
+              <button type="button" class="sf-mini-pill" id="sf-lan-scan">↻ ПОИСК</button>
+            </div>
+            <div id="sf-lan-rooms" class="sf-list-body" style="max-height:110px;margin-bottom:8px">
+              <div class="sf-empty-note">Ищем локальные комнаты в вашей Wi-Fi сети…</div>
+            </div>
+            <p style="margin:0 0 6px;font-size:10px;opacity:.85">Или введите IP с экрана друга (например 192.168.43.1):</p>
+            <div class="sf-lan-ip-row">
+              <input type="text" id="sf-lan-ip-input" class="sf-code-input" style="font-size:13px;letter-spacing:1px;padding:6px 8px;text-align:left" placeholder="192.168.43.1" inputmode="decimal">
+              <button type="button" class="sf-cta" id="sf-lan-join-ip">ВОЙТИ</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="sf-lan-web-hint" class="sf-card" hidden>
+          <h3>📡 ИГРА РЯДОМ ПО WI-FI / ТОЧКЕ ДОСТУПА (БЕЗ ИНТЕРНЕТА)</h3>
+          <p>Чтобы играть с пингом <b>1–5 мс</b> без мобильного интернета:</p>
+          <p>1. Друг на Android включает <b>«Точку доступа (Режим модема)»</b> и запускает в Superfighters вкладку <b>«РЯДОМ 📡»</b>.</p>
+          <p>2. Вы подключаетесь к его Wi-Fi и просто <b>сканируете QR-код камерой iPhone / телефона</b> (или открываете короткий адрес <code>http://192.168...</code> в браузере).</p>
+          <p style="opacity:.8">Игра мгновенно откроется прямо в браузере с полным управлением, звуком и кристально чёткой картинкой — без трафика МТС!</p>
         </div>
       </div>
 

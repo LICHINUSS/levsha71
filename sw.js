@@ -2,7 +2,7 @@
 // Игры (play/<игра>/): тяжёлые файлы (движок .wasm, данные .pck, .js) — в отдельном кэше «game-<игра>-<версия>»
 // по версии из каталога: второй запуск на iPhone не качает 10+ МБ заново, а новая версия берёт новые файлы целиком
 // (старые и новые части не смешиваются). Страница игры — всегда из сети и заодно освежает каталог.
-const CACHE = "lavka-v15";
+const CACHE = "lavka-v16";
 const GAME_FILE = /\/play\/([a-z0-9-]+)\/(index\.(wasm|pck|js)|index\.audio\.(position\.)?worklet\.js|[a-z_]+\.pck|music\/[a-z_]+\.ogg)$/;
 let catalogFresh = false;
 let catalogPending = null;
@@ -43,9 +43,9 @@ function refreshCatalog() {
   return catalogPending;
 }
 const SHELL = ["./", "index.html", "app.html", "install.html", "roadmap.html", "privacy.html", "join.html", "me.html", "help.html", "people.html", "ideas.html",
-  "assets/site.css", "assets/site.js", "assets/lavka.css", "assets/lavka.js", "assets/ideas.js", "assets/qr.js", "assets/accounts.js", "assets/apppage.js", "assets/look.js", "assets/look.json",
+  "assets/site.css", "assets/site.js", "assets/lavka.css", "assets/lavka.js", "assets/sfx.js", "assets/console.css", "assets/console.js", "assets/ideas.js", "assets/qr.js", "assets/accounts.js", "assets/apppage.js", "assets/look.js", "assets/look.json",
   ...["levsha", "shooter", "enemy", "tower", "flea", "lens", "horseshoe", "samovar", "pryanik", "shop"].map(a => `assets/av/${a}.png`), "assets/install-steps.js", "assets/fonts/Nunito-500.ttf", "assets/fonts/Nunito-800.ttf", "assets/fonts/Nunito-900.ttf",
-  "assets/kremlin_px.png", "assets/mascot_idle.png", "assets/mascot_blink.png", "assets/mascot_wave1.png",
+  "assets/kremlin_px.png", "assets/mascot_idle.png", "assets/mascot_blink.png", "assets/mascot_wave1.png", "assets/mascot_happy.png", "assets/flea.png",
   "assets/stamp_256.png", "assets/store_icon_192.png", "assets/levsha_sm.webp", "assets/qr.png"];
 
 self.addEventListener("install", e => {
@@ -79,7 +79,7 @@ self.addEventListener("fetch", e => {
     return;
   }
   e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(resp => {
-    if (resp.ok && /\.(png|jpg|svg|ttf|css|js)$/.test(url.pathname)) { const copy = resp.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+    if (resp.ok && /\.(png|jpg|svg|ttf|css|js|wav)$/.test(url.pathname)) { const copy = resp.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
     return resp;
   })));
 });

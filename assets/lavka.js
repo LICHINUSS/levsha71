@@ -106,6 +106,27 @@ const W = {
     lang_t: "Язык", whatsnew: "Что подковано", game_week: "Игра недели", game_week_s: "Мастер советует", help_q: "Найти ответ…",
     about_text: "Мастер Левша, по сказу Лескова, подковал английскую стальную блоху — да так тонко, что без «мелкоскопа» и не разглядеть. В его честь названа мастерская: здесь делают игры и приложения, и каждое — с клеймом мастера. А в «Лавке Левши» их можно взять. Бесплатно, без рекламы и покупок. Один профиль — для лавки и всех игр, на Android, iPhone и компьютере.",
     about_pts: ["Пряники — игры мастерской", "Подкова — оценка и «нравится»", "Подковать — обновить изделие до новой версии", "Что подковано — список изменений в новой версии", "Клеймо — подпись мастерской: лавка ставит только файлы с ней"],
+    console: "Консоль", console_s: "Полноэкранный режим в духе PlayStation (PS1–PS5)", console_open: "Запустить Консоль",
+    console_era: "Эпоха консоли", console_layout: "Вид полок", console_accent: "Акцент", console_sfx: "Звуковой набор",
+    console_dim: "Приглушать экран в простое", layout_xmb: "XMB", layout_shelf: "Полка",
+    sfx_xmb: "XMB эпохи", sfx_lavka: "Лавка", acc_gold: "Золото", acc_crystal: "Кристалл", acc_ps5: "PS5", acc_switch: "Switch",
+    theme_t: "Тема", theme_sys: "Система", theme_light: "Сливочная", theme_dark: "Шоколадная",
+    appear_t: "Вид и удобство", large_text: "Крупный шрифт", high_contrast: "Высокий контраст",
+    reduce_motion: "Меньше анимации", seasonal: "Сезонные украшения",
+    sound_vib_t: "Звук и отклик", sound_t: "Звук нажатий", vib_t: "Вибрация", replay_onb: "Повторить обучение",
+    cache_t: "Кэш и офлайн", clear_cache: "Очистить кэш аватаров и игр", cache_cleared: "Кэш очищен.",
+    sort_new: "Новые", sort_rating: "Оценка", sort_name: "А–Я", search_t: "Поиск",
+    cat_shelf_new: "Новое в мастерской", cat_shelf_upd: "Недавно подковано", soon_t: "Скоро в лавке",
+    play_btn: "Играть", get_btn: "Скачать", details_btn: "Подробнее",
+    shop_ach: "Подковы лавки", shop_ach_sub: "Открыто {x} из {n}",
+    tab_overview: "Обзор", tab_games: "Игры", tab_trophies: "Трофеи", tab_posts: "Посты",
+    lvl: "УР.", trophies: "трофеев", playtime_total: "в играх", games_cnt: "игр", elo_lbl: "рейтинг",
+    fav_game: "Любимая игра", trophies_total: "Всего трофеев", no_feed_posts: "Игрок пока ничего не публиковал.",
+    master_hide_pl: "Скрыть игрока", master_show_pl: "Показать игрока", master_hide_post: "Скрыть (мастер)",
+    games_in_prof: "Игры в профиле", open_showcase: "Открыть витрину и достижения",
+    friends_board: "Рекорды друзей", secret_clue: "Ещё чуть-чуть… 🔍", for_you_ok: "Понятно",
+    share_qr_s: "Покажите этот код другу — он наведёт камеру и откроет лавку.", share_dl_card: "Скачать карточку с кодом",
+    feed_all_done: "Лента просмотрена до конца.",
   },
   en: {
     tab_home: "Home", tab_feed: "Feed", tab_friends: "Friends", tab_me: "Library",
@@ -210,6 +231,27 @@ const W = {
     lang_t: "Language", whatsnew: "What's new", game_week: "Game of the week", game_week_s: "The master recommends", help_q: "Find an answer…",
     about_text: "In Leskov's tale, the craftsman Levsha shod a tiny steel flea — so finely you need a microscope to see it. The workshop is named after him: it makes games and apps, each with the master's seal. Levsha's Shop is where you get them. Free, no ads, no purchases. One profile for the shop and all games, on Android, iPhone and computers.",
     about_pts: ["Gingerbread — the workshop's games", "Horseshoe — a rating and a “like”", "Shoe (update) — update an app to a new version", "What's new — list of changes", "Seal — the workshop's signature: the shop installs only signed files"],
+    console: "Console", console_s: "Fullscreen PlayStation-era mode (PS1–PS5)", console_open: "Launch Console",
+    console_era: "Console era", console_layout: "Layout", console_accent: "Accent", console_sfx: "Sound pack",
+    console_dim: "OLED idle dimmer", layout_xmb: "XMB", layout_shelf: "Shelf",
+    sfx_xmb: "Era XMB", sfx_lavka: "Shop", acc_gold: "Gold", acc_crystal: "Crystal", acc_ps5: "PS5", acc_switch: "Switch",
+    theme_t: "Theme", theme_sys: "System", theme_light: "Light", theme_dark: "Dark",
+    appear_t: "Appearance & ease", large_text: "Large text", high_contrast: "High contrast",
+    reduce_motion: "Reduce motion", seasonal: "Seasonal decorations",
+    sound_vib_t: "Sound & haptics", sound_t: "Sound effects", vib_t: "Vibration", replay_onb: "Replay onboarding",
+    cache_t: "Cache & offline", clear_cache: "Clear avatar & game cache", cache_cleared: "Cache cleared.",
+    sort_new: "New", sort_rating: "Rating", sort_name: "A–Z", search_t: "Search",
+    cat_shelf_new: "New in the workshop", cat_shelf_upd: "Recently updated", soon_t: "Coming soon",
+    play_btn: "Play", get_btn: "Download", details_btn: "Details",
+    shop_ach: "Shop horseshoes", shop_ach_sub: "Unlocked {x} of {n}",
+    tab_overview: "Overview", tab_games: "Games", tab_trophies: "Trophies", tab_posts: "Posts",
+    lvl: "LVL", trophies: "trophies", playtime_total: "played", games_cnt: "games", elo_lbl: "rating",
+    fav_game: "Favourite game", trophies_total: "Total trophies", no_feed_posts: "No posts from this player yet.",
+    master_hide_pl: "Hide player", master_show_pl: "Unhide player", master_hide_post: "Hide (master)",
+    games_in_prof: "Games in profile", open_showcase: "Open showcase & achievements",
+    friends_board: "Friends leaderboard", secret_clue: "Almost there… 🔍", for_you_ok: "Got it",
+    share_qr_s: "Show this code to a friend — their camera opens the shop.", share_dl_card: "Download the code card",
+    feed_all_done: "You've reached the end of the feed.",
   },
 };
 const AVATARS = ["levsha", "shooter", "enemy", "tower", "flea", "lens", "horseshoe", "samovar", "pryanik", "shop"];
@@ -365,9 +407,13 @@ const App = {
 
   // ---------- навигация ----------
   route() {
+    if (typeof Prefs !== "undefined" && Prefs.get().consoleMode && typeof ConsoleOS === "object") {
+      ConsoleOS.enter();
+      return;
+    }
     const h = decodeURIComponent(location.hash.slice(1)) || document.body.dataset.start || "home";
     const [view, arg] = h.split("/");
-    const tab = { home: "home", catalog: "catalog", app: "catalog", feed: "feed", post: "feed" }[view] || (view === "home" ? "home" : "me");
+    const tab = { home: "home", catalog: "catalog", app: "catalog", search: "catalog", feed: "feed", post: "feed" }[view] || (view === "home" ? "home" : "me");
     for (const b of document.querySelectorAll(".tabbar a")) b.toggleAttribute("aria-current", b.dataset.tab === tab);
     const main = $("app");
     main.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel short"></div>';
@@ -375,15 +421,42 @@ const App = {
     const views = { home: () => this.home(), feed: () => this.feed(), post: () => this.post(+arg), friends: () => this.friends(arg || "friends"),
       group: () => this.group(+arg), player: () => this.player(arg), blocks: () => this.blocks(), join: () => this.join(arg),
       me: () => this.mine(), week: () => this.week(), notes: () => this.notes(), settings: () => this.settings(), edit: () => this.edit(),
-      profile: () => this.edit(), catalog: () => this.catalog(), app: () => this.appPage(arg), help: () => this.help(), about: () => this.about(),
+      profile: () => this.edit(), catalog: () => this.catalog(), search: () => this.search(), share: () => this.sharePage(),
+      app: () => this.appPage(arg), help: () => this.help(), about: () => this.about(),
       roadmap: () => this.roadmap(), moder: () => this.moder(), deaths: () => this.deaths(), mplayers: () => this.mplayers() };
     this._depth = (this._depth || 0) + 1;
-    const extra = this.extraViews && this.extraViews[view];   // дополнительные разделы (ideas.js)
+    const extra = this.extraViews && this.extraViews[view];
     (extra ? extra(arg) : (views[view] || views.home)()).catch(e => { main.innerHTML = `<p class="empty">${esc(e.message)}</p>`; });
   },
   page(html) { $("app").innerHTML = html; },
   head(title, back) {
     return `<div class="vhead">${back ? `<a class="iconbtn" href="${back}" aria-label="${w("back")}">‹</a>` : ""}<h1>${esc(title)}</h1></div>`;
+  },
+
+  _catLabel(a) {
+    const k = a.category === "ports" ? "cat_port" : a.category === "tools" ? "cat_tool" : "cat_game";
+    return `<span class="tag-pill${a.category === "ports" ? " port" : ""}">${esc(Lavka.t(k))}</span>`;
+  },
+  _primaryAction(a) {
+    const p = Lavka.platform();
+    if (a.web) return { href: a.web, label: w("play_btn"), play: true };
+    if (p === "android" && a.apk) return { href: a.apk, label: w("get_btn"), play: false };
+    return { href: "#app/" + encodeURIComponent(a.id), label: w("details_btn"), play: false };
+  },
+  _shelfCard(a, ratings) {
+    const art = Lavka.coverFor(a) || (a.poster ? Lavka.thumb(a.poster) : "") || Lavka.thumb((Lavka.promoFor(a)[0] || (a.screenshots || [])[0] || ""));
+    const r = ratings[a.id], act = this._primaryAction(a);
+    return `<article class="shelf-card tappable">
+      <a class="sc-art" href="#app/${encodeURIComponent(a.id)}" style="background-image:url('${esc(art)}')">
+        ${this._catLabel(a)}
+        <div class="sc-chips">${r && r.count ? `<span>${Lavka.ratingHtml(r)}</span>` : ""}${a.size ? `<span>${esc(Lavka.fmtSize(a.size))}</span>` : ""}</div>
+      </a>
+      <div class="sc-body">
+        <img class="icon sm" src="${esc(a.icon)}" alt="">
+        <a class="grow" href="#app/${encodeURIComponent(a.id)}"><b>${esc(Lavka.L(a, "name"))}</b><small class="muted clamp1">${esc(Lavka.L(a, "tagline"))}</small></a>
+        <a class="pill-btn" data-act="${esc(a.id)}" href="${esc(act.href)}">${act.play ? "▶" : "›"}</a>
+      </div>
+    </article>`;
   },
 
   // ---------- Главная ----------
@@ -393,34 +466,127 @@ const App = {
     const cat = this.cat || await Lavka.loadCatalog(); this.cat = cat;
     const ratings = await Lavka.ratings();
     const ios = Lavka.platform() === "ios" && !Lavka.standalone();
-    let html = `<div class="homehead">
-        <img class="px mascot-s" src="assets/mascot_idle.png" alt="">
-        <div><h1>${esc(Lavka.t("brand"))}</h1><p>${esc(hi)}${this.me ? ", " + esc(this.me.nick) : ""}!</p></div>
-      </div>`;
+    const apps = (cat && cat.apps) || [];
+    const achN = typeof ShopAch !== "undefined" ? ShopAch.unlocked().length : 0;
+    const achTot = typeof ShopAch !== "undefined" ? ShopAch.list().length : 6;
+    const profCircle = this.me
+      ? `<a class="prof-circle" href="#profile" aria-label="${w("profile_t")}">${esc((this.me.nick || "?").slice(0, 1).toUpperCase())}</a>`
+      : `<a class="prof-circle" href="#me" aria-label="${w("create")}">+</a>`;
+
+    let html = `<div class="home-banner">
+      <div class="hb-top">
+        <button type="button" class="console-pill tappable" id="goConsole">🎮 ${w("console")}</button>
+        <div class="hb-acts">
+          <a class="glass-btn" href="#search" aria-label="${w("search_t")}">🔍</a>
+          <a class="glass-btn" href="#settings" aria-label="${w("settings")}">⚙</a>
+          ${profCircle}
+        </div>
+      </div>
+      <div class="hb-bot">
+        <div id="homeMascot" class="hb-mascot"></div>
+        <div class="hb-greet">
+          <h1>${esc(Lavka.t("brand"))}</h1>
+          <p>${esc(hi)}${this.me ? ", " + esc(this.me.nick) : ""}!</p>
+        </div>
+      </div>
+    </div>`;
+
+    html += `<div class="ribbon">
+      <a class="rpill tappable" href="#catalog">📦 ${w("catalog")} · ${apps.length}</a>
+      <a class="rpill tappable" href="#feed">💬 ${w("tab_feed")} &amp; ${w("friends")}</a>
+      <a class="rpill tappable" href="#me">🏅 ${w("shop_ach")} ${achN}/${achTot}</a>
+      <a class="rpill tappable" href="#ideas">⭐ ${w("ideas_t")}</a>
+      <button type="button" class="rpill tappable" id="ribConsole">🕹 ${w("console")}</button>
+    </div>`;
+
+    const seas = typeof Effects !== "undefined" ? Effects.season() : null;
+    if (seas) html += `<div class="panel tip season-banner">✨ ${esc(Lavka.lang === "en" ? seas.en : seas.ru)}</div>`;
     if (ios) html += `<div class="panel tip">${w("add_home")} <a href="install.html#iphone">${w("how")}</a></div>`;
-    const top = cat && (cat.apps.find(a => a.id === cat.featured) || cat.apps[0]);
-    if (top) html += `<h2 class="sec">${w("game_week")}</h2><p class="muted pad" style="margin-top:-8px">${w("game_week_s")}</p>
-      <a class="panel feat" href="#app/${encodeURIComponent(top.id)}" style="background-image:url('${esc(Lavka.thumb(Lavka.promoFor(top)[0] || (top.screenshots || [])[0] || ""))}')">
-        <span class="feat-in"><img class="icon" src="${esc(top.icon)}" alt=""><span><b>${esc(Lavka.L(top, "name"))}</b>${Lavka.ratingHtml(ratings[top.id])}</span></span></a>`;
-    if (this.me) html += `<h2 class="sec">${w("for_you")}</h2><div id="foryou"><div class="skel short"></div></div>`;
+
+    const top = cat && (apps.find(a => a.id === cat.featured) || apps[0]);
+    if (top) {
+      const topArt = Lavka.coverFor(top) || (top.poster ? Lavka.thumb(top.poster) : "") || Lavka.thumb((Lavka.promoFor(top)[0] || (top.screenshots || [])[0] || ""));
+      const act = this._primaryAction(top), r = ratings[top.id];
+      html += `<div class="hero-glass">
+        <div class="hg-bg" style="background-image:url('${esc(topArt)}')"></div>
+        <div class="hg-top">
+          <span class="hg-badge">${w("game_week")}</span>
+          <div class="hg-meta">${r && r.count ? `<span>${Lavka.ratingHtml(r)}</span>` : ""}${top.size ? `<span>${esc(Lavka.fmtSize(top.size))}</span>` : ""}</div>
+        </div>
+        <div class="hg-panel">
+          <img class="icon" src="${esc(top.icon)}" alt="">
+          <div class="grow"><b>${esc(Lavka.L(top, "name"))}</b><small>${esc(Lavka.L(top, "tagline"))}</small></div>
+          <div class="hg-ctas">
+            <a class="btn small" data-act="${esc(top.id)}" href="${esc(act.href)}">${act.play ? "▶ " : ""}${act.label}</a>
+            <a class="btn small ghost" href="#app/${encodeURIComponent(top.id)}">${w("details_btn")}</a>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    if (this.me) html += `<div id="foryou"><div class="skel short"></div></div>`;
     else html += this.welcomeCard();
-    const fresh = cat ? [...cat.apps.filter(a => a.history && a.history[0]).map(a => [Lavka.L(a, "name"), a.history[0], "#app/" + a.id]),
+
+    const newest = [...apps].sort((a, b) => String(b.added || "").localeCompare(String(a.added || ""))).slice(0, 6);
+    const used = new Set(newest.map(a => a.id));
+    const updated = [...apps].filter(a => !used.has(a.id)).sort((a, b) => String(b.updated || "").localeCompare(String(a.updated || ""))).slice(0, 6);
+    if (newest.length) {
+      html += `<div class="sec-head"><h2 class="sec">${w("cat_shelf_new")}</h2><a href="#catalog">${w("all_apps")} →</a></div>
+        <div class="hshelf">${newest.map(a => this._shelfCard(a, ratings)).join("")}</div>`;
+    }
+    if (updated.length) {
+      html += `<div class="sec-head"><h2 class="sec">${w("cat_shelf_upd")}</h2><a href="#catalog">${w("all_apps")} →</a></div>
+        <div class="hshelf">${updated.map(a => this._shelfCard(a, ratings)).join("")}</div>`;
+    }
+
+    const fresh = cat ? [...apps.filter(a => a.history && a.history[0]).map(a => [Lavka.L(a, "name"), a.history[0], "#app/" + a.id]),
       cat.store && cat.store.history && cat.store.history[0] ? [Lavka.t("brand"), cat.store.history[0], "#about"] : null].filter(Boolean)
       .sort((x, y) => String(y[1].date).localeCompare(String(x[1].date))) : [];
     if (fresh.length) html += `<h2 class="sec">${w("whatsnew")}</h2>` + fresh.slice(0, 2).map(([n, h, href]) =>
       `<a class="panel row card-row" href="${href}"><span class="grow"><b>${esc(n)} · v${esc(h.version_name)}</b>
         <span class="muted clamp2">${esc(((Lavka.lang === "en" && h.changes_en) || h.changes || {}).added ? ((Lavka.lang === "en" && h.changes_en) || h.changes).added.join("; ") : Lavka.L(h, "changelog"))}</span></span><span class="chev">›</span></a>`).join("");
+
+    const soon = ((cat && cat.roadmap) || []).filter(r => r.status !== "done").slice(0, 3);
+    if (soon.length) {
+      html += `<div class="sec-head"><h2 class="sec">${w("soon_t")}</h2><a href="#roadmap">${w("road_t")} →</a></div>
+        <div class="list">${soon.map(r => `<a class="row" href="#roadmap"><span class="dotst st-${esc(r.status)}"></span>
+          <span class="grow"><b>${esc(Lavka.L(r, "title"))}</b></span><span class="chev">›</span></a>`).join("")}</div>`;
+    }
+
     this.page(html);
     this.bindWelcome();
+    if (typeof Effects !== "undefined") {
+      Effects.livingMascot($("homeMascot"));
+      Effects.seasonalOverlay(document.querySelector(".home-banner"));
+    }
+    const openCon = () => {
+      if (typeof Sfx !== "undefined") Sfx.pop();
+      if (typeof Prefs !== "undefined") Prefs.set({ consoleMode: true });
+      if (typeof ConsoleOS === "object") ConsoleOS.enter();
+    };
+    if ($("goConsole")) $("goConsole").onclick = openCon;
+    if ($("ribConsole")) $("ribConsole").onclick = openCon;
+    for (const el of document.querySelectorAll("[data-act]")) {
+      el.addEventListener("click", () => {
+        if (typeof Prefs !== "undefined") Prefs.addRecent(el.dataset.act);
+        if (typeof ShopAch !== "undefined") ShopAch.unlock("first_install");
+        if (typeof Sfx !== "undefined") Sfx.pop();
+      });
+    }
     if (this.me) this.forYou();
   },
   async forYou() {
     const box = $("foryou");
+    if (!box) return;
     try {
-      const notes = (await this.rpc("notifications2", this.auth())) || [];
-      box.innerHTML = notes.length ? `<div class="list">${notes.slice(0, 4).map(n => this.noteRow(n)).join("")}</div>`
-        : `<p class="muted pad">${w("nothing_new")}</p>`;
-    } catch (e) { box.innerHTML = `<p class="muted pad">${esc(e.message)}</p>`; }
+      const since = Lavka.store("notes_seen") || new Date(Date.now() - 7 * 864e5).toISOString();
+      const notes = (await this.rpc("notifications2", this.auth({ p_since: since }))) || [];
+      if (!notes.length) { box.innerHTML = ""; return; }
+      box.innerHTML = `<div class="panel"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <b class="grow">🔔 ${w("for_you")}</b><button class="btn small ghost" id="fyOk">${w("for_you_ok")}</button></div>
+        <div class="list" style="margin:0">${notes.slice(0, 4).map(n => this.noteRow(n)).join("")}</div></div>`;
+      $("fyOk").onclick = () => { Lavka.store("notes_seen", new Date().toISOString()); this.badge(0); box.innerHTML = ""; };
+    } catch (e) { box.innerHTML = ""; }
   },
 
   // ---------- Профиль: создать или войти ----------
@@ -469,8 +635,25 @@ const App = {
       });
     };
   },
+  async loadFriendsBoard(game = "brick-tower") {
+    const box = $("frBoard");
+    if (!box) return;
+    const mode = game === "super-ko-boxing-2" ? "arcade" : "endless";
+    try {
+      const rows = await this.rpc("friends_board", this.auth({ p_game: game, p_mode: mode }));
+      const sw = `<div class="chips" style="margin:6px 0 10px">
+        <button class="chip small" data-fbg="brick-tower" aria-pressed="${game === "brick-tower"}">${w("g_brick")}</button>
+        <button class="chip small" data-fbg="super-ko-boxing-2" aria-pressed="${game === "super-ko-boxing-2"}">${w("g_box")}</button></div>`;
+      box.innerHTML = sw + (rows && rows.length ? `<div class="list">${rows.map(r => `<a class="row" href="#player/${r.player_id}">
+        <span class="place p${r.place}">${r.place}</span>${this.av(r, 38)}<b class="grow">${esc(r.nick)}</b><b>${scoreTxt(game, mode, r.waves)}</b></a>`).join("")}</div>`
+        : `<p class="muted pad">${w("board_empty")}</p>`);
+      for (const btn of box.querySelectorAll("[data-fbg]")) btn.onclick = () => this.loadFriendsBoard(btn.dataset.fbg);
+    } catch (e) { box.innerHTML = `<p class="muted pad">—</p>`; }
+  },
   async afterSignIn() {
+    if (typeof ShopAch !== "undefined") ShopAch.unlock("profile");
     await this.refreshMe(); this.here();
+    if (typeof Prefs !== "undefined") Prefs.syncFromCloud();
     const next = this.pending ? "#join/" + this.pending : this.pendingHash || null;
     this.pending = null; this.pendingHash = null;
     if (next && location.hash !== next) location.hash = next;   // смена адреса сама перерисует экран
@@ -478,25 +661,61 @@ const App = {
   },
 
   // ---------- Лента ----------
+  _releaseItems() {
+    const c = this.cat;
+    if (!c) return [];
+    const out = []; let n = -1;
+    for (const a of (c.apps || [])) {
+      for (const h of (a.history || [])) {
+        out.push({ id: n--, player_id: null, nick: Lavka.L(a, "name"), avatar: a.id, is_master: false, title: "",
+          kind: "release", app_id: a.id, body: Lavka.L(h, "changelog"), data: { version: h.version_name, icon: a.icon },
+          likes: 0, liked: false, created_at: (h.date || "2026-01-01") + "T00:00:00Z", comments: 0 });
+      }
+    }
+    for (const h of ((c.store && c.store.history) || [])) {
+      out.push({ id: n--, player_id: null, nick: Lavka.t("brand"), avatar: "shop", is_master: false, title: "",
+        kind: "release", app_id: null, body: Lavka.L(h, "changelog"), data: { version: h.version_name },
+        likes: 0, liked: false, created_at: (h.date || "2026-01-01") + "T00:00:00Z", comments: 0 });
+    }
+    return out;
+  },
   async feed(before) {
+    if (!before) this._feedServer = [];
     const list = await this.rpc("feed", { p_viewer: this.me ? this.me.id : null, p_before: before || null, p_limit: 20 });
+    this._feedServer = (this._feedServer || []).concat(list);
     for (const p of list) this.posts.set(p.id, p);
-    const html = list.map(p => this.postCard(p)).join("");
+    const more = list.length >= 20;
+    const oldest = this._feedServer.reduce((m, x) => Math.min(m, Date.parse(x.created_at) || Infinity), Infinity);
+    const rels = this._releaseItems().filter(r => !more || (Date.parse(r.created_at) || 0) >= oldest);
+    const blended = [...this._feedServer, ...rels].sort((a, b) => (Date.parse(b.created_at) || 0) - (Date.parse(a.created_at) || 0));
+    const html = blended.map(p => this.postCard(p)).join("");
     if (before) {
-      $("more")?.remove();
-      $("posts").insertAdjacentHTML("beforeend", html + this.moreBtn(list));
+      $("posts").innerHTML = (html || `<p class="empty">${w("empty_feed")}</p>`) + this.moreBtn(list);
     } else {
-      this.page(this.head(w("tab_feed")) + (this.me ? `<div class="panel composer">${this.av(this.me, 40)}
+      const hub = `<div class="ribbon" style="margin-bottom:10px">
+        <a class="rpill tappable" href="#friends">👑 ${w("friends")}</a>
+        <a class="rpill tappable" href="#friends/groups">👥 ${w("groups")}</a>
+        <a class="rpill tappable" href="#week">📅 ${w("week")}</a>
+        <a class="rpill tappable" href="#ideas">⭐ ${w("ideas_t")}</a>
+        ${this.me ? `<a class="rpill tappable" href="#player/${this.me.id}">🏅 ${w("profile_t")}</a>` : ""}
+      </div>`;
+      this.page(this.head(w("tab_feed")) + hub + (this.me ? `<div class="panel composer">${this.av(this.me, 40)}
           <textarea id="pBody" rows="2" maxlength="300" placeholder="${w("write_ph")}"></textarea>
           <button class="btn small" id="pSend">${w("post")}</button></div>` : "")
         + `<div id="posts">${html || `<p class="empty">${w("empty_feed")}</p>`}${this.moreBtn(list)}</div>`);
       if (this.me) $("pSend").onclick = (e) => this.act(e.target, async () => {
-        await this.rpc("create_post", this.auth({ p_body: $("pBody").value })); this.feed();
+        const body = $("pBody").value.trim(); if (!body) return;
+        await this.rpc("create_post", this.auth({ p_body: body }));
+        if (typeof ShopAch !== "undefined") ShopAch.unlock("social");
+        this.feed();
       });
     }
     this.bindPosts();
   },
-  moreBtn(list) { return list.length >= 20 ? `<button class="btn ghost wide" id="more" data-before="${list[list.length - 1].id}">${w("more")}</button>` : ""; },
+  moreBtn(list) {
+    if (list.length >= 20) return `<button class="btn ghost wide" id="more" data-before="${list[list.length - 1].id}">${w("more")}</button>`;
+    return `<p class="muted center small" style="padding:12px 0">${w("feed_all_done")}</p>`;
+  },
   postCard(p, full) {
     const rel = p.kind === "release";
     const app = p.app_id ? this.gameName(p.app_id) : "";
@@ -540,10 +759,15 @@ const App = {
         });
       };
       const menu = el.querySelector(".menu");
-      if (menu && p) menu.onclick = () => this.menu(menu, p.player_id === this.me.id
-        ? [[w("del"), async () => { if (!confirm(w("sure_del"))) return; await this.rpc("delete_post", this.auth({ p_post: id })); el.remove(); this.toast(w("deleted")); }]]
-        : [[w("report"), async () => { await this.rpc("report_post", this.auth({ p_post: id })); this.toast(w("reported")); }],
-           [w("block") + " " + p.nick, async () => { await this.rpc("block_player", this.auth({ p_target: p.player_id, p_on: true })); this.toast(w("blocked")); this.route(); }]]);
+      if (menu && p) {
+        const master = this.info && this.info.is_master;
+        const items = p.player_id === this.me.id
+          ? [[w("del"), async () => { if (!confirm(w("sure_del"))) return; await this.rpc("delete_post", this.auth({ p_post: id })); el.remove(); this.toast(w("deleted")); }]]
+          : [[w("report"), async () => { await this.rpc("report_post", this.auth({ p_post: id })); this.toast(w("reported")); }],
+             [w("block") + " " + p.nick, async () => { await this.rpc("block_player", this.auth({ p_target: p.player_id, p_on: true })); this.toast(w("blocked")); this.route(); }],
+             ...(master ? [[w("master_hide_post"), async () => { await this.rpc("master_hide_post", this.auth({ p_post: id, p_hidden: true })); el.remove(); this.toast("✓"); }]] : [])];
+        menu.onclick = () => this.menu(menu, items);
+      }
     }
   },
   /** Небольшое меню у кнопки «⋯». */
@@ -566,6 +790,21 @@ const App = {
       if (e.target === m || i !== undefined) { close(); if (i) this.act(null, items[+i][1]); }
     };
   },
+  async loadFriendsBoard(game = "brick-tower") {
+    const box = $("frBoard");
+    if (!box) return;
+    const mode = game === "super-ko-boxing-2" ? "arcade" : "endless";
+    try {
+      const rows = await this.rpc("friends_board", this.auth({ p_game: game, p_mode: mode }));
+      const sw = `<div class="chips" style="margin:6px 0 10px">
+        <button class="chip small" data-fbg="brick-tower" aria-pressed="${game === "brick-tower"}">${w("g_brick")}</button>
+        <button class="chip small" data-fbg="super-ko-boxing-2" aria-pressed="${game === "super-ko-boxing-2"}">${w("g_box")}</button></div>`;
+      box.innerHTML = sw + (rows && rows.length ? `<div class="list">${rows.map(r => `<a class="row" href="#player/${r.player_id}">
+        <span class="place p${r.place}">${r.place}</span>${this.av(r, 38)}<b class="grow">${esc(r.nick)}</b><b>${scoreTxt(game, mode, r.waves)}</b></a>`).join("")}</div>`
+        : `<p class="muted pad">${w("board_empty")}</p>`);
+      for (const btn of box.querySelectorAll("[data-fbg]")) btn.onclick = () => this.loadFriendsBoard(btn.dataset.fbg);
+    } catch (e) { box.innerHTML = `<p class="muted pad">—</p>`; }
+  },
   async post(id) {
     const p = this.posts.get(id);
     const list = await this.rpc("comments", { p_post: id, p_viewer: this.me ? this.me.id : null });
@@ -580,15 +819,20 @@ const App = {
     this.bindPosts();
     if (this.me) {
       $("cSend").onclick = (e) => this.act(e.target, async () => {
-        await this.rpc("add_comment", this.auth({ p_post: id, p_body: $("cBody").value }));
+        const body = $("cBody").value.trim(); if (!body) return;
+        await this.rpc("add_comment", this.auth({ p_post: id, p_body: body }));
         if (p) p.comments = (p.comments || 0) + 1;
+        if (typeof ShopAch !== "undefined") ShopAch.unlock("social");
         this.post(id);
       });
+      const master = this.info && this.info.is_master;
       for (const b of document.querySelectorAll(".cmenu")) {
         const cid = +b.closest("[data-c]").dataset.c;
-        b.onclick = () => this.menu(b, b.dataset.mine
+        const items = b.dataset.mine
           ? [[w("del"), async () => { await this.rpc("delete_comment", this.auth({ p_comment: cid })); b.closest("[data-c]").remove(); }]]
-          : [[w("report"), async () => { await this.rpc("report_comment", this.auth({ p_comment: cid })); this.toast(w("reported")); }]]);
+          : [[w("report"), async () => { await this.rpc("report_comment", this.auth({ p_comment: cid })); this.toast(w("reported")); }],
+             ...(master ? [[w("master_hide_post"), async () => { await this.rpc("master_hide_comment", this.auth({ p_comment: cid, p_hidden: true })); b.closest("[data-c]").remove(); }]] : [])];
+        b.onclick = () => this.menu(b, items);
       }
     }
   },
@@ -623,8 +867,10 @@ const App = {
       : `<div class="panel center"><img class="px" src="assets/mascot_idle.png" width="90" alt=""><p>${w("no_friends")}</p>
           <button class="btn" id="shareShop">${w("share_shop")}</button></div>`;
     if (out.length) html += `<h2 class="sec">${w("outgoing")}</h2><div class="list">${out.map(f => row(f, `<button class="btn small ghost" data-cancel>${w("cancel")}</button>`)).join("")}</div>`;
+    html += `<h2 class="sec">${w("friends_board")}</h2><div id="frBoard"><div class="skel short"></div></div>`;
     html += `<a class="row link" href="#blocks"><span class="grow"><b>${w("blocks")}</b><small class="muted">${w("blocks_s")}</small></span><span class="chev">›</span></a>`;
     this.page(html);
+    this.loadFriendsBoard();
     $("shareShop") && ($("shareShop").onclick = () => this.share(Lavka.t("brand") + " — " + this.site(), this.site()));
     for (const b of document.querySelectorAll("[data-ans]")) b.onclick = () => this.act(b, async () => {
       await this.rpc("friend_answer", this.auth({ p_from: b.closest("[data-p]").dataset.p, p_accept: b.dataset.ans === "1" })); this.route();
@@ -650,6 +896,21 @@ const App = {
         } catch (e) { $("fres").innerHTML = `<p class="muted pad">${esc(e.message)}</p>`; }
       }, 300);
     };
+  },
+  async loadFriendsBoard(game = "brick-tower") {
+    const box = $("frBoard");
+    if (!box) return;
+    const mode = game === "super-ko-boxing-2" ? "arcade" : "endless";
+    try {
+      const rows = await this.rpc("friends_board", this.auth({ p_game: game, p_mode: mode }));
+      const sw = `<div class="chips" style="margin:6px 0 10px">
+        <button class="chip small" data-fbg="brick-tower" aria-pressed="${game === "brick-tower"}">${w("g_brick")}</button>
+        <button class="chip small" data-fbg="super-ko-boxing-2" aria-pressed="${game === "super-ko-boxing-2"}">${w("g_box")}</button></div>`;
+      box.innerHTML = sw + (rows && rows.length ? `<div class="list">${rows.map(r => `<a class="row" href="#player/${r.player_id}">
+        <span class="place p${r.place}">${r.place}</span>${this.av(r, 38)}<b class="grow">${esc(r.nick)}</b><b>${scoreTxt(game, mode, r.waves)}</b></a>`).join("")}</div>`
+        : `<p class="muted pad">${w("board_empty")}</p>`);
+      for (const btn of box.querySelectorAll("[data-fbg]")) btn.onclick = () => this.loadFriendsBoard(btn.dataset.fbg);
+    } catch (e) { box.innerHTML = `<p class="muted pad">—</p>`; }
   },
   async blocks() {
     if (this.needProfile()) return;
@@ -685,6 +946,21 @@ const App = {
       $("gInv").focus();
       $("gGo").onclick = () => { location.hash = "#join/" + $("gInv").value.trim(); };
     };
+  },
+  async loadFriendsBoard(game = "brick-tower") {
+    const box = $("frBoard");
+    if (!box) return;
+    const mode = game === "super-ko-boxing-2" ? "arcade" : "endless";
+    try {
+      const rows = await this.rpc("friends_board", this.auth({ p_game: game, p_mode: mode }));
+      const sw = `<div class="chips" style="margin:6px 0 10px">
+        <button class="chip small" data-fbg="brick-tower" aria-pressed="${game === "brick-tower"}">${w("g_brick")}</button>
+        <button class="chip small" data-fbg="super-ko-boxing-2" aria-pressed="${game === "super-ko-boxing-2"}">${w("g_box")}</button></div>`;
+      box.innerHTML = sw + (rows && rows.length ? `<div class="list">${rows.map(r => `<a class="row" href="#player/${r.player_id}">
+        <span class="place p${r.place}">${r.place}</span>${this.av(r, 38)}<b class="grow">${esc(r.nick)}</b><b>${scoreTxt(game, mode, r.waves)}</b></a>`).join("")}</div>`
+        : `<p class="muted pad">${w("board_empty")}</p>`);
+      for (const btn of box.querySelectorAll("[data-fbg]")) btn.onclick = () => this.loadFriendsBoard(btn.dataset.fbg);
+    } catch (e) { box.innerHTML = `<p class="muted pad">—</p>`; }
   },
   async join(code) {
     if (!this.me) { this.pending = code; this.page(this.head(w("join_t")) + this.welcomeCard()); this.bindWelcome(); return; }
@@ -812,9 +1088,43 @@ const App = {
       this.rpc("avatar_get", { p_player: id, p_id: viewer, p_code: this.me ? this.me.code : null }).catch(() => null),
       this.rpc("wall_list", { p_owner: id, p_viewer: viewer, p_limit: 30 }).catch(() => null)]);
     if (!p) { this.page(this.head("—", "#friends") + `<p class="empty">—</p>`); return; }
+    const cat = this.cat || await Lavka.loadCatalog(); this.cat = cat;
     const mine = this.me && this.me.id === id;
+    const isMaster = this.info && this.info.is_master;
     const can = p.can || { stats: true, battles: true, wall: true };
-    const big = photo && photo.orig ? `<img class="photo" src="data:image/jpeg;base64,${photo.orig}" alt="">` : this.av(p, 96, "big");
+    const hasRealPhoto = !!(photo && photo.orig);
+    const big = hasRealPhoto
+      ? `<button type="button" class="photo-btn" id="pZoom"><img class="photo" src="data:image/jpeg;base64,${photo.orig}" alt=""></button>`
+      : this.av(p, 96, "big");
+
+    const SOCIAL_ACH = ["reviewer", "critic", "writer", "talker", "popular", "liked50", "veteran", "friendly", "master"];
+    const GAME_ACH = ["first_run", "first_win", "waves10", "waves20", "waves30", "kills100", "kills1000", "boss1", "boss10", "daily1", "daily_top", "top10", "champion"];
+    const BOX_ACH = ["box_first_fight", "box_first_win", "box_circuit_champ", "box_ko10", "box_ko50", "box_lko1", "box_lko10", "box_endurance5", "box_endurance10", "box_arcade25", "box_top10", "box_champion"];
+    const gameAchIds = (gid) => gid === "super-ko-boxing-2" ? BOX_ACH : (gid === "jacksmith" || gid === "superfighters") ? [] : GAME_ACH;
+
+    const gamesList = p.games || [];
+    const socialEarned = SOCIAL_ACH.filter(x => (p.achievements || []).includes(x)).length;
+    let gEarned = 0, gTotal = 0;
+    if (can.stats) {
+      for (const g of gamesList) {
+        const ids = gameAchIds(g.game);
+        gTotal += ids.length;
+        gEarned += ids.filter(x => (g.achievements || []).includes(x)).length;
+      }
+    }
+    const trEarned = socialEarned + gEarned, trTotal = SOCIAL_ACH.length + gTotal;
+    const trPct = trTotal ? Math.round(trEarned * 100 / trTotal) : 0;
+    const totalSec = gamesList.reduce((s, g) => s + (g.seconds || 0), 0);
+    const pts = p.points || 0;
+    const lvl = 1 + Math.floor(pts / 15);
+    const nextCap = pts < 10 ? 10 : pts < 40 ? 40 : pts < 120 ? 120 : pts < 300 ? 300 : null;
+    const prevCap = pts < 10 ? 0 : pts < 40 ? 10 : pts < 120 ? 40 : pts < 300 ? 120 : 300;
+    const xpPct = nextCap ? Math.min(100, Math.round((pts - prevCap) * 100 / (nextCap - prevCap))) : 100;
+
+    const fav = [...gamesList].sort((a, b) => (b.seconds || 0) - (a.seconds || 0))[0];
+    const favApp = fav && cat && cat.apps.find(a => a.id === fav.game);
+    const bgArt = favApp ? (Lavka.thumb(favApp.poster || (favApp.screenshots || [])[0] || "")) : "";
+
     let btns = "";
     if (rel) {
       btns = rel.state === "friend" ? `<button class="btn ghost small" data-fr="remove">${w("remove_friend")}</button>`
@@ -825,8 +1135,14 @@ const App = {
     const shown = p.showcase || [];
     const chip = (k) => mine ? `<button class="badge pick" data-sc="${esc(k)}" aria-pressed="${shown.includes(k)}">🏅 ${esc(this.achName(k))}</button>`
       : `<span class="badge">🏅 ${esc(this.achName(k))}</span>`;
-    const games = (p.games || []).map(g => {
-      const cells = g.game === "jacksmith"
+
+    const gameCard = (g) => {
+      const isPlaytimeOnly = g.game === "jacksmith" || g.game === "superfighters";
+      const ids = gameAchIds(g.game);
+      const ge = ids.filter(x => (g.achievements || []).includes(x)).length, gt = ids.length;
+      const gpct = gt ? Math.round(ge * 100 / gt) : 0;
+      const app = cat && cat.apps.find(a => a.id === g.game);
+      const cells = isPlaytimeOnly
         ? [[this.dur(g.seconds || 0), w("w_time")]]
         : g.game === "super-ko-boxing-2"
         ? [[g.best_arcade != null ? ptsTxt(g.best_arcade) : null, w("bx_arcade")],
@@ -834,10 +1150,18 @@ const App = {
            [g.best_circuit != null ? `${g.best_circuit}/17` : null, w("bx_circuit")],
            [g.runs, w("bx_bouts")], [g.wins, w("w_wins")], [g.kills, w("bx_kos")]]
         : [[g.best_endless, w("w_best")], [g.runs, w("runs")], [g.wins, w("w_wins")], [g.kills, w("w_kills")]];
-      return `<div class="panel"><b>${esc(this.gameName(g.game))}</b>
-      <div class="stats small">${cells.filter(x => x[0] != null).map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>
-      ${(g.achievements || []).length ? `<div class="chips">${g.achievements.map(chip).join("")}</div>` : ""}</div>`;
-    }).join("");
+      return `<div class="panel">
+        <div class="row" style="padding:0 0 8px;border:0">
+          ${app ? `<img class="icon sm" src="${esc(app.icon)}" alt="">` : ""}
+          <div class="grow"><b>${esc(this.gameName(g.game))}</b><small class="muted">${w("w_time")}: ${this.dur(g.seconds || 0)}</small></div>
+          ${gt ? `<span class="badge">${ge}/${gt} · ${gpct}%</span>` : ""}
+        </div>
+        ${gt ? `<div class="xpbar"><i style="width:${gpct}%"></i></div>` : ""}
+        <div class="stats small" style="margin-top:8px">${cells.filter(x => x[0] != null).map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>
+        ${(g.achievements || []).length ? `<div class="chips">${g.achievements.map(chip).join("")}</div>` : ""}
+      </div>`;
+    };
+
     const rc = (r) => {
       const n = r.waves || 0;
       const isBox = r.game === "super-ko-boxing-2" || ["arcade", "endurance", "circuit", "challenge", "sparring"].includes(r.mode);
@@ -852,25 +1176,89 @@ const App = {
       return `<div class="row"><span class="nicon">${r.kind === "arena" ? "⚔️" : isBox ? "🥊" : "🧱"}</span><span class="grow"><b>${t}</b>
         <small class="muted">${this.ago(r.at)}</small></span><span class="badge${r.won ? " ok" : ""}">${r.won ? w("rc_win") : w("rc_play")}</span></div>`;
     };
-    this.page(this.head(p.nick, mine ? "#me" : "#friends/people") + `<div class="panel center profile">${big}
-      <h2>${esc(p.nick)} ${p.is_master ? `<span class="badge new">${w("master")}</span>` : ""}</h2>
-      ${p.status_text ? `<p>${esc(p.status_text)}</p>` : ""}
-      <p class="muted">${esc(rank(p.title))} · ${w("points", { n: p.points })} · ${w("since", { d: new Date(p.since).toLocaleDateString(Lavka.lang === "ru" ? "ru-RU" : "en-GB", { month: "long", year: "numeric" }) })}</p>
-      ${p.about ? `<p>${esc(p.about)}</p>` : ""}<div class="btns center">${btns}${mine ? `<a class="btn small" href="#edit">${w("me_edit")}</a>` : ""}</div></div>
-      <div id="cmpBox"></div>
-      <div class="panel row herocard">${this.hero(p.look, 72, "big")}<span class="grow"><b>${w("hero_t")}</b>
-        ${p.league ? `<span>${this.league(p.league)}${p.elo != null ? ` <small class="muted">· ${w("rating", { n: p.elo })}</small>` : ""}</span>` : ""}
-        <small class="muted">${p.arena_games ? w("arena_n", { g: p.arena_games, w: p.arena_wins || 0 }) : w("arena_0")}</small></span></div>
-      ${shown.length || mine ? `<h2 class="sec">${w("showcase")}</h2>${shown.length ? `<div class="chips showcase">${shown.map(k =>
-        `<span class="badge big">🏅 ${esc(this.achName(k))}</span>`).join("")}</div>` : `<p class="muted">${w("showcase_e")}</p>`}
-        ${mine ? `<p class="muted small">${w("showcase_s")}</p>` : ""}` : ""}
-      ${(p.achievements || []).length ? `<h2 class="sec">${w("achievements")}</h2><div class="chips">${p.achievements.map(chip).join("")}</div>` : ""}
-      <h2 class="sec">${w("recent")}</h2>${!can.battles ? `<p class="muted">${w("recent_hid")}</p>`
-        : (p.recent || []).length ? `<div class="list">${p.recent.map(rc).join("")}</div>` : `<p class="muted">${w("recent_e")}</p>`}
-      <h2 class="sec">${w("games")}</h2>${!can.stats ? `<p class="muted">${w("stats_hid")}</p>` : games || `<p class="muted">—</p>`}
-      ${wall !== null ? `<h2 class="sec">${w("wall")}</h2><div id="wallBox">${this.wallInner(wall, can.wall, mine)}</div>` : ""}`);
+
+    const ptab = this._ptab || "overview";
+    const tabContent = () => {
+      if (ptab === "games") {
+        return `<h2 class="sec">${w("games")}</h2>` + (!can.stats ? `<p class="muted">${w("stats_hid")}</p>`
+          : (gamesList.length ? gamesList.map(gameCard).join("") : `<p class="muted">—</p>`));
+      }
+      if (ptab === "trophies") {
+        return `<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <b>${w("trophies_total")}</b><span class="badge">${trEarned}/${trTotal} · ${trPct}%</span></div>
+            <div class="xpbar"><i style="width:${trPct}%"></i></div></div>
+          ${(p.achievements || []).length ? `<h2 class="sec">${w("achievements")}</h2><div class="chips">${p.achievements.map(chip).join("")}</div>` : ""}
+          ${can.stats ? gamesList.filter(g => (g.achievements || []).length).map(g =>
+            `<h2 class="sec">${esc(this.gameName(g.game))}</h2><div class="chips">${g.achievements.map(chip).join("")}</div>`).join("") : ""}`;
+      }
+      if (ptab === "posts") {
+        return `<div class="stats mini"><div><b>${p.runs ?? "—"}</b><span>${w("runs")}</span></div>
+            <div><b>${p.posts || 0}</b><span>${w("tab_posts")}</span></div>
+            <div><b>${p.reviews || 0}</b><span>${w("mk_review")}</span></div>
+            <div><b>${p.likes || 0}</b><span>${w("w_likes")}</span></div></div>
+          <div id="plPosts"><div class="skel short"></div></div>`;
+      }
+      // overview
+      return `<div id="cmpBox"></div>
+        ${fav && can.stats ? `<h2 class="sec">${w("fav_game")}</h2>${gameCard(fav)}` : ""}
+        <div class="panel row herocard">${this.hero(p.look, 72, "big")}<span class="grow"><b>${w("hero_t")}</b>
+          ${p.league ? `<span>${this.league(p.league)}${p.elo != null ? ` <small class="muted">· ${w("rating", { n: p.elo })}</small>` : ""}</span>` : ""}
+          <small class="muted">${p.arena_games ? w("arena_n", { g: p.arena_games, w: p.arena_wins || 0 }) : w("arena_0")}</small></span></div>
+        ${shown.length || mine ? `<h2 class="sec">${w("showcase")}</h2>${shown.length ? `<div class="chips showcase">${shown.map(k =>
+          `<span class="badge big">🏅 ${esc(this.achName(k))}</span>`).join("")}</div>` : `<p class="muted">${w("showcase_e")}</p>`}
+          ${mine ? `<p class="muted small">${w("showcase_s")}</p>` : ""}` : ""}
+        <h2 class="sec">${w("recent")}</h2>${!can.battles ? `<p class="muted">${w("recent_hid")}</p>`
+          : (p.recent || []).length ? `<div class="list">${p.recent.map(rc).join("")}</div>` : `<p class="muted">${w("recent_e")}</p>`}
+        ${wall !== null ? `<h2 class="sec">${w("wall")}</h2><div id="wallBox">${this.wallInner(wall, can.wall, mine)}</div>` : ""}`;
+    };
+
+    this.page(this.head(p.nick, mine ? "#me" : "#friends/people")
+      + `<div class="panel profile p-banner">
+          ${bgArt ? `<div class="pb-bg" style="background-image:url('${esc(bgArt)}')"></div>` : ""}
+          <div class="pb-in">
+            ${big}
+            <div class="pb-title">
+              <h2>${esc(p.nick)} ${p.is_master ? `<span class="badge new">${w("master")}</span>` : ""} <span class="lvl-pill">${w("lvl")} ${lvl}</span></h2>
+              ${p.status_text ? `<p style="margin:2px 0">${esc(p.status_text)}</p>` : ""}
+              <p class="muted small">${esc(rank(p.title))} · ${w("points", { n: pts })} · ${w("since", { d: new Date(p.since).toLocaleDateString(Lavka.lang === "ru" ? "ru-RU" : "en-GB", { month: "long", year: "numeric" }) })}</p>
+            </div>
+            <div class="xpbar" title="${pts}${nextCap ? " / " + nextCap : ""}"><i style="width:${xpPct}%"></i></div>
+            ${p.about ? `<p style="margin:8px 0 0">${esc(p.about)}</p>` : ""}
+            <div class="btns center" style="margin-top:10px">${btns}${mine ? `<a class="btn small" href="#edit">${w("me_edit")}</a>` : ""}
+              ${isMaster && !mine ? `<button class="btn small ghost danger" id="pHidePl">${w("master_hide_pl")}</button>` : ""}</div>
+          </div>
+        </div>`
+      + `<div class="stats mini">
+          <div><b>${trEarned}/${trTotal}</b><span>${w("trophies")} · ${trPct}%</span></div>
+          <div><b>${this.dur(totalSec)}</b><span>${w("playtime_total")}</span></div>
+          <div><b>${gamesList.length}</b><span>${w("games_cnt")}</span></div>
+          <div><b>${p.elo != null ? p.elo : (p.runs ?? "—")}</b><span>${p.elo != null ? w("elo_lbl") : w("runs")}</span></div>
+        </div>`
+      + `<div class="chips sub">${[["overview", "tab_overview"], ["games", "tab_games"], ["trophies", "tab_trophies"], ["posts", "tab_posts"]].map(([k, lbl]) =>
+          `<button class="chip" data-ptab="${k}" aria-pressed="${ptab === k}">${w(lbl)}</button>`).join("")}</div>`
+      + `<div id="pTabBody">${tabContent()}</div>`);
+
     this.heroFill();
     this.bindWall(id, can.wall, mine);
+
+    if ($("pZoom") && hasRealPhoto) $("pZoom").onclick = () => Lavka.zoom(`data:image/jpeg;base64,${photo.orig}`);
+    for (const b of document.querySelectorAll("[data-ptab]")) b.onclick = () => {
+      this._ptab = b.dataset.ptab;
+      this.player(id);
+    };
+    if (ptab === "posts") {
+      this.rpc("feed", { p_viewer: viewer, p_limit: 50 }).then(rows => {
+        const box = $("plPosts"); if (!box) return;
+        const mineRows = (rows || []).filter(x => x.player_id === id);
+        for (const r of mineRows) this.posts.set(r.id, r);
+        box.innerHTML = mineRows.length ? mineRows.map(r => this.postCard(r)).join("") : `<p class="muted">${w("no_feed_posts")}</p>`;
+        this.bindPosts();
+      }).catch(() => { if ($("plPosts")) $("plPosts").innerHTML = ""; });
+    }
+    if ($("pHidePl")) $("pHidePl").onclick = (e) => this.act(e.target, async () => {
+      await this.rpc("master_hide_player", this.auth({ p_target: id, p_hidden: true }));
+      this.toast("✓"); location.hash = "#friends/people";
+    });
     for (const b of document.querySelectorAll("[data-fr]")) b.onclick = () => this.act(b, async () => {
       const k = b.dataset.fr;
       if (k === "add") await this.rpc("friend_request", this.auth({ p_target: id }));
@@ -888,7 +1276,7 @@ const App = {
       if (box.innerHTML) { box.innerHTML = ""; return; }
       const me = await this.rpc("player_profile", { p_player: this.me.id, p_viewer: this.me.id });
       box.innerHTML = this.cmpTable(me, p);
-      box.scrollIntoView({ behavior: "smooth", block: "start" });   // иначе таблица ниже края экрана — будто ничего не случилось
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
     });
     if ($("pMenu")) $("pMenu").onclick = () => this.menu($("pMenu"), [
       [rel.blocked ? w("unblock") : w("block"), async () => { await this.rpc("block_player", this.auth({ p_target: id, p_on: !rel.blocked })); this.toast(rel.blocked ? "✓" : w("blocked")); this.route(); }],
@@ -938,6 +1326,21 @@ const App = {
     for (const b of box.querySelectorAll("[data-wd]")) b.onclick = () => {
       if (confirm(w("wall_del"))) this.act(b, async () => redraw(await this.rpc("wall_delete", this.auth({ p_post: +b.dataset.wd }))));
     };
+  },
+  async loadFriendsBoard(game = "brick-tower") {
+    const box = $("frBoard");
+    if (!box) return;
+    const mode = game === "super-ko-boxing-2" ? "arcade" : "endless";
+    try {
+      const rows = await this.rpc("friends_board", this.auth({ p_game: game, p_mode: mode }));
+      const sw = `<div class="chips" style="margin:6px 0 10px">
+        <button class="chip small" data-fbg="brick-tower" aria-pressed="${game === "brick-tower"}">${w("g_brick")}</button>
+        <button class="chip small" data-fbg="super-ko-boxing-2" aria-pressed="${game === "super-ko-boxing-2"}">${w("g_box")}</button></div>`;
+      box.innerHTML = sw + (rows && rows.length ? `<div class="list">${rows.map(r => `<a class="row" href="#player/${r.player_id}">
+        <span class="place p${r.place}">${r.place}</span>${this.av(r, 38)}<b class="grow">${esc(r.nick)}</b><b>${scoreTxt(game, mode, r.waves)}</b></a>`).join("")}</div>`
+        : `<p class="muted pad">${w("board_empty")}</p>`);
+      for (const btn of box.querySelectorAll("[data-fbg]")) btn.onclick = () => this.loadFriendsBoard(btn.dataset.fbg);
+    } catch (e) { box.innerHTML = `<p class="muted pad">—</p>`; }
   },
   // Мастеру: все игроки (без кодов и личных данных), с поиском по нику.
   async mplayers() {
@@ -998,7 +1401,7 @@ const App = {
   },
   badge(n) {
     const b = $("nbadge");
-    for (const el of [b, $("nb2")]) if (el) { el.textContent = n > 9 ? "9+" : n; el.hidden = !n; }
+    for (const el of [b, $("nb2"), $("fbadge")]) if (el) { el.textContent = n > 9 ? "9+" : n; el.hidden = !n; }
     if (navigator.setAppBadge) (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
   },
 
@@ -1021,21 +1424,43 @@ const App = {
         <button class="btn small" id="visOk">${w("vis_ok")}</button><button class="btn small ghost" id="visHide">${w("vis_hide")}</button></div></div>` : "";
     const remind = this.me && (typeof Acc === "object") && !Acc.saved() ? `<a class="panel tip row" href="#accounts"><span class="nicon">🔑</span>
         <span class="grow"><b>${w("save_t")}</b><small class="muted">${w("save_remind")}</small></span><span class="chev">›</span></a>` : "";
+
+    const achList = typeof ShopAch !== "undefined" ? ShopAch.list() : [];
+    const unlocked = typeof ShopAch !== "undefined" ? ShopAch.unlocked() : [];
+    const achTot = achList.length || 6;
+    const achPct = Math.round(unlocked.length * 100 / achTot);
+    const achHtml = achList.length ? `<div class="sec-head"><h2 class="sec">${w("shop_ach")}</h2><span class="muted small">${w("shop_ach_sub", { x: unlocked.length, n: achTot })}</span></div>
+      <div class="xpbar" style="margin-bottom:10px"><i style="width:${Math.max(3, achPct)}%"></i></div>
+      <div class="ach-row">${achList.filter(a => a.id !== "secret" || unlocked.includes(a.id)).map(a => {
+        const on = unlocked.includes(a.id), en = Lavka.lang === "en";
+        return `<div class="ach-card tier-${a.tier}${on ? " on" : ""}">
+          <div class="ach-ic">${Lavka.shoe}</div>
+          <b>${esc(en ? a.en : a.ru)}</b>
+          <small>${on ? esc(en ? a.descEn : a.descRu) : "?"}</small>
+        </div>`;
+      }).join("")}</div>` : "";
+
     this.page(this.head(w("tab_me")) + top + vis + remind + `<div class="list">
         ${this.me ? row("#notes", "🔔", w("notes"), "", '<span class="badge new" id="nb2" hidden></span>') : ""}
         ${row("#friends", "👑", w("friends") + " · " + w("groups"), w("friends_s"))}
         ${this.me ? row("#week", "📅", w("week"), w("week_s")) : ""}
         ${this.me && (typeof Acc === "object") ? row("#accounts", "🔗", w("acc_t"), w("acc_s")) : ""}
       </div><div class="list">
+        <button type="button" class="row link" id="mineCon"><span class="nicon">🎮</span><span class="grow"><b>${w("console_open")}</b><small class="muted">${w("console_s")}</small></span><span class="chev">›</span></button>
         ${row("#ideas", "⭐", w("ideas_t"), w("ideas_s"))}
         ${master ? row("#inbox", "📬", w("inbox_t"), "") + row("#moder", "🛡", w("moder_t"), w("moder_s"))
           + row("#deaths", "📉", w("deaths_t"), w("deaths_s")) + row("#mplayers", "👥", w("mp_t"), w("mp_s")) : ""}
-      </div><div class="list">
+      </div>${achHtml}<div class="list">
         ${row("#settings", "⚙️", w("settings"), w("push") + " · " + w("lang_t"))}
+        ${row("#share", "📤", w("share_t"), w("share_s"))}
         ${row("#roadmap", "🗓", w("road_t"), w("road_s"))}
         ${row("#about", "ℹ️", w("about_t"), w("about_s"))}
         ${row("#help", "❓", w("help"), w("help_s"))}
       </div>`);
+    if ($("mineCon")) $("mineCon").onclick = () => {
+      if (typeof Prefs !== "undefined") Prefs.set({ consoleMode: true });
+      if (typeof ConsoleOS === "object") ConsoleOS.enter();
+    };
     if ($("visOk")) $("visOk").onclick = () => { Lavka.store("vis_seen", "1"); $("visTip").remove(); };
     if ($("visHide")) $("visHide").onclick = (e) => this.act(e.target, async () => {
       await this.rpc("set_privacy", this.auth({ p_people: false })); Lavka.store("vis_seen", "1"); await this.refreshMe(); $("visTip").remove();
@@ -1048,11 +1473,42 @@ const App = {
     const i = this.info || {};
     const frames = i.frames || [""];
     const pr = i.privacy || {};
+    const prof = await this.rpc("player_profile", { p_player: this.me.id, p_viewer: this.me.id }).catch(() => null);
+    const myGames = (prof && prof.games) || [];
+    const totalSec = myGames.reduce((s, g) => s + (g.seconds || 0), 0);
+    const totalAch = ((prof && prof.achievements) || []).length + myGames.reduce((s, g) => s + (g.achievements || []).length, 0);
+
     const sw = (k, on, label) => `<label class="switch"><span>${label}</span><input type="checkbox" data-pr="${k}" ${on ? "checked" : ""}><i></i></label>`;
     const who = (k, v, label) => `<label class="field"><span>${label}</span><select class="inp" data-who="${k}">${["all", "friends", "none"].map(o =>
       `<option value="${o}" ${(v || "all") === o ? "selected" : ""}>${w("who")[o]}</option>`).join("")}</select></label>`;
-    this.page(this.head(w("profile_t"), "#me") + `<a class="row link panel" href="#player/${this.me.id}"><span class="nicon">🏅</span>
-        <b class="grow">${w("achievements")} · ${w("games")}</b><span class="chev">›</span></a><div class="panel">
+
+    const gamesHtml = myGames.length ? `<div class="panel"><b>${w("games_in_prof")}</b><div class="list" style="margin:8px 0 0;border:0">
+      ${myGames.map(g => {
+        const app = this.cat && this.cat.apps.find(a => a.id === g.game);
+        const isPlaytimeOnly = g.game === "jacksmith" || g.game === "superfighters";
+        const bestStr = isPlaytimeOnly ? "" : g.game === "super-ko-boxing-2"
+          ? (g.best_arcade != null ? ptsTxt(g.best_arcade) : g.best_endurance != null ? winsTxt(g.best_endurance) : g.best_circuit != null ? `${g.best_circuit}/17` : "")
+          : (g.best_endless != null ? wavesTxt(g.best_endless) : "");
+        return `<a class="row" href="#player/${this.me.id}">${app ? `<img class="icon sm" src="${esc(app.icon)}" alt="">` : ""}
+          <span class="grow"><b>${esc(this.gameName(g.game))}</b>
+          <small class="muted">${w("w_time")}: ${this.dur(g.seconds || 0)}${bestStr ? " · " + w("best", { n: bestStr }).replace("рекорд ", "") : ""}</small></span><span class="chev">›</span></a>`;
+      }).join("")}</div></div>` : "";
+
+    this.page(this.head(w("profile_t"), "#me")
+      + `<div class="panel profile p-banner"><div class="pb-in">
+          ${this.av({ ...this.me, frame: i.frame }, 76, "big")}
+          <h2 style="margin-top:8px">${esc(this.me.nick)} ${i.is_master ? `<span class="badge new">${w("master")}</span>` : ""}</h2>
+          ${i.status_text ? `<p class="muted" style="margin:2px 0">«${esc(i.status_text)}»</p>` : ""}
+          <div class="stats mini" style="margin-top:10px">
+            <div><b>${totalAch}</b><span>${w("trophies")}</span></div>
+            <div><b>${this.dur(totalSec)}</b><span>${w("playtime_total")}</span></div>
+            <div><b>${frames.length}</b><span>${w("frame")}</span></div>
+            <div><b>${(prof && prof.points) || 0}</b><span>${w("cmp_pts")}</span></div>
+          </div>
+          <a class="btn wide" href="#player/${this.me.id}">★ ${w("open_showcase")}</a>
+        </div></div>`
+      + gamesHtml
+      + `<div class="panel">
         <label class="field"><span>${w("nick")}</span><input id="eNick" maxlength="16" value="${esc(this.me.nick)}"></label>
         <span class="lbl">${w("pick_av")}</span><div class="avgrid">${AVATARS.map(a =>
           `<button class="avpick" data-a="${a}" aria-pressed="${a === this.me.avatar}"><img class="px" src="assets/av/${a}.png" alt="${a}"></button>`).join("")}</div>
@@ -1120,41 +1576,178 @@ const App = {
     $("ePhoto").onchange = () => { const f = $("ePhoto").files[0]; if (f) Photo.open(f, $("crop")); };
   },
   async settings() {
+    const p = typeof Prefs !== "undefined" ? Prefs.get() : { theme: "SYSTEM", consoleEra: "PS5", consoleLayout: "XMB", consoleAccent: "GOLD", consoleSoundPack: "XMB", consoleOledDim: true, largeText: false, highContrast: false, reduceMotion: false, seasonal: true, sound: true, vibration: true };
+    const sw = (id, on, lbl) => `<label class="switch"><span>${lbl}</span><input type="checkbox" id="${id}" ${on ? "checked" : ""}><i></i></label>`;
+    const master = this.info && this.info.is_master;
     this.page(this.head(w("settings"), "#me")
+      + `<h2 class="sec">${w("appear_t")}</h2><div class="panel">
+          <span class="lbl">${w("theme_t")}</span>
+          <div class="chips" style="margin-bottom:10px">${[["SYSTEM", w("theme_sys")], ["LIGHT", w("theme_light")], ["DARK", w("theme_dark")]].map(([k, t]) =>
+            `<button class="chip small" data-th="${k}" aria-pressed="${p.theme === k}">${t}</button>`).join("")}</div>
+          <span class="lbl">${w("lang_t")}</span>
+          <div class="chips" style="margin-bottom:10px">${["ru", "en"].map(l =>
+            `<button class="chip small" data-l="${l}" aria-pressed="${Lavka.lang === l}">${l === "ru" ? "Русский" : "English"}</button>`).join("")}</div>
+          ${sw("sLarge", p.largeText, w("large_text"))}
+          ${sw("sCont", p.highContrast, w("high_contrast"))}
+          ${sw("sRed", p.reduceMotion, w("reduce_motion"))}
+          ${sw("sSeas", p.seasonal, w("seasonal"))}
+        </div>`
+      + `<h2 class="sec">${w("console")}</h2><div class="panel">
+          <p class="muted small" style="margin-top:0">${w("console_s")}</p>
+          <button class="btn wide" id="sConGo" style="margin-bottom:12px">🎮 ${w("console_open")}</button>
+          <span class="lbl">${w("console_era")}</span>
+          <div class="chips" style="margin-bottom:10px">${["PS5", "PS4", "PS3", "PS2", "PS1"].map(e =>
+            `<button class="chip small" data-era="${e}" aria-pressed="${p.consoleEra === e}">${e}</button>`).join("")}</div>
+          <span class="lbl">${w("console_layout")}</span>
+          <div class="chips" style="margin-bottom:10px">${[["XMB", w("layout_xmb")], ["SHELF", w("layout_shelf")]].map(([k, t]) =>
+            `<button class="chip small" data-clay="${k}" aria-pressed="${p.consoleLayout === k}">${t}</button>`).join("")}</div>
+          <span class="lbl">${w("console_accent")}</span>
+          <div class="chips" style="margin-bottom:10px">${[["GOLD", w("acc_gold")], ["CRYSTAL", w("acc_crystal")], ["PS5", w("acc_ps5")], ["SWITCH", w("acc_switch")]].map(([k, t]) =>
+            `<button class="chip small" data-cacc="${k}" aria-pressed="${p.consoleAccent === k}">${t}</button>`).join("")}</div>
+          <span class="lbl">${w("console_sfx")}</span>
+          <div class="chips" style="margin-bottom:10px">${[["XMB", w("sfx_xmb")], ["LAVKA", w("sfx_lavka")]].map(([k, t]) =>
+            `<button class="chip small" data-csfx="${k}" aria-pressed="${p.consoleSoundPack === k}">${t}</button>`).join("")}</div>
+          ${sw("sOled", p.consoleOledDim, w("console_dim"))}
+        </div>`
+      + `<h2 class="sec">${w("sound_vib_t")}</h2><div class="panel">
+          ${sw("sSnd", p.sound, w("sound_t"))}
+          ${sw("sVib", p.vibration, w("vib_t"))}
+          <button class="btn small ghost" id="sOnb" style="margin-top:10px">${w("replay_onb")}</button>
+        </div>`
       + `<h2 class="sec">${w("push")}</h2><div class="panel" id="push">${this.me ? '<div class="skel short"></div>' : `<p class="muted">${w("need_profile")}</p>`}</div>`
-      + `<h2 class="sec">${w("lang_t")}</h2><div class="panel"><div class="chips">${["ru", "en"].map(l =>
-          `<button class="chip" data-l="${l}" aria-pressed="${Lavka.lang === l}">${l === "ru" ? "Русский" : "English"}</button>`).join("")}</div></div>
-        <div class="list"><a class="row link" href="./"><span class="nicon">🏠</span><b class="grow">${w("site_t")}</b><span class="chev">›</span></a>
+      + `<h2 class="sec">${w("cache_t")}</h2><div class="panel"><button class="btn ghost wide" id="sClear">${w("clear_cache")}</button></div>`
+      + `<div class="list">
+        ${master ? `<a class="row link" href="#moder"><span class="nicon">🛡</span><b class="grow">${w("moder_t")}</b><span class="chev">›</span></a>` : ""}
+        <a class="row link" href="#ideas"><span class="nicon">⭐</span><b class="grow">${w("ideas_t")}</b><span class="chev">›</span></a>
+        <a class="row link" href="#help"><span class="nicon">❓</span><b class="grow">${w("help")}</b><span class="chev">›</span></a>
+        <a class="row link" href="./"><span class="nicon">🏠</span><b class="grow">${w("site_t")}</b><span class="chev">›</span></a>
         <a class="row link" href="#share"><span class="nicon">📤</span><span class="grow"><b>${w("share_t")}</b><small class="muted">${w("share_s")}</small></span><span class="chev">›</span></a>
         <a class="row link" href="privacy.html"><span class="nicon">🔒</span><span class="grow"><b>${w("privacy_t")}</b><small class="muted">${w("privacy_s")}</small></span><span class="chev">›</span></a></div>`);
-    for (const b of document.querySelectorAll("[data-l]")) b.onclick = () => Lavka.setLang(b.dataset.l);
-    const sh = document.querySelector('a[href="#share"]');
-    if (sh) sh.onclick = (e) => { e.preventDefault(); this.share(Lavka.t("brand") + " — " + this.site(), this.site()); };
+
+    const setPref = (patch) => { if (typeof Prefs !== "undefined") Prefs.set(patch); };
+    for (const b of document.querySelectorAll("[data-th]")) b.onclick = () => {
+      setPref({ theme: b.dataset.th });
+      for (const x of document.querySelectorAll("[data-th]")) x.setAttribute("aria-pressed", x === b);
+    };
+    for (const b of document.querySelectorAll("[data-l]")) b.onclick = () => setPref({ lang: b.dataset.l.toUpperCase() });
+    for (const b of document.querySelectorAll("[data-era]")) b.onclick = () => {
+      setPref({ consoleEra: b.dataset.era });
+      for (const x of document.querySelectorAll("[data-era]")) x.setAttribute("aria-pressed", x === b);
+    };
+    for (const b of document.querySelectorAll("[data-clay]")) b.onclick = () => {
+      setPref({ consoleLayout: b.dataset.clay });
+      for (const x of document.querySelectorAll("[data-clay]")) x.setAttribute("aria-pressed", x === b);
+    };
+    for (const b of document.querySelectorAll("[data-cacc]")) b.onclick = () => {
+      setPref({ consoleAccent: b.dataset.cacc });
+      for (const x of document.querySelectorAll("[data-cacc]")) x.setAttribute("aria-pressed", x === b);
+    };
+    for (const b of document.querySelectorAll("[data-csfx]")) b.onclick = () => {
+      setPref({ consoleSoundPack: b.dataset.csfx });
+      for (const x of document.querySelectorAll("[data-csfx]")) x.setAttribute("aria-pressed", x === b);
+    };
+    $("sLarge").onchange = (e) => setPref({ largeText: e.target.checked });
+    $("sCont").onchange = (e) => setPref({ highContrast: e.target.checked });
+    $("sRed").onchange = (e) => setPref({ reduceMotion: e.target.checked });
+    $("sSeas").onchange = (e) => setPref({ seasonal: e.target.checked });
+    $("sOled").onchange = (e) => setPref({ consoleOledDim: e.target.checked });
+    $("sSnd").onchange = (e) => setPref({ sound: e.target.checked });
+    $("sVib").onchange = (e) => setPref({ vibration: e.target.checked });
+    $("sOnb").onclick = () => { if (typeof Effects !== "undefined") Effects.onboardingModal(true); };
+    $("sConGo").onclick = () => {
+      setPref({ consoleMode: true });
+      if (typeof ConsoleOS === "object") ConsoleOS.enter();
+    };
+    $("sClear").onclick = async () => {
+      this.pixels.clear();
+      for (const k of Object.keys(localStorage)) if (k.startsWith("px_") || k.startsWith("dl_cache")) localStorage.removeItem(k);
+      if ("caches" in window) {
+        for (const k of await caches.keys()) if (k.startsWith("game-")) await caches.delete(k);
+      }
+      this.toast(w("cache_cleared"));
+    };
     if (this.me) Push.panel($("push"));
   },
 
-  // ---------- Каталог и страница изделия (та же, что на сайте) ----------
-  _kind: "all", _q: "",
+  // ---------- Каталог и поиск ----------
+  _kind: "all", _sort: "new", _q: "",
   async catalog() {
     const cat = this.cat || await Lavka.loadCatalog(); this.cat = cat;
     const ratings = await Lavka.ratings();
     this.page(this.head(w("tab_catalog")) + `<label class="search"><input id="cq" type="search" placeholder="${w("c_search")}" value="${esc(this._q)}" autocomplete="off"></label>
-      <div class="chips sub">${["all", "games", "ports", "tools"].map(k => `<button class="chip" data-k="${k}" aria-pressed="${this._kind === k}">${w("c_" + k)}</button>`).join("")}</div>
+      <div class="chips sub" style="margin-bottom:8px">${["all", "games", "ports", "tools"].map(k => `<button class="chip" data-k="${k}" aria-pressed="${this._kind === k}">${w("c_" + k)}</button>`).join("")}</div>
+      <div class="chips sub">${[["new", "sort_new"], ["rating", "sort_rating"], ["name", "sort_name"]].map(([s, lbl]) =>
+        `<button class="chip small" data-sort="${s}" aria-pressed="${this._sort === s}">${w(lbl)}</button>`).join("")}</div>
       <div id="clist"></div>`);
     const draw = () => {
       const q = this._q.toLowerCase();
-      const list = cat.apps.filter(a => (this._kind === "all" || (a.category || "games") === this._kind) &&
+      let list = cat.apps.filter(a => (this._kind === "all" || (a.category || "games") === this._kind) &&
         (!q || [a.name, a.name_en, a.tagline, a.tagline_en, a.description, a.description_en].some(x => (x || "").toLowerCase().includes(q))));
-      $("clist").innerHTML = list.length ? `<div class="list">${list.map(a => `<a class="row card-row" href="#app/${encodeURIComponent(a.id)}">
-          <img class="icon" src="${esc(a.icon)}" alt=""><span class="grow"><b>${esc(Lavka.L(a, "name"))}</b><span class="muted">${esc(Lavka.L(a, "tagline"))}</span>
-          <span class="meta">${Lavka.ratingHtml(ratings[a.id])} ${a.version_name ? esc(Lavka.t("version", { v: a.version_name })) + " · " + Lavka.fmtSize(a.size) : ""}</span></span>
-          <span class="chev">›</span></a>`).join("")}</div>` : `<p class="empty">${w("c_none")}</p>`;
+      list = [...list].sort((a, b) => {
+        if (this._sort === "rating") return ((ratings[b.id] && ratings[b.id].avg) || 0) - ((ratings[a.id] && ratings[a.id].avg) || 0);
+        if (this._sort === "name") return Lavka.L(a, "name").localeCompare(Lavka.L(b, "name"));
+        return String(b.updated || b.added || "").localeCompare(String(a.updated || a.added || ""));
+      });
+      $("clist").innerHTML = list.length ? `<div class="cat-grid">${list.map(a => {
+        const art = Lavka.coverFor(a) || (a.poster ? Lavka.thumb(a.poster) : "") || Lavka.thumb((Lavka.promoFor(a)[0] || (a.screenshots || [])[0] || ""));
+        const r = ratings[a.id], act = this._primaryAction(a);
+        return `<article class="app-card tappable">
+          <a class="ac-art" href="#app/${encodeURIComponent(a.id)}" style="background-image:url('${esc(art)}')">
+            ${this._catLabel(a)}
+            <div class="sc-chips">${r && r.count ? `<span>${Lavka.ratingHtml(r)}</span>` : ""}${a.size ? `<span>${esc(Lavka.fmtSize(a.size))}</span>` : ""}</div>
+          </a>
+          <div class="ac-body">
+            <img class="icon sm" src="${esc(a.icon)}" alt="">
+            <a class="grow" href="#app/${encodeURIComponent(a.id)}"><b>${esc(Lavka.L(a, "name"))}</b><small class="muted clamp2">${esc(Lavka.L(a, "tagline"))}</small></a>
+            <a class="btn small" data-act="${esc(a.id)}" href="${esc(act.href)}">${act.play ? "▶ " : ""}${act.label}</a>
+          </div>
+        </article>`;
+      }).join("")}</div>` : `<p class="empty">${w("c_none")}</p>`;
+      for (const el of $("clist").querySelectorAll("[data-act]")) {
+        el.addEventListener("click", () => {
+          if (typeof Prefs !== "undefined") Prefs.addRecent(el.dataset.act);
+          if (typeof ShopAch !== "undefined") ShopAch.unlock("first_install");
+        });
+      }
     };
     for (const b of document.querySelectorAll("[data-k]")) b.onclick = () => {
       this._kind = b.dataset.k; for (const x of document.querySelectorAll("[data-k]")) x.setAttribute("aria-pressed", x === b); draw();
     };
+    for (const b of document.querySelectorAll("[data-sort]")) b.onclick = () => {
+      this._sort = b.dataset.sort; for (const x of document.querySelectorAll("[data-sort]")) x.setAttribute("aria-pressed", x === b); draw();
+    };
     $("cq").oninput = () => { this._q = $("cq").value.trim(); draw(); };
     draw();
+  },
+  async search() {
+    const cat = this.cat || await Lavka.loadCatalog(); this.cat = cat;
+    const ratings = await Lavka.ratings();
+    this.page(this.head(w("search_t"), "#home") + `<label class="search"><input id="sq" type="search" placeholder="${w("c_search")}" autocomplete="off"></label><div id="sres"></div>`);
+    const inp = $("sq"); inp.focus();
+    const draw = () => {
+      const q = inp.value.trim().toLowerCase();
+      const list = (cat && cat.apps || []).filter(a => !q || [a.name, a.name_en, a.tagline, a.tagline_en, a.description, a.description_en].some(x => (x || "").toLowerCase().includes(q)));
+      $("sres").innerHTML = list.length ? `<div class="list">${list.map(a => `<a class="row card-row" href="#app/${encodeURIComponent(a.id)}">
+        <img class="icon sm" src="${esc(a.icon)}" alt=""><span class="grow"><b>${esc(Lavka.L(a, "name"))}</b><span class="muted clamp1">${esc(Lavka.L(a, "tagline"))}</span>
+        <span class="meta">${Lavka.ratingHtml(ratings[a.id])} ${a.version_name ? esc(Lavka.t("version", { v: a.version_name })) : ""}</span></span><span class="chev">›</span></a>`).join("")}</div>`
+        : `<div class="panel center"><img class="px" src="assets/mascot_idle.png" width="84" alt=""><p class="muted">${w("c_none")}</p></div>`;
+    };
+    inp.oninput = draw;
+    draw();
+  },
+  async sharePage() {
+    const url = this.site();
+    this.page(this.head(w("share_t"), "#me") + `<div class="panel center pryanik">
+      <img class="px" src="assets/qr.png" alt="QR" style="width:220px;border-radius:16px;margin:8px auto;display:block;background:#fff;padding:8px">
+      <h2>${esc(Lavka.t("brand"))}</h2>
+      <p class="muted">${w("share_qr_s")}</p>
+      <p class="code">${esc(url)}</p>
+      <div class="btns center">
+        <button class="btn" id="shLink">${w("share_shop")}</button>
+        <a class="btn ghost" href="assets/qr_card.png" download>${w("share_dl_card")}</a>
+      </div>
+    </div>`);
+    $("shLink").onclick = () => this.share(Lavka.t("brand") + " — " + url, url);
   },
   async appPage(id) {
     this.page(this.head("", "#catalog") + '<div id="apage"><div class="skel"></div></div>');
@@ -1180,12 +1773,25 @@ const App = {
   async about() {
     const cat = this.cat || await Lavka.loadCatalog(); this.cat = cat;
     const h = cat && cat.store && cat.store.history && cat.store.history[0];
+    const ver = (cat && cat.store && cat.store.version_name) || (h && h.version_name) || "5.2.0";
     this.page(this.head(w("about_t"), "#me") + `<div class="panel center"><img class="px" src="assets/stamp_256.png" alt="" width="96">
-        <h2>${esc(Lavka.t("brand"))}</h2><p>${esc(w("about_text"))}</p></div>
+        <h2>${esc(Lavka.t("brand"))}</h2>
+        <button type="button" class="ver-tap" id="aboutVer">v${esc(ver)}</button>
+        <p>${esc(w("about_text"))}</p></div>
       <div class="list">${w("about_pts").map(t => { const [k, d] = t.split(" — ");
         return `<div class="row"><span class="nicon" style="color:var(--gold-text)">${Lavka.shoe.replace("<svg", '<svg width="20" height="20"')}</span><span class="grow"><b>${esc(k)}</b> — ${esc(d)}</span></div>`; }).join("")}</div>
       ${h ? `<h2 class="sec">${w("whatsnew")} · v${esc(h.version_name)}</h2><div class="panel">${AppPage.changes(h)}</div>` : ""}
       <div class="btns"><a class="btn" href="#roadmap">${w("road_t")}</a><a class="btn ghost" href="#ideas">${w("ideas_t")}</a></div>`);
+    let taps = 0;
+    $("aboutVer").onclick = () => {
+      taps++;
+      if (typeof Sfx !== "undefined") Sfx.tick();
+      if (taps >= 3 && taps < 7) this.toast(w("secret_clue"));
+      if (taps >= 7) {
+        taps = 0;
+        if (typeof ShopAch !== "undefined") ShopAch.unlock("secret");
+      }
+    };
   },
   async roadmap() {
     const cat = this.cat || await Lavka.loadCatalog(); this.cat = cat;
@@ -1300,6 +1906,15 @@ const App = {
     $("bell").onclick = () => { location.hash = this.me ? "#notes" : "#me"; };
     this.cat = await Lavka.loadCatalog();
     if (this.me) await this.refreshMe();
+    if (typeof Prefs !== "undefined") {
+      Prefs.apply();
+      if (this.me) await Prefs.syncFromCloud();
+    }
+    if (typeof Effects !== "undefined") {
+      Effects.forgeIntro(() => {
+        if (!(typeof Prefs !== "undefined" && Prefs.get().consoleMode)) Effects.onboardingModal(false);
+      });
+    }
     this.route();
     this.ping(); this.here(); this.checkNotes();
     setInterval(() => { this.here(); this.checkNotes(); }, 120000);

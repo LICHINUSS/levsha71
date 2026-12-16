@@ -239,3 +239,23 @@ main.wrap { min-height: 80vh; }
   .app-head .icon:hover { animation: brickhop .42s ease-out; }
 }
 @keyframes brickhop { 0% { transform: none; } 35% { transform: translateY(-6px) rotate(-4deg); } 70% { transform: translateY(1px) rotate(1deg); } 100% { transform: none; } }
+
+/* Флагманская шапка изделия и галерея zoom */
+.detail-hero { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); background: var(--surface); margin-top: 8px; }
+.detail-art { position: absolute; inset: 0; background-size: cover; background-position: center; filter: blur(18px) saturate(1.2); transform: scale(1.12); opacity: .34; pointer-events: none; }
+.detail-bar { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 12px 14px 0; }
+.glass-btn { width: var(--touch); height: var(--touch); border-radius: 50%; border: 1px solid rgba(255,255,255,.22); background: rgba(20, 11, 7, .52);
+  color: #fff; display: inline-grid; place-items: center; font: 900 20px Nunito, sans-serif; text-decoration: none; cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.detail-head { position: relative; z-index: 2; display: grid; grid-template-columns: 92px 1fr; gap: 16px; align-items: center; padding: 14px 16px 18px; }
+.detail-head .icon { width: 92px; height: 92px; border-radius: 22px; }
+.detail-head h1 { font-size: clamp(24px, 4.5vw, 36px); }
+details.devnotes summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+details.devnotes summary::-webkit-details-marker { display: none; }
+details.devnotes summary::after { content: "›"; font-size: 20px; color: var(--text2); transition: transform .15s; }
+details.devnotes[open] summary::after { transform: rotate(90deg); }
+.zbox { position: relative; display: flex; align-items: center; justify-content: center; }
+.zbtn { position: absolute; width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(20, 11, 7, .75); color: #fff; font: 900 24px Nunito, sans-serif; cursor: pointer; display: grid; place-items: center; }
+.zclose { top: 10px; right: 10px; font-size: 18px; }
+.zprev { left: 10px; }
+.znext { right: 10px; }
+.zcnt { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); background: rgba(20, 11, 7, .75); color: #fff; border-radius: 99px; padding: 3px 12px; font: 800 13px Nunito, sans-serif; }

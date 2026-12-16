@@ -397,6 +397,9 @@
     setRemoteP2(action, pressed) {
       setLocalAction(2, action, Boolean(pressed), "remote");
     },
+    setGuestAction(action, pressed, sourceId = "kb") {
+      setAction(1, action, Boolean(pressed), sourceId);
+    },
     applyRemoteP2Mask,
     releaseRemoteP2() {
       releaseAllFor(2);
@@ -958,8 +961,10 @@
     if (editMode) updateEditorPropsBar();
 
     const guestTag = document.getElementById("sf-guest-badge");
+    const onlineHud = document.getElementById("sf-online-hud");
     if (guestTag) {
-      guestTag.hidden = !isGuest;
+      const hudShown = Boolean(onlineHud && !onlineHud.hidden);
+      guestTag.hidden = !isGuest || hudShown;
       if (isGuest) guestTag.textContent = isSpec ? "👁 РЕЖИМ ЗРИТЕЛЯ" : "ИГРОК 2 · ОНЛАЙН";
     }
 

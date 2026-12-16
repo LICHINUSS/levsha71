@@ -43,6 +43,8 @@ const T = {
     open_shop: "Открыть лавку", web_shop: "Лавка в браузере", nav_people: "Люди", nav_help: "Помощь", nav_me: "Моя лавка", nav_ideas: "Идеи", ideas_done_t: "Сделано по вашим идеям", idea_by: "по идее {n}", ideas_all: "Все идеи →",
     live_dl: "Сейчас в лавке: {n} · профилей: {p} · скачиваний: {d}", join_web: "Вступить в браузере",
     join_web_s: "Нет Android? Вступите в группу прямо в лавке в браузере — на iPhone и компьютере.",
+    dev_notes: "Заметки разработчика", downloads_lbl: "загрузок", sort_new: "Новые", sort_rating: "Оценка", sort_name: "А–Я",
+    console_mode: "Консоль", cat_game: "ИГРА", cat_port: "ПОРТ", cat_tool: "ПРИЛОЖ.", share: "Поделиться",
   },
   en: {
     brand: "Levsha's Shop", join_ios: "On iPhone the group opens in the shop right in the browser.",
@@ -79,6 +81,8 @@ const T = {
     open_shop: "Open the shop", web_shop: "Shop in the browser", nav_people: "People", nav_help: "Help", nav_me: "My shop", nav_ideas: "Ideas", ideas_done_t: "Done thanks to your ideas", idea_by: "idea by {n}", ideas_all: "All ideas →",
     live_dl: "In the shop now: {n} · profiles: {p} · downloads: {d}", join_web: "Join in the browser",
     join_web_s: "No Android? Join the group right in the browser shop — on iPhone or a computer.",
+    dev_notes: "Developer notes", downloads_lbl: "downloads", sort_new: "New", sort_rating: "Rating", sort_name: "A–Z",
+    console_mode: "Console", cat_game: "GAME", cat_port: "PORT", cat_tool: "APP", share: "Share",
   },
 };
 
@@ -129,35 +133,86 @@ const Lavka = {
 
   async loadCatalog() {
     let url = "catalog.json";
+    const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     const q = new URLSearchParams(location.search).get("cat");
-    if (q && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) url = q;   // проверка с пробным каталогом
-    try {
-      const r = await fetch(url, { cache: "no-store" });
-      this.catalog = await r.json();
-    } catch (e) {
-      const r = await caches.match("catalog.json").catch(() => null);   // без сети — сохранённый service worker'ом
-      if (r) { this.catalog = await r.json(); this.toast(this.t("offline")); }
+    if (q && local) url = q;   // проверка с пробным каталогом
+    const urls = local ? [url] : [
+      url,
+      "https://cdn.jsdelivr.net/gh/LICHINUSS/levsha71@main/catalog.json",
+      "https://raw.githubusercontent.com/LICHINUSS/levsha71/main/catalog.json",
+    ];
+    for (const u of urls) {
+      try {
+        const ac = new AbortController();
+        const tm = setTimeout(() => ac.abort(), 7000);
+        const r = await fetch(u, { cache: "no-store", signal: ac.signal });
+        clearTimeout(tm);
+        if (r.ok) { this.catalog = await r.json(); return this.catalog; }
+      } catch (e) { /* следующее зеркало */ }
     }
+    const r = await caches.match("catalog.json").catch(() => null);   // без сети — сохранённый service worker'ом
+    if (r) { this.catalog = await r.json(); this.toast(this.t("offline")); }
     return this.catalog;
   },
+  _isRetryable(fn) {
+    const pfx = ["player_", "friends_", "groups_", "feed", "reviews_", "review_", "ideas_",
+      "leaderboard", "notifications", "people", "store_prefs_", "presence_",
+      "save_get", "week_summary", "avatars_", "switches", "arena_", "online_", "stats_public", "master_death_stats"];
+    const wr = ["_create", "_delete", "_post", "_send", "_submit", "_add", "_vote", "_report", "_merge", "_reply", "_like", "_comment"];
+    return pfx.some(p => fn.startsWith(p)) && !wr.some(s => fn.endsWith(s));
+  },
   async rpc(fn, body = {}) {
-    const r = await fetch(API + fn, { method: "POST", body: JSON.stringify(body),
-      headers: { apikey: API_KEY, "Content-Type": "application/json" } });
-    if (!r.ok) throw new Error(fn + " " + r.status);
-    return r.json();
+    const once = async () => {
+      const r = await fetch(API + fn, { method: "POST", body: JSON.stringify(body),
+        headers: { apikey: API_KEY, "Content-Type": "application/json" } });
+      if (!r.ok) {
+        const err = new Error(fn + " " + r.status);
+        err.status = r.status;
+        throw err;
+      }
+      return r.json();
+    };
+    try { return await once(); }
+    catch (e) {
+      if (this._isRetryable(fn) && (!e.status || e.status >= 500)) {
+        await new Promise(ok => setTimeout(ok, 500));
+        return once();
+      }
+      throw e;
+    }
+  },
+  async _fetchReleases() {
+    const c = JSON.parse(this.store("dl_cache_v2") || "null");
+    if (c && Date.now() - c.at < 3600e3) return c;
+    const ac = new AbortController(); setTimeout(() => ac.abort(), 5000);
+    try {
+      const r = await fetch("https://api.github.com/repos/LICHINUSS/levsha71/releases?per_page=100", { signal: ac.signal });
+      if (!r.ok) return c || { n: null, apps: {} };
+      const rels = await r.json();
+      const apps = {}; let total = 0;
+      for (const rel of rels) {
+        for (const a of (rel.assets || [])) {
+          if (!a.name || !a.name.endsWith(".apk")) continue;
+          const cnt = a.download_count || 0;
+          total += cnt;
+          const idx = a.name.lastIndexOf("-");
+          const stem = idx > 0 ? a.name.slice(0, idx) : a.name;
+          apps[stem] = (apps[stem] || 0) + cnt;
+        }
+      }
+      const res = { n: total, apps, at: Date.now() };
+      this.store("dl_cache_v2", JSON.stringify(res));
+      return res;
+    } catch (e) { return c || { n: null, apps: {} }; }
   },
   /** Сколько раз скачали лавку и игры (GitHub считает сам; храним час). */
   async downloads() {
-    try {
-      const c = JSON.parse(this.store("dl_cache") || "null");
-      if (c && Date.now() - c.at < 3600e3) return c.n;
-      const ac = new AbortController(); setTimeout(() => ac.abort(), 5000);   // GitHub не ответил — без этой цифры
-      const r = await fetch("https://api.github.com/repos/LICHINUSS/levsha71/releases?per_page=100", { signal: ac.signal });
-      if (!r.ok) return c ? c.n : null;
-      const n = (await r.json()).reduce((s, rel) => s + rel.assets.reduce((t, a) => t + (a.name.endsWith(".apk") ? a.download_count : 0), 0), 0);
-      this.store("dl_cache", JSON.stringify({ n, at: Date.now() }));
-      return n;
-    } catch (e) { return null; }
+    const res = await this._fetchReleases();
+    return res ? res.n : null;
+  },
+  async appDownloads() {
+    const res = await this._fetchReleases();
+    return (res && res.apps) || {};
   },
   async ratings() {
     try { const list = await this.rpc("review_summaries"); return Object.fromEntries(list.map(x => [x.app_id, x])); }
@@ -189,14 +244,45 @@ const Lavka = {
     box.querySelector("button").onclick = close;
     setTimeout(close, 12000);
   },
-  /** Картинка крупно (нажать — закрыть). */
-  zoom(src) {
+  /** Картинка крупно с перелистыванием галереи (нажать — закрыть). */
+  zoom(src, gallery = null, index = 0) {
     let d = document.getElementById("zoom");
     if (!d) {
-      d = document.createElement("dialog"); d.id = "zoom"; d.innerHTML = '<img alt="">';
-      d.onclick = () => d.close(); document.body.appendChild(d);
+      d = document.createElement("dialog"); d.id = "zoom";
+      d.innerHTML = `<div class="zbox">
+        <button class="zbtn zclose" type="button" aria-label="×">✕</button>
+        <button class="zbtn zprev" type="button" aria-label="‹">‹</button>
+        <img alt="">
+        <button class="zbtn znext" type="button" aria-label="›">›</button>
+        <span class="zcnt"></span>
+      </div>`;
+      d.onclick = (e) => { if (e.target === d || e.target.classList.contains("zclose")) d.close(); };
+      document.body.appendChild(d);
     }
-    d.querySelector("img").src = src; d.showModal();
+    const list = (Array.isArray(gallery) && gallery.length) ? gallery : [src];
+    let cur = Math.max(0, Math.min(list.length - 1, index || 0));
+    const img = d.querySelector("img"), prev = d.querySelector(".zprev"), next = d.querySelector(".znext"), cnt = d.querySelector(".zcnt");
+    const show = () => {
+      img.src = list[cur];
+      const many = list.length > 1;
+      prev.hidden = !many; next.hidden = !many; cnt.hidden = !many;
+      cnt.textContent = `${cur + 1} / ${list.length}`;
+    };
+    prev.onclick = (e) => { e.stopPropagation(); cur = (cur - 1 + list.length) % list.length; show(); };
+    next.onclick = (e) => { e.stopPropagation(); cur = (cur + 1) % list.length; show(); };
+    d.onkeydown = (e) => {
+      if (e.key === "ArrowLeft" && list.length > 1) { e.preventDefault(); prev.click(); }
+      else if (e.key === "ArrowRight" && list.length > 1) { e.preventDefault(); next.click(); }
+    };
+    let sx = null;
+    img.ontouchstart = (e) => { sx = e.touches[0].clientX; };
+    img.ontouchend = (e) => {
+      if (sx === null || list.length <= 1) return;
+      const dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (dx > 50) prev.click(); else if (dx < -50) next.click();
+    };
+    show();
+    d.showModal();
   },
   toast(text) {
     const d = document.createElement("div");
@@ -217,7 +303,7 @@ const Lavka = {
   /** Беззвучное видео: само крутится, но не у тех, кто просил «меньше движения». */
   /** Видео: сначала постер; само (без звука) играет, только когда видно на экране и интернет не экономный. */
   video(src, poster, cls = "trailer") {
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still = this._reduced();
     const c = navigator.connection, saver = c && (c.saveData || /2g|3g/.test(c.effectiveType || ""));
     const auto = !still && !saver;
     return `<video class="${cls}" data-src="${src}" poster="${poster ? this.thumb(poster) : ""}" ${auto ? 'data-auto="1" loop' : "controls"} muted playsinline preload="none"></video>`;
@@ -241,15 +327,18 @@ const Lavka = {
     return `<img src="${this.thumb(src)}" data-full="${src}" alt="${alt}" loading="lazy" ${attrs} onerror="if(this.src!==this.dataset.full){this.src=this.dataset.full}">`;
   },
   promoFor(a) { return (a.promo || []).map(x => x.replace("{lang}", this.lang)); },
+  _reduced() {
+    return (typeof Prefs !== "undefined" && Prefs.get().reduceMotion) || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  },
   /** Можно ли показывать живые картинки: не «меньше движения» и не экономия трафика. */
   liveOk() {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+    if (this._reduced()) return false;
     const c = navigator.connection;
     return !(c && (c.saveData || /2g|3g/.test(c.effectiveType || "")));
   },
   /** Живая обложка (анимированный WebP, ~0,6 МБ) — только если человек не просил «меньше движения» и не экономит трафик. */
   coverFor(a) {
-    if (!a.cover_anim || matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
+    if (!a.cover_anim || this._reduced()) return null;
     const c = navigator.connection;
     if (c && (c.saveData || /2g|3g/.test(c.effectiveType || ""))) return null;
     return a.cover_anim.replace("{lang}", this.lang);

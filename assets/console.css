@@ -1,0 +1,199 @@
+/* Явные настройки темы/доступности (в дополнение к site.css) и стили Console OS (PS1–PS5). */
+html[data-theme="light"] {
+  --bg: #FBF3E6; --surface: #FFFFFF; --surface2: #F6E9D6; --border: #EAD7BC;
+  --text: #2B140A; --text2: #8A5A35; --gold-text: #7E5306; --brick: #C3271B; --green: #237841;
+  --shadow: 0 6px 20px rgba(80, 35, 8, .12);
+  color-scheme: light;
+}
+html[data-theme="dark"] {
+  --bg: #140B07; --surface: #1E120C; --surface2: #2A1810; --border: #3A2316;
+  --text: #F7E9D2; --text2: #C9A27A; --gold-text: #F2B531; --brick: #E0503A; --green: #3FB06A;
+  --shadow: 0 6px 20px rgba(0, 0, 0, .35);
+  color-scheme: dark;
+}
+html[data-contrast="1"] { --border: #8A7A68; }
+html[data-contrast="1"][data-theme="dark"] { --text: #FFFFFF; --text2: #FBE2B8; --border: #B89872; }
+html[data-contrast="1"][data-theme="light"] { --text: #000000; --text2: #4A2810; --border: #8A5A35; }
+html[data-large="1"] { font-size: 115%; }
+html[data-reduce="1"] *, html[data-reduce="1"] *::before, html[data-reduce="1"] *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+
+.tag-pill.port { background: #C3271B; color: #fff; }
+
+body.console-active > header.top,
+body.console-active > main.appwrap,
+body.console-active > nav.tabbar { display: none !important; }
+body.console-active { overflow: hidden; padding-bottom: 0; }
+
+#console-os {
+  position: fixed; inset: 0; z-index: 80; overflow: hidden; display: flex; flex-direction: column;
+  color: #F4F6FA; background: #0B0D14; font-family: Nunito, system-ui, sans-serif; user-select: none;
+  --c-acc: #F2B531;
+}
+#console-os.acc-CRYSTAL { --c-acc: #5CC8FF; }
+#console-os.acc-PS5 { --c-acc: #5EA6FF; }
+#console-os.acc-SWITCH { --c-acc: #E60012; }
+
+.con-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.con-layer { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.con-dim { position: absolute; inset: 0; z-index: 15; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .6s; }
+.con-dim.on { opacity: 1; }
+
+/* Общий верхний бар консольных экранов */
+.con-top {
+  display: flex; align-items: center; gap: 10px; padding: 10px 18px; min-height: 54px;
+  background: rgba(0,0,0,.28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.con-top .spacer { flex: 1; }
+.con-clock { font: 800 14px ui-monospace, Menlo, monospace; opacity: .9; }
+.con-chip {
+  border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.09); color: #fff;
+  border-radius: 99px; padding: 6px 13px; font: 800 13px Nunito, sans-serif; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.con-chip:hover, .con-chip.focus { border-color: var(--c-acc); background: rgba(255,255,255,.18); }
+.con-icon-btn {
+  width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.08); color: #fff; font: 800 16px Nunito, sans-serif;
+  display: inline-grid; place-items: center; cursor: pointer;
+}
+.con-icon-btn:hover, .con-icon-btn.focus { border-color: var(--c-acc); background: rgba(255,255,255,.2); }
+
+.con-btn {
+  border: 0; border-radius: 99px; padding: 10px 20px; font: 900 15px Nunito, sans-serif;
+  background: var(--c-acc); color: #140B07; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+}
+.con-btn.ghost { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.22); }
+.con-btn.white { background: #F5F7FA; color: #0B0D14; }
+.con-btn:hover, .con-btn.focus { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* ---------- PS1 (1995) ---------- */
+.era-PS1 {
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 2px, transparent 2px 36px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 2px, transparent 2px 36px),
+    linear-gradient(180deg, #9EA4B0, #777D8A) !important;
+  color: #16181F !important;
+}
+.era-PS1 .con-top { background: #5B6170; color: #fff; border-bottom: 3px solid #D8DCE6; }
+.ps1-bios { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; padding: 24px; max-width: 980px; margin: 0 auto; width: 100%; }
+.ps1-spheres { display: grid; grid-template-columns: repeat(3, 64px); gap: 18px; justify-content: center; }
+.ps1-orb { width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(circle at 30% 28%, #9DD5FF, #2968C8 55%, #0D2558); box-shadow: 0 8px 16px rgba(0,0,0,.4); }
+.ps1-menu { display: flex; flex-direction: column; gap: 10px; }
+.ps1-plaque { background: #2D3240; color: #F7D148; padding: 6px 14px; font: 900 18px ui-monospace, monospace; border: 2px solid #D8DCE6; text-align: center; }
+.ps1-ban {
+  border: 2px solid #E8ECF4; padding: 12px 16px; font: 900 16px Nunito, sans-serif; color: #fff; text-align: left; cursor: pointer;
+  background: linear-gradient(90deg, #2557B8, #7A32B8, #C93A48); box-shadow: inset 2px 2px 0 rgba(255,255,255,.4), 3px 4px 0 rgba(0,0,0,.35);
+}
+.ps1-ban.focus, .ps1-ban:hover { outline: 3px solid #FFE24A; transform: translateX(4px); }
+.ps1-mc { flex: 1; display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; padding: 18px; min-height: 0; }
+.ps1-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-content: start; overflow-y: auto; }
+.ps1-slot {
+  background: #B9BECA; border: 3px solid; border-color: #EBEEF5 #5C6270 #5C6270 #EBEEF5; padding: 10px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; color: #16181F;
+}
+.ps1-slot.focus, .ps1-slot:hover { background: #DCE2EE; border-color: #FFE24A; }
+.ps1-slot.focus::before { content: "▶"; position: absolute; top: 4px; left: 6px; color: #7C3AED; font-size: 14px; }
+.ps1-slot img { width: 52px; height: 52px; border-radius: 8px; }
+.ps1-preview { background: #B9BECA; border: 3px solid; border-color: #EBEEF5 #5C6270 #5C6270 #EBEEF5; padding: 14px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+
+/* ---------- PS2 (2000) ---------- */
+.era-PS2 { background: radial-gradient(circle at 30% 40%, #0D1E4A, #020308 70%) !important; color: #E2EDFF !important; }
+.ps2-root { flex: 1; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; padding: 28px; }
+.ps2-menu { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.ps2-item { border: 0; background: none; color: rgba(210,228,255,.72); font: 800 22px Nunito, sans-serif; cursor: pointer; padding: 6px 12px; }
+.ps2-item.focus, .ps2-item:hover { color: #7CC8FF; text-shadow: 0 0 14px rgba(100,190,255,.85); transform: translateX(8px); }
+.ps2-browser { flex: 1; display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; padding: 18px 24px; min-height: 0; }
+.ps2-list { overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.ps2-row {
+  display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; cursor: pointer;
+  border: 1px solid rgba(110,170,255,.22); background: rgba(15,35,85,.35); color: #E2EDFF; text-align: left;
+}
+.ps2-row.focus, .ps2-row:hover { border-color: #7CC8FF; background: rgba(45,105,215,.45); box-shadow: 0 0 18px rgba(90,170,255,.3); }
+.ps2-crystal { border: 1px solid rgba(120,190,255,.35); background: rgba(12,28,72,.45); backdrop-filter: blur(10px); border-radius: 14px; padding: 16px; overflow-y: auto; }
+
+/* ---------- PS3 (2006 XMB) ---------- */
+.era-PS3 { background: linear-gradient(135deg, #101324, #2B1A48 55%, #110C22) !important; }
+.ps3-xmb { flex: 1; display: flex; flex-direction: column; padding: 12px 24px 20px; min-height: 0; }
+.ps3-cats { display: flex; gap: 18px; align-items: center; padding: 10px 0 18px; overflow-x: auto; }
+.ps3-cat {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; background: none; color: rgba(255,255,255,.55);
+  cursor: pointer; min-width: 72px; font: 800 12px Nunito, sans-serif; transition: transform .15s, color .15s;
+}
+.ps3-cat i { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-style: normal; font-size: 22px; background: rgba(255,255,255,.08); }
+.ps3-cat.focus, .ps3-cat:hover { color: #fff; transform: scale(1.12); }
+.ps3-cat.focus i { background: rgba(255,255,255,.22); box-shadow: 0 0 16px rgba(255,255,255,.25); }
+.ps3-main { flex: 1; display: grid; grid-template-columns: 300px 1fr; gap: 22px; min-height: 0; }
+.ps3-items { overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 6px; }
+.ps3-item {
+  display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; border: 0; background: none;
+  color: rgba(255,255,255,.78); text-align: left; cursor: pointer; font: 700 15px Nunito, sans-serif;
+}
+.ps3-item.focus, .ps3-item:hover { background: rgba(255,255,255,.16); color: #fff; }
+.ps3-preview { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 14px; background: rgba(0,0,0,.22); border-radius: 16px; border: 1px solid rgba(255,255,255,.12); overflow-y: auto; }
+.ps3-preview img.art { width: 100%; max-height: 240px; object-fit: contain; border-radius: 10px; background: rgba(0,0,0,.35); }
+
+/* ---------- PS4 (2013) ---------- */
+.era-PS4 { background: linear-gradient(155deg, #0D2D6E, #1656B8 55%, #071942) !important; }
+.ps4-wrap { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 14px 24px 22px; min-height: 0; overflow-y: auto; }
+.ps4-strip { display: flex; gap: 12px; align-items: flex-start; overflow-x: auto; padding: 18px 4px; }
+.ps4-tile {
+  flex: none; width: 112px; background: rgba(8,22,58,.72); border: 2px solid transparent; cursor: pointer;
+  display: flex; flex-direction: column; color: #fff; text-align: left; transition: transform .16s;
+}
+.ps4-tile .sq { width: 100%; aspect-ratio: 1; background: #0C1F4A center / cover no-repeat; display: grid; place-items: center; font-size: 28px; }
+.ps4-tile.focus { width: 152px; border-color: #fff; transform: translateY(-6px); box-shadow: 0 12px 28px rgba(0,0,0,.5); }
+.ps4-tile .go { display: none; background: #1D75E8; color: #fff; text-align: center; padding: 6px; font: 900 13px Nunito, sans-serif; }
+.ps4-tile.focus .go { display: block; }
+.ps4-band { background: rgba(5,16,44,.52); backdrop-filter: blur(10px); border-radius: 12px; padding: 14px 18px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+/* ---------- PS5 (2020) ---------- */
+.era-PS5 { background: #0B0D14 !important; }
+.ps5-hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: .55; filter: saturate(1.1); transition: background-image .35s; }
+.ps5-hero-vig { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,12,18,.92) 0%, rgba(10,12,18,.52) 55%, rgba(10,12,18,.85) 100%),
+  linear-gradient(180deg, rgba(10,12,18,.65) 0%, transparent 25%, rgba(10,12,18,.92) 100%); }
+.ps5-wrap { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 10px 26px 22px; min-height: 0; }
+.ps5-ribbon { display: flex; gap: 10px; overflow-x: auto; padding: 8px 0; }
+.ps5-icon {
+  flex: none; width: 62px; height: 62px; border-radius: 16px; border: 2px solid transparent; overflow: hidden;
+  background: rgba(255,255,255,.1); cursor: pointer; transition: transform .15s; padding: 0;
+}
+.ps5-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ps5-icon.focus { transform: scale(1.14); border-color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.25); }
+.ps5-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.ps5-hub { max-width: 440px; }
+.ps5-hub h2 { font-size: clamp(24px, 4vw, 38px); margin-bottom: 6px; }
+.ps5-acts { display: flex; gap: 10px; overflow-x: auto; max-width: 100%; }
+.ps5-card {
+  flex: none; width: 170px; border-radius: 14px; overflow: hidden; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16);
+  color: #fff; text-align: left; cursor: pointer; backdrop-filter: blur(10px);
+}
+.ps5-card .th { height: 78px; background: rgba(0,0,0,.35) center / cover no-repeat; display: grid; place-items: center; }
+.ps5-card span { display: block; padding: 8px 10px; font: 800 12px Nunito, sans-serif; }
+
+/* Консольные подэкраны (Hub, Profile, Settings, Search, Feed) */
+.con-sub { flex: 1; display: flex; flex-direction: column; padding: 14px 22px 20px; min-height: 0; overflow-y: auto; gap: 14px; }
+.con-panel { background: rgba(12,16,28,.62); border: 1px solid rgba(255,255,255,.16); border-radius: 16px; padding: 14px 16px; backdrop-filter: blur(12px); }
+.era-PS1 .con-panel { background: #B9BECA; color: #16181F; border: 3px solid; border-color: #EBEEF5 #5C6270 #5C6270 #EBEEF5; border-radius: 4px; }
+.con-grid2 { display: grid; grid-template-columns: 280px 1fr; gap: 16px; min-height: 0; }
+.con-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.con-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+
+/* Оверлеи Console OS */
+.con-intro { position: fixed; inset: 0; z-index: 90; background: #000; display: grid; place-items: center; }
+.con-intro canvas { width: 100%; height: 100%; display: block; }
+.con-intro .skip { position: absolute; bottom: 24px; right: 24px; top: auto; left: auto; background: rgba(255,255,255,.14); color: #fff; border: 0; border-radius: 99px; padding: 8px 16px; font: 800 13px Nunito, sans-serif; cursor: pointer; }
+.con-modal { position: fixed; inset: 0; z-index: 92; background: rgba(0,0,0,.72); backdrop-filter: blur(10px); display: grid; place-items: center; padding: 18px; }
+.con-modal-in { width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto; background: #141926; color: #fff; border: 1px solid rgba(255,255,255,.2); border-radius: 22px; padding: 20px; }
+.era-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin: 14px 0; }
+.era-card { background: rgba(255,255,255,.07); border: 2px solid transparent; border-radius: 16px; padding: 12px 10px; color: #fff; cursor: pointer; text-align: center; }
+.era-card.on { border-color: var(--c-acc); background: rgba(242,181,49,.16); }
+.con-gameboot { position: fixed; inset: 0; z-index: 96; background: #05070D; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #fff; }
+.con-gameboot img { width: 112px; height: 112px; border-radius: 26px; animation: gbPop .5s cubic-bezier(.34,1.56,.64,1); }
+@keyframes gbPop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+@media (max-width: 720px) {
+  .ps1-bios, .ps1-mc, .ps2-root, .ps2-browser, .ps3-main, .con-grid2 { grid-template-columns: 1fr; }
+  .ps1-spheres { display: none; }
+  .con-top { padding: 8px 10px; gap: 6px; flex-wrap: wrap; }
+}

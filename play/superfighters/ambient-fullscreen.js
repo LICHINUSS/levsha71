@@ -11,8 +11,59 @@
     return origGetContext.call(this, type, attrs);
   };
 
-  /* 2. Tee Ruffle Web Audio output so Online Host streams live sound + music to Player 2. */
+  /* 2. Tee Ruffle Web Audio output so Online Host streams live sound + music to Player 2 (WebRTC + LAN). */
   let audioTapDest = null;
+  let audioTapCtx = null;
+  let pcmNode = null;
+  let pcmCallback = null;
+
+  function syncPcmTap() {
+    if (!audioTapCtx || !audioTapDest) return;
+    if (!pcmCallback) {
+      if (pcmNode) {
+        try { pcmNode.disconnect(); } catch (_) {}
+        pcmNode.onaudioprocess = null;
+        pcmNode = null;
+      }
+      return;
+    }
+    if (pcmNode) return;
+    try {
+      const src = audioTapCtx.createMediaStreamSource(audioTapDest.stream);
+      const proc = audioTapCtx.createScriptProcessor(2048, 1, 1);
+      const gain = audioTapCtx.createGain();
+      gain.gain.value = 0;
+      const inRate = audioTapCtx.sampleRate || 48000;
+      const outRate = 22050;
+      const step = inRate / outRate;
+      proc.onaudioprocess = (ev) => {
+        if (!pcmCallback) return;
+        const inp = ev.inputBuffer.getChannelData(0);
+        const outLen = Math.max(1, Math.floor(inp.length / step));
+        const pkt = new Uint8Array(3 + outLen * 2);
+        pkt[0] = 0x02;
+        pkt[1] = outRate & 0xFF;
+        pkt[2] = (outRate >> 8) & 0xFF;
+        const dv = new DataView(pkt.buffer);
+        let peak = 0;
+        for (let i = 0; i < outLen; i++) {
+          const s = inp[Math.min(inp.length - 1, Math.floor(i * step))];
+          const a = s < 0 ? -s : s;
+          if (a > peak) peak = a;
+          const v = Math.max(-1, Math.min(1, s));
+          dv.setInt16(3 + i * 2, v < 0 ? v * 32768 : v * 32767, true);
+        }
+        if (peak > 0.0008) pcmCallback(pkt);
+      };
+      src.connect(proc);
+      proc.connect(gain);
+      gain.connect(audioTapCtx.destination);
+      pcmNode = proc;
+      pcmNode.__src = src;
+      pcmNode.__gain = gain;
+    } catch (_) {}
+  }
+
   const OrigAC = window.AudioContext || window.webkitAudioContext;
   if (OrigAC && OrigAC.prototype && AudioNode && AudioNode.prototype) {
     const origConnect = AudioNode.prototype.connect;
@@ -24,8 +75,10 @@
           if (!ctx.__sfTapDest) {
             ctx.__sfTapDest = ctx.createMediaStreamDestination();
             audioTapDest = ctx.__sfTapDest;
+            audioTapCtx = ctx;
+            if (pcmCallback) syncPcmTap();
           }
-          if (this !== ctx.__sfTapDest) {
+          if (this !== ctx.__sfTapDest && this !== pcmNode?.__gain) {
             try { origConnect.call(this, ctx.__sfTapDest); } catch (_) {}
           }
         }
@@ -34,6 +87,18 @@
     };
   }
   window.__sfGetAudioStream = () => (audioTapDest ? audioTapDest.stream : null);
+  window.__sfSetPcmAudioTap = (cb) => {
+    pcmCallback = typeof cb === "function" ? cb : null;
+    if (!pcmCallback && pcmNode) {
+      try { pcmNode.__src?.disconnect(); } catch (_) {}
+      try { pcmNode.disconnect(); } catch (_) {}
+      try { pcmNode.__gain?.disconnect(); } catch (_) {}
+      pcmNode.onaudioprocess = null;
+      pcmNode = null;
+    } else if (pcmCallback) {
+      syncPcmTap();
+    }
+  };
 
   // Display modes: "wide" (16:9 widescreen), "full" (100% fullscreen), "fields" (4:3 + ambient glow), "4:3" (pure black sidebars)
   const MODE_KEY = "sf_display_mode_v1";
@@ -212,7 +277,10 @@
     lastDraw = now;
 
     const rvid = document.querySelector("#remote-video");
-    const src = (rvid && !rvid.hidden && rvid.readyState >= 2) ? rvid : findRuffleCanvas();
+    const rcan = document.querySelector("#remote-canvas");
+    const src = (rcan && !rcan.hidden && rcan.width > 0)
+      ? rcan
+      : ((rvid && !rvid.hidden && rvid.readyState >= 2) ? rvid : findRuffleCanvas());
     if (!src) return;
     const sw = src.videoWidth || src.width || 0;
     const sh = src.videoHeight || src.height || 0;

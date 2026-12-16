@@ -15,12 +15,14 @@ let startupReady = false;
 let startupFailed = false;
 
 function applyMute() {
-  if (!api) return;
-  try {
-    api.volume = (muted || guestSuspended) ? 0 : 1;
-  } catch (_) {}
+  if (api) {
+    try {
+      api.volume = (muted || guestSuspended) ? 0 : 1;
+    } catch (_) {}
+  }
   const rvid = document.querySelector("#remote-video");
   if (rvid) rvid.muted = muted;
+  window.sfOnline?.setGuestMuted?.(muted);
 }
 
 window.flashSetMuted = (nextMuted) => {

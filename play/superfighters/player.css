@@ -57,6 +57,13 @@ html, body {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  background: #000;
+}
+
+#remote-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   image-rendering: pixelated;
   background: #000;
 }
@@ -1803,3 +1810,115 @@ body[data-ui-theme="sf"] #gamepad-layer[data-skin="pixel"] .sf-btn.accept,
 body[data-ui-theme="sf"] #gamepad-layer[data-skin="pixel"] .sf-btn.sprint { border-color: #ffe600; color: #ffe600; }
 body[data-ui-theme="sf"] #gamepad-layer[data-skin="pixel"] .sf-btn.swap { border-color: #c86bff; color: #e2aaff; }
 body[data-ui-theme="sf"] #gamepad-layer[data-skin="pixel"] .sf-btn.roll { border-color: #38c4ff; color: #9ae4ff; }
+
+/* ===================== MULTIPLAYER V3 (QUALITY DESC, TELEMETRY, LAN QR) ===================== */
+.sf-qual-desc {
+  margin: 4px 0 6px;
+  padding: 6px 8px;
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: #b9f5cc;
+  background: rgba(14, 48, 28, 0.55);
+  border: 1px solid rgba(62, 240, 120, 0.32);
+  border-radius: 6px;
+}
+
+.sf-net-diag {
+  margin: 6px 0 4px;
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #9effbe;
+  background: rgba(8, 38, 20, 0.72);
+  border: 1px solid rgba(62, 240, 120, 0.42);
+  border-radius: 6px;
+}
+.sf-net-diag.warn {
+  color: #ffe380;
+  background: rgba(54, 40, 6, 0.72);
+  border-color: rgba(255, 212, 71, 0.5);
+}
+.sf-net-diag.bad {
+  color: #ff9c9c;
+  background: rgba(56, 12, 12, 0.78);
+  border-color: rgba(255, 86, 86, 0.55);
+}
+
+.sf-net-tip {
+  margin: 4px 0 8px;
+  padding: 6px 8px;
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: #ffe999;
+  background: rgba(64, 44, 8, 0.72);
+  border: 1px solid rgba(255, 212, 71, 0.48);
+  border-radius: 6px;
+}
+
+.sf-lan-qr-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 8px;
+}
+.sf-lan-qr-box {
+  width: 118px;
+  height: 118px;
+  flex-shrink: 0;
+  background: #fff;
+  padding: 4px;
+  border: 2px solid #ffe600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sf-lan-qr-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.sf-lan-meta {
+  flex: 1;
+  min-width: 0;
+}
+.sf-lan-url {
+  font-size: 12px;
+  font-weight: 800;
+  color: #7dff9f;
+  word-break: break-all;
+  padding: 4px 6px;
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(0, 255, 68, 0.45);
+}
+.sf-lan-ip-row {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+.sf-lan-ip-row .sf-code-input {
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+}
+
+body[data-ui-theme="sf"] .sf-qual-desc,
+body[data-ui-theme="sf"] .sf-net-diag,
+body[data-ui-theme="sf"] .sf-net-tip {
+  border-radius: 0;
+  background: #000;
+  border-width: 2px;
+}
+body[data-ui-theme="sf"] .sf-qual-desc {
+  border-color: #1e5bff;
+  color: #d8e6ff;
+}
+body[data-ui-theme="sf"] .sf-net-diag {
+  border-color: #00ff44;
+}
+body[data-ui-theme="sf"] .sf-net-diag.warn,
+body[data-ui-theme="sf"] .sf-net-tip {
+  border-color: #ffe600;
+}
+body[data-ui-theme="sf"] .sf-net-diag.bad {
+  border-color: #ff3b3b;
+}
