@@ -4,14 +4,49 @@
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
-    "version_code": 37,
-    "version_name": "5.3.0",
-    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.3.0/levsha-5.3.0.apk",
-    "sha256": "58a272eb184c2219bdaed1c9da9de239b6249e60bed08c7680badb68f48a104a",
-    "size": 3511465,
-    "changelog": "Добавлено: Резиново-игрушечная физика нажатий (squash-and-stretch), объёмные 3D-кнопки с бликом, тягучие переключатели и перетекающая золотая пилюля в нижнем меню; Тёплые золотые искры и медовое колечко от каждого касания, мягкая аура пылинок в шапках, параллакс и живой самовар при обновлении; Музыкальная палитра звуков (вкладки, переключатели, подковы 1–5 по гамме, лайки, пасхалка) и HD-вибрация на каждое действие. Изменено: Все экраны, карточки, переходы, раскрытия текста и окно скриншотов переведены на упругую пружинную анимацию; то же обновление вышло и для веб-версии.",
+    "version_code": 38,
+    "version_name": "5.4.0",
+    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.4.0/levsha-5.4.0.apk",
+    "sha256": "6a3c4cb1e5f8afcdbc83c9405cec7a4c8583dd560583c9fd396cb4daf67faaa3",
+    "size": 3527849,
+    "changelog": "Добавлено: Полноценная полка Nintendo Switch Horizon с пульсирующей бирюзовой рамкой фокуса, нижним системным доком и фирменными звуками (Android и веб); Выезжающий Центр управления в стиле PS5 для мгновенного переключения между PS1–PS5, Switch и быстрыми тумблерами звука, вибрации и OLED; Уникальные эпохальные Gameboot-заставки запуска игр для PS1, PS2, PS3, PS4, PS5 и Switch. Исправлено: Звуки и искры деревянной мастерской больше не накладываются на консольный режим на Android и в браузере, а смена фокуса в веб-консоли больше не сбрасывает фоновую анимацию. Изменено: Консольный режим PS1–PS5 переработан до ощущений настоящих консолей: стерео-панорамирование, отдача DualSense/HD Rumble, вращающееся кольцо фокуса и Ken Burns на PS5, дрейфующие △○✕□ и разворот плашки «Играть» на PS4, реактивные шёлковые волны XMB на PS3, вспыхивающие 7 сфер и нырок камеры на PS2, CRT-сканлайны и покачивание слотов карты памяти на PS1.",
     "updated": "2026-12-16",
     "history": [
+      {
+        "version_name": "5.4.0",
+        "version_code": 38,
+        "date": "2026-12-16",
+        "changelog": "Добавлено: Полноценная полка Nintendo Switch Horizon с пульсирующей бирюзовой рамкой фокуса, нижним системным доком и фирменными звуками (Android и веб); Выезжающий Центр управления в стиле PS5 для мгновенного переключения между PS1–PS5, Switch и быстрыми тумблерами звука, вибрации и OLED; Уникальные эпохальные Gameboot-заставки запуска игр для PS1, PS2, PS3, PS4, PS5 и Switch. Исправлено: Звуки и искры деревянной мастерской больше не накладываются на консольный режим на Android и в браузере, а смена фокуса в веб-консоли больше не сбрасывает фоновую анимацию. Изменено: Консольный режим PS1–PS5 переработан до ощущений настоящих консолей: стерео-панорамирование, отдача DualSense/HD Rumble, вращающееся кольцо фокуса и Ken Burns на PS5, дрейфующие △○✕□ и разворот плашки «Играть» на PS4, реактивные шёлковые волны XMB на PS3, вспыхивающие 7 сфер и нырок камеры на PS2, CRT-сканлайны и покачивание слотов карты памяти на PS1.",
+        "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.4.0/levsha-5.4.0.apk",
+        "sha256": "6a3c4cb1e5f8afcdbc83c9405cec7a4c8583dd560583c9fd396cb4daf67faaa3",
+        "size": 3527849,
+        "changes": {
+          "added": [
+            "Полноценная полка Nintendo Switch Horizon с пульсирующей бирюзовой рамкой фокуса, нижним системным доком и фирменными звуками (Android и веб)",
+            "Выезжающий Центр управления в стиле PS5 для мгновенного переключения между PS1–PS5, Switch и быстрыми тумблерами звука, вибрации и OLED",
+            "Уникальные эпохальные Gameboot-заставки запуска игр для PS1, PS2, PS3, PS4, PS5 и Switch"
+          ],
+          "fixed": [
+            "Звуки и искры деревянной мастерской больше не накладываются на консольный режим на Android и в браузере, а смена фокуса в веб-консоли больше не сбрасывает фоновую анимацию"
+          ],
+          "changed": [
+            "Консольный режим PS1–PS5 переработан до ощущений настоящих консолей: стерео-панорамирование, отдача DualSense/HD Rumble, вращающееся кольцо фокуса и Ken Burns на PS5, дрейфующие △○✕□ и разворот плашки «Играть» на PS4, реактивные шёлковые волны XMB на PS3, вспыхивающие 7 сфер и нырок камеры на PS2, CRT-сканлайны и покачивание слотов карты памяти на PS1"
+          ]
+        },
+        "changes_en": {
+          "added": [
+            "Full Nintendo Switch Horizon shelf layout with pulsing cyan focus border, circular system dock, and crisp Switch audio (Android & web)",
+            "Sliding PS5-style Control Center dock for instant switching across PS1–PS5, Switch, and quick Sound, Haptics, and OLED toggles",
+            "Era-specific Gameboot launch splashes for PS1, PS2, PS3, PS4, PS5, and Switch"
+          ],
+          "fixed": [
+            "Workshop wooden sounds and touch sparks are now cleanly isolated from Console Mode on both Android and Web, and web focus moves no longer reset background animations"
+          ],
+          "changed": [
+            "Console Mode PS1–PS5 rebuilt to real console feel: stereo-panned audio, DualSense/HD Rumble haptics, PS5 rotating Focus Ring & Ken Burns, PS4 floating △○✕□ & unfurling Start bar, reactive PS3 XMB silk waves, flaring PS2 orbs & cosmic dive, PS1 CRT scanlines & bobbing Memory Card icons"
+          ]
+        }
+      },
       {
         "version_name": "5.3.0",
         "version_code": 37,
@@ -3348,7 +3383,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1797449834,
+  "seq": 1797452706,
   "help": [
     {
       "title": "Установка на Android",
