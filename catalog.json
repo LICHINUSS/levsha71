@@ -3045,8 +3045,8 @@
       "category": "ports",
       "tagline": "Неофициальный некоммерческий Android-порт Alpha",
       "tagline_en": "Unofficial noncommercial Android port of the Alpha",
-      "description": "Неофициальная одиночная бета Android-порта Cube World Alpha. Бесплатная автономная игра с сенсорным управлением, созданием персонажа и мира и локальными сохранениями. Порт находится в разработке: возможны ошибки и неполная совместимость игровых механик. Мультиплеер пока не подтверждён.",
-      "description_en": "Unofficial single-player beta of an Android port of Cube World Alpha. Free offline play with touch controls, character and world creation, and local saves. This work-in-progress beta may contain bugs and incomplete gameplay compatibility. Multiplayer has not been verified.",
+      "description": "Неофициальная одиночная бета Android-порта Cube World Alpha. Бесплатная автономная игра с сенсорным управлением, созданием персонажа и мира и локальными сохранениями. Порт находится в разработке: возможны ошибки и неполная совместимость игровых механик. Мультиплеер пока не подтверждён. Обложка и первые четыре снимка взяты из официальной страницы ПК-версии Picroma в Steam. Последние два снимка сделаны в этом Android-порте.",
+      "description_en": "Unofficial single-player beta of an Android port of Cube World Alpha. Free offline play with touch controls, character and world creation, and local saves. This work-in-progress beta may contain bugs and incomplete gameplay compatibility. Multiplayer has not been verified. The cover and first four screenshots come from Picroma’s official PC listing on Steam. The last two screenshots show this Android port.",
       "developer": "Мастерская Левши (оригинальная игра — Picroma; код реконструкции — voximity/cw-decomp)",
       "status": "ready",
       "version_name": "0.9.4-beta.2",
@@ -3057,9 +3057,12 @@
       "size": 75982446,
       "icon": "apps/cube-world-alpha/icon.png",
       "screenshots": [
+        "apps/cube-world-alpha/steam-village.jpg",
+        "apps/cube-world-alpha/steam-desert.jpg",
+        "apps/cube-world-alpha/steam-ruins.jpg",
+        "apps/cube-world-alpha/steam-field.jpg",
         "apps/cube-world-alpha/shot1.png",
-        "apps/cube-world-alpha/shot2.png",
-        "apps/cube-world-alpha/shot3.png"
+        "apps/cube-world-alpha/shot2.png"
       ],
       "changelog": "Оригинальная иконка Cube World из Steam. Игровой код и ресурсы не изменились.",
       "history": [
@@ -3103,7 +3106,8 @@
         }
       ],
       "added": "2026-12-19",
-      "updated": "2026-12-19"
+      "updated": "2026-12-19",
+      "poster": "apps/cube-world-alpha/steam-hero.jpg"
     }
   ],
   "featured": "brick-tower",
@@ -3476,7 +3480,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1797696868,
+  "seq": 1797697145,
   "help": [
     {
       "title": "Установка на Android",
