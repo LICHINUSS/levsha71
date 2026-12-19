@@ -3049,11 +3049,11 @@
       "description_en": "Unofficial single-player beta of an Android port of Cube World Alpha. Free offline play with touch controls, character and world creation, and local saves. This work-in-progress beta may contain bugs and incomplete gameplay compatibility. Multiplayer has not been verified. The cover and first four screenshots come from Picroma’s official PC listing on Steam. The last two screenshots show this Android port.",
       "developer": "Мастерская Левши (оригинальная игра — Picroma; код реконструкции — voximity/cw-decomp)",
       "status": "ready",
-      "version_name": "0.9.4-beta.2",
-      "version_code": 2,
+      "version_name": "0.9.4-beta.3",
+      "version_code": 3,
       "min_sdk": 28,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/cube-world-alpha-v0.9.4-beta.2/cube-world-alpha-0.9.4-beta.2.apk",
-      "sha256": "af9f88f643a8762f4492f369f19c5c4b8491330b8ab2a15815a61df87f7508ad",
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/cube-world-alpha-v0.9.4-beta.3/cube-world-alpha-0.9.4-beta.3.apk",
+      "sha256": "42ee61aa08c9a3ece4c09c36f1cdff6ffcd9ad698a2e69f577d48a4038612a45",
       "size": 75982446,
       "icon": "apps/cube-world-alpha/icon.png",
       "screenshots": [
@@ -3064,8 +3064,27 @@
         "apps/cube-world-alpha/shot1.png",
         "apps/cube-world-alpha/shot2.png"
       ],
-      "changelog": "Оригинальная иконка Cube World из Steam. Игровой код и ресурсы не изменились.",
+      "changelog": "Исправлено повторное открытие поля имени при создании персонажа или мира.",
       "history": [
+        {
+          "version_name": "0.9.4-beta.3",
+          "version_code": 3,
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/cube-world-alpha-v0.9.4-beta.3/cube-world-alpha-0.9.4-beta.3.apk",
+          "sha256": "42ee61aa08c9a3ece4c09c36f1cdff6ffcd9ad698a2e69f577d48a4038612a45",
+          "size": 75982446,
+          "changelog": "Исправлено повторное открытие поля имени при создании персонажа или мира.",
+          "date": "2026-12-19",
+          "changes": {
+            "fixed": [
+              "Исправлено повторное открытие поля имени при создании персонажа или мира."
+            ]
+          },
+          "changes_en": {
+            "fixed": [
+              "Fixed the name field reopening when creating a character or world."
+            ]
+          }
+        },
         {
           "version_name": "0.9.4-beta.2",
           "version_code": 2,
@@ -3480,7 +3499,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1797697145,
+  "seq": 1797697717,
   "help": [
     {
       "title": "Установка на Android",
