@@ -3049,20 +3049,39 @@
       "description_en": "Unofficial single-player beta of an Android port of Cube World Alpha. Free offline play with touch controls, character and world creation, and local saves. This work-in-progress beta may contain bugs and incomplete gameplay compatibility. Multiplayer has not been verified.",
       "developer": "Мастерская Левши (оригинальная игра — Picroma; код реконструкции — voximity/cw-decomp)",
       "status": "ready",
-      "version_name": "0.9.4-beta.1",
-      "version_code": 1,
+      "version_name": "0.9.4-beta.2",
+      "version_code": 2,
       "min_sdk": 28,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/cube-world-alpha-v0.9.4-beta.1/cube-world-alpha-0.9.4-beta.1.apk",
-      "sha256": "42f3569be778b59ff0c5b0f26f0f15b5b4af219f35f9fcde405cf1634784e75f",
-      "size": 75961966,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/cube-world-alpha-v0.9.4-beta.2/cube-world-alpha-0.9.4-beta.2.apk",
+      "sha256": "af9f88f643a8762f4492f369f19c5c4b8491330b8ab2a15815a61df87f7508ad",
+      "size": 75982446,
       "icon": "apps/cube-world-alpha/icon.png",
       "screenshots": [
         "apps/cube-world-alpha/shot1.png",
         "apps/cube-world-alpha/shot2.png",
         "apps/cube-world-alpha/shot3.png"
       ],
-      "changelog": "Первая одиночная бета. Сенсорное управление, локальные сохранения, адаптация меню и панели готовки.",
+      "changelog": "Оригинальная иконка Cube World из Steam. Игровой код и ресурсы не изменились.",
       "history": [
+        {
+          "version_name": "0.9.4-beta.2",
+          "version_code": 2,
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/cube-world-alpha-v0.9.4-beta.2/cube-world-alpha-0.9.4-beta.2.apk",
+          "sha256": "af9f88f643a8762f4492f369f19c5c4b8491330b8ab2a15815a61df87f7508ad",
+          "size": 75982446,
+          "changelog": "Оригинальная иконка Cube World из Steam. Игровой код и ресурсы не изменились.",
+          "date": "2026-12-19",
+          "changes": {
+            "changed": [
+              "Оригинальная иконка Cube World из Steam. Игровой код и ресурсы не изменились."
+            ]
+          },
+          "changes_en": {
+            "changed": [
+              "Original Cube World icon from Steam. Game code and resources are unchanged."
+            ]
+          }
+        },
         {
           "version_name": "0.9.4-beta.1",
           "version_code": 1,
@@ -3457,7 +3476,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1797695891,
+  "seq": 1797696868,
   "help": [
     {
       "title": "Установка на Android",
