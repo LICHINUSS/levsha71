@@ -2314,11 +2314,11 @@
       "description_en": "Classic Punch-Out! style arcade boxing. Step into the ring against 15 quirky challengers across Circuit, Arcade, Endurance, and Challenge modes. Features full Russian & English localization, cloud save sync, trophies, and shared leaderboards with friends in Levsha's Shop.",
       "dev_notes": "Порт игры Glu Mobile (2010) на Android 5.0–17 одним APK без кэша. Собственные 4 растровых шрифта с кириллицей, переключатель языка внутри игры, интеграция Lavka SSO, облачных сохранений, 4 таблиц рекордов, трофеев OpenFeint и отправки отзывов со скриншотом.",
       "dev_notes_en": "Self-contained Android 5.0–17 port of Glu Mobile's 2010 boxing game with no extra OBB cache. Includes 4 custom Cyrillic bitmap fonts, in-game language switcher, Lavka SSO, cloud save sync, 4 leaderboards, OpenFeint trophy mapping, and screenshot bug reporting.",
-      "version_code": 32,
-      "version_name": "2.12",
+      "version_code": 33,
+      "version_name": "2.13",
       "min_sdk": 21,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/super-ko-boxing-2-v2.12/super-ko-boxing-2-2.12.apk",
-      "sha256": "d254b9b2172a935d89570e6dba4317a6c39013c52f89ff7e891feb8f4f792019",
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/super-ko-boxing-2-v2.13/super-ko-boxing-2-2.13.apk",
+      "sha256": "485f21cbdb8c6fed60a4726cb875484226a96d6b20578b779c9f10c3189c3a83",
       "size": 119298498,
       "icon": "apps/super-ko-boxing-2/icon.png",
       "screenshots": [
@@ -2327,12 +2327,33 @@
         "apps/super-ko-boxing-2/shot3.jpg",
         "apps/super-ko-boxing-2/shot4.jpg"
       ],
-      "changelog": "Добавлено: Быстрая кнопка звука в верхней панели, единый аккуратный стиль кнопок с пружинистым нажатием и автоприглушением во время боя; Лёгкий тактильный отклик при нажатиях, более выразительная вибрация ударов и нокдаунов, а также обновлённый экран запуска. Изменено: Мгновенный перехват управления при быстрой игре двумя большими пальцами (удары и увороты больше не срывают друг друга); Снижена задержка звука ударов и уменьшена нагрузка бокового фона на графику и батарею; добавлен автоповтор облачной синхронизации при слабом мобильном интернете. Исправлено: Устранена возможная гонка аудиопотока при сворачивании и возврате в игру, уменьшен расход памяти при снятии скриншота для отзыва.",
+      "changelog": "Исправлено: Усилена защита входа через Лавку (единая подпись мастерской), отключены авто-бэкап и открытый HTTP-трафик, ограничены редиректы RPC, добавлена авторизация просмотра профиля и лимит размера файлов облачных сохранений.",
       "status": "ready",
       "developer": "Мастерская Левши",
       "added": "2026-12-01",
-      "updated": "2026-12-09",
+      "updated": "2026-12-22",
       "history": [
+        {
+          "version_name": "2.13",
+          "version_code": 33,
+          "date": "2026-12-22",
+          "changelog": "Исправлено: Усилена защита входа через Лавку (единая подпись мастерской), отключены авто-бэкап и открытый HTTP-трафик, ограничены редиректы RPC, добавлена авторизация просмотра профиля и лимит размера файлов облачных сохранений.",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/super-ko-boxing-2-v2.13/super-ko-boxing-2-2.13.apk",
+          "sha256": "485f21cbdb8c6fed60a4726cb875484226a96d6b20578b779c9f10c3189c3a83",
+          "size": 119298498,
+          "changes": {
+            "fixed": [
+              "Усилена защита входа через Лавку (проверка единой подписи мастерской и релизный список пакетов)",
+              "Отключены allowBackup и открытый HTTP-трафик, запрещены редиректы RPC, добавлена авторизация просмотра профиля и лимит 512 КБ для файлов облачных сохранений"
+            ]
+          },
+          "changes_en": {
+            "fixed": [
+              "Enforced single-signer workshop verification and release-only shop package lookup for Lavka sign-in",
+              "Disabled allowBackup and cleartext HTTP traffic, disabled RPC redirects, authenticated profile loading, and capped cloud save file size at 512 KB"
+            ]
+          }
+        },
         {
           "version_name": "2.12",
           "version_code": 32,
@@ -2772,12 +2793,12 @@
       "description_en": "The cult pixel action-fighter with gunfights, melee combos, bullet time, grenades, and destructible arenas — now on Android with full Russian localization! Play solo against bots (VS Mode, Stage Mode, Survival), 2 players on one screen, with Bluetooth gamepads, or online with a friend via a 4-digit room code. Works offline and syncs saves & playtime with your Lavka profile.",
       "dev_notes": "Порт оригинальной Flash-игры Superfighters v1.3 (MythoLogic Interactive) для Android 8.0+ (minSdk 26, targetSdk 35) на базе встроенного Ruffle 0.8.0 (wgpu-webgl). Полная русская локализация SWF, 3 раскладки с точечным редактором кнопок, широкий экран без растяжения (16:9 / Весь / 4:3) и Умный гибридный мультиплеер 3.0: родные 24 FPS, защита чёткости (maintain-resolution, VP9/H.264), быстрый декодер WebCodecs, режим «Авто», смена хоста и встроенный локальный сервер «Рядом» (Wi-Fi / точка доступа + офлайн QR-код).",
       "dev_notes_en": "Android 8.0+ port (minSdk 26, targetSdk 35) of the original Flash game Superfighters v1.3 (MythoLogic Interactive) powered by self-hosted Ruffle 0.8.0 (wgpu-webgl). Full Russian SWF localization, 3 touch layouts with per-button editor, un-stretched widescreen (16:9 / Full / 4:3), and Smart Hybrid Multiplayer 3.0: native 24 FPS synced capture, anti-blur WebRTC tuning (VP9/H.264), WebCodecs low-latency path, AUTO mode, Host Swap, and built-in Nearby Wi-Fi/Hotspot LAN server with offline QR.",
-      "version_code": 9,
-      "version_name": "1.4.0",
+      "version_code": 10,
+      "version_name": "1.4.1",
       "min_sdk": 26,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/superfighters-v1.4.0/superfighters-1.4.0.apk",
-      "sha256": "46c83b1bfebabb5c07b0dc0d7cdb80c6d6f62348ad3ee1c6024f4d35821db554",
-      "size": 13822391,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/superfighters-v1.4.1/superfighters-1.4.1.apk",
+      "sha256": "67ae50a0326fca6ab07959c8f81d8aa8a81f5bb03c197be38af15f89602ec89a",
+      "size": 13826487,
       "icon": "apps/superfighters/icon.png",
       "screenshots": [
         "apps/superfighters/shot1.png",
@@ -2786,12 +2807,33 @@
         "apps/superfighters/shot4.png",
         "apps/superfighters/shot5.png"
       ],
-      "changelog": "Умный мультиплеер 3.0 (полностью бесплатно): родные 24 FPS оригинала без лишних дублей и «мыла» (приоритет чёткости и подбор кодека VP9/H.264), быстрый декодер WebCodecs с автооткатом, умный режим «Авто» с понятными описаниями пресетов, живая диагностика связи и смена хоста в 1 тап, а также встроенный режим «Рядом 📡» (Wi-Fi / Точка доступа без мобильного интернета МТС, 1–5 мс и QR-код для iPhone/Android/ПК).",
+      "changelog": "Исправлено: Усилена защита локальной Wi-Fi игры (токен сессии, защита от CSWSH, лимиты подключений и фреймов), проверка подписи Лавки при входе, защита от редиректов RPC и проверка источника микрофона в WebView.",
       "status": "ready",
       "developer": "Мастерская Левши (оригинал: MythoLogic Interactive)",
       "added": "2026-12-12",
-      "updated": "2026-12-16",
+      "updated": "2026-12-22",
       "history": [
+        {
+          "version_name": "1.4.1",
+          "version_code": 10,
+          "date": "2026-12-22",
+          "changelog": "Исправлено: Усилена защита локальной Wi-Fi игры (токен сессии, защита от CSWSH, лимиты подключений и фреймов), проверка подписи Лавки при входе, защита от редиректов RPC и проверка источника микрофона в WebView.",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/superfighters-v1.4.1/superfighters-1.4.1.apk",
+          "sha256": "67ae50a0326fca6ab07959c8f81d8aa8a81f5bb03c197be38af15f89602ec89a",
+          "size": 13826487,
+          "changes": {
+            "fixed": [
+              "Усилена защита локальной Wi-Fi игры (токен сессии, защита от CSWSH, лимиты подключений и фреймов)",
+              "Добавлена проверка единой подписи Лавки при входе, запрет редиректов RPC, авторизация просмотра профиля и проверка источника микрофона в WebView"
+            ]
+          },
+          "changes_en": {
+            "fixed": [
+              "Hardened local Wi-Fi multiplayer with per-session tokens, CSWSH Origin checks, connection limits, and RFC 6455 masked/bounded frames",
+              "Enforced single-signer workshop verification for Lavka sign-in, disabled RPC redirects, authenticated profile loading, and validated WebView mic origin"
+            ]
+          }
+        },
         {
           "version_name": "1.4.0",
           "version_code": 9,
@@ -3524,7 +3566,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1797964124,
+  "seq": 1797964355,
   "help": [
     {
       "title": "Установка на Android",

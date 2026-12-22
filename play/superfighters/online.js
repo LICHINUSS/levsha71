@@ -1344,13 +1344,18 @@
         if (!d || d.from === myClientId) return;
         if (d.type === "who" && role === "host" && transport === "rtc" && isPublicRoom) {
           publishRoomAd();
-        } else if (d.type === "room_ad" && d.code) {
-          openRooms.set(d.code, Object.assign({}, d, { ts: Date.now() }));
+        } else if (d.type === "room_ad" && /^\d{4}$/.test(String(d.code || ""))) {
+          const code = String(d.code);
+          const now = Date.now();
+          for (const [k, v] of openRooms.entries()) if (now - v.ts > 16000) openRooms.delete(k);
+          if (openRooms.size < 50 || openRooms.has(code)) {
+            openRooms.set(code, Object.assign({}, d, { code, ts: now }));
+            renderLobbyList();
+          }
+        } else if (d.type === "room_gone" && /^\d{4}$/.test(String(d.code || ""))) {
+          openRooms.delete(String(d.code));
           renderLobbyList();
-        } else if (d.type === "room_gone" && d.code) {
-          openRooms.delete(d.code);
-          renderLobbyList();
-        } else if (d.type === "invite" && d.code) {
+        } else if (d.type === "invite" && /^\d{4}$/.test(String(d.code || ""))) {
           const matchId = myPlayerId && d.toId && String(d.toId) === String(myPlayerId);
           const matchNick = myNick && d.toNick && myNick.toLowerCase() === String(d.toNick).toLowerCase();
           if (matchId || matchNick) showIncomingInvite(d);
@@ -2245,26 +2250,44 @@
       btn.textContent = "▶ ВОЙТИ";
       btn.addEventListener("click", () => {
         window.sfSfx?.confirm?.();
-        connectLanGuest(r.ip, r.port);
+        connectLanGuest(r.ip, r.port, r.token || "");
       });
       row.append(meta, btn);
       list.append(row);
     }
   }
 
-  function connectLanGuest(ipRaw, portRaw) {
+  function isPrivateLanIp(ip) {
+    if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)) return false;
+    const p = ip.split(".").map(Number);
+    if (p.some(n => n < 0 || n > 255)) return false;
+    return p[0] === 10 || (p[0] === 172 && p[1] >= 16 && p[1] <= 31) || (p[0] === 192 && p[1] === 168);
+  }
+
+  function connectLanGuest(ipRaw, portRaw, tokenRaw = "") {
     if (!window.LavkaLanBridge?.isAvailable?.()) return;
-    const raw = String(ipRaw || "").trim().replace(/^https?:\/\//i, "").replace(/\/.*$/, "");
+    let tok = String(tokenRaw || "").replace(/[^a-fA-F0-9]/g, "");
+    let raw = String(ipRaw || "").trim();
+    const qIdx = raw.indexOf("?");
+    if (qIdx >= 0) {
+      if (!tok) tok = (new URLSearchParams(raw.slice(qIdx + 1)).get("t") || "").replace(/[^a-fA-F0-9]/g, "");
+      raw = raw.slice(0, qIdx);
+    }
+    raw = raw.replace(/^https?:\/\//i, "").replace(/\/.*$/, "");
     let ip = raw;
     let port = Number(portRaw || 7171);
     if (raw.includes(":")) {
       const [h, p] = raw.split(":");
       ip = h.trim();
-      port = Number(p) || 7171;
+      port = Number(p);
     }
-    if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)) {
+    if (!isPrivateLanIp(ip) || !Number.isInteger(port) || port < 1024 || port > 65535) {
       setStatus("Введите локальный IP, например 192.168.43.1", true);
       return;
+    }
+    if (!tok) {
+      const found = lanRooms.get(`${ip}:${port}`);
+      if (found && found.token) tok = String(found.token).replace(/[^a-fA-F0-9]/g, "");
     }
     disconnect();
     role = "guest";
@@ -2276,7 +2299,12 @@
     setStatus(`📡 Подключаемся к ${ip}:${port}…`);
     updatePill();
     try {
-      window.LavkaLanBridge.connectClient(ip, port, shortNick(myNick, "ИГРОК 2"));
+      const nick = shortNick(myNick, "ИГРОК 2");
+      if (window.LavkaLanBridge.connectClientWithToken) {
+        window.LavkaLanBridge.connectClientWithToken(ip, port, nick, tok);
+      } else {
+        window.LavkaLanBridge.connectClient(ip, port, nick);
+      }
     } catch (_) {
       setStatus("Ошибка подключения к локальной комнате.", true);
     }
@@ -2522,9 +2550,15 @@
   window.sfLanRoomDiscovered = (jsonStr) => {
     try {
       const r = JSON.parse(jsonStr);
-      if (r && r.ip) {
-        lanRooms.set(`${r.ip}:${r.port || 7171}`, Object.assign({}, r, { ts: Date.now() }));
-        renderLanRooms();
+      const port = Number(r && r.port);
+      if (r && isPrivateLanIp(String(r.ip || "")) && Number.isInteger(port) && port >= 1024 && port <= 65535) {
+        const key = `${r.ip}:${port}`;
+        const now = Date.now();
+        for (const [k, v] of lanRooms.entries()) if (now - v.ts > 6000) lanRooms.delete(k);
+        if (lanRooms.size < 20 || lanRooms.has(key)) {
+          lanRooms.set(key, Object.assign({}, r, { port, ts: now }));
+          renderLanRooms();
+        }
       }
     } catch (_) {}
   };
