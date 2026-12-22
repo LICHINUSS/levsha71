@@ -1,17 +1,42 @@
 {
   "format": 1,
-  "updated": "2026-12-19",
+  "updated": "2026-12-22",
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
-    "version_code": 39,
-    "version_name": "5.5.0",
-    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.5.0/levsha-5.5.0.apk",
-    "sha256": "32c39ee08696c9e0b2ef88e4072fce9ea88fb9afdd94a7a1b7c94e86a1db743e",
-    "size": 3544233,
-    "changelog": "Исправлено: Убран лишний крупный расширяющийся кружочек при нажатии на кнопки и нижнюю панель навигации — остались только аккуратные тёплые микро-искры. Изменено: Новая кинематографическая заставка при входе в «Лавку Левши» (Android и браузер): полная темнота, слёт мягких светлячков и лучей со всех краёв экрана, столкновение и втягивание в чёрную дыру с аккреционной короной, эпичная бархатная золотая вспышка, плавный звездопад частиц сверху вниз и мягкое появление Левши с клеймом «71».",
-    "updated": "2026-12-16",
+    "version_code": 40,
+    "version_name": "5.6.0",
+    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.6.0/levsha-5.6.0.apk",
+    "sha256": "a8007c41f68bc6090febea175872f565c72b9d5e55b584e79adb735a158b2512",
+    "size": 3545117,
+    "changelog": "Исправлено: Усилена защита профиля, входа по QR, скачивания обновлений и проверки подписей приложений. Изменено: Код восстановления теперь шифруется в Android Keystore; защищены все сетевые запросы и глубокие ссылки.",
+    "updated": "2026-12-22",
     "history": [
+      {
+        "version_name": "5.6.0",
+        "version_code": 40,
+        "date": "2026-12-22",
+        "changelog": "Исправлено: Усилена защита профиля, входа по QR, скачивания обновлений и проверки подписей приложений. Изменено: Код восстановления теперь шифруется в Android Keystore; защищены все сетевые запросы и глубокие ссылки.",
+        "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.6.0/levsha-5.6.0.apk",
+        "sha256": "a8007c41f68bc6090febea175872f565c72b9d5e55b584e79adb735a158b2512",
+        "size": 3545117,
+        "changes": {
+          "fixed": [
+            "Усилена защита профиля, входа по QR, скачивания обновлений и проверки подписей приложений"
+          ],
+          "changed": [
+            "Код восстановления теперь шифруется в Android Keystore; защищены все сетевые запросы и глубокие ссылки"
+          ]
+        },
+        "changes_en": {
+          "fixed": [
+            "Hardened profile auth, QR sign-in confirmation, APK downloads, and single-signer verification"
+          ],
+          "changed": [
+            "Encrypted recovery codes at rest in Android Keystore and tightened network and deep-link validation"
+          ]
+        }
+      },
       {
         "version_name": "5.5.0",
         "version_code": 39,
@@ -3499,7 +3524,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1797697717,
+  "seq": 1797964124,
   "help": [
     {
       "title": "Установка на Android",
