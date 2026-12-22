@@ -126,9 +126,29 @@ const Lavka = {
   md(text) {
     return String(text || "").split(/\n\n+/).map(p => "<p>" + this.esc(p)
       .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
-      .replace(/\[([^\]]+)\]\(([a-z0-9_#.\/-]+)\)/gi, '<a href="$2">$1</a>') + "</p>").join("");
+      .replace(/\[([^\]]+)\]\(([a-z0-9_#.\/-]+)\)/gi, (m, label, href) => {
+        const u = this.safeUrl(href);
+        return u ? `<a href="${this.esc(u)}">${label}</a>` : label;
+      }) + "</p>").join("");
   },
-  esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); },
+  esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); },
+  safeUrl(u) {
+    const s = String(u || "").trim();
+    if (!s || /[\s\x00-\x1f\x7f<>"']/.test(s) || s.startsWith("//")) return "";
+    if (/^https:\/\/[^\s"'<>]+$/i.test(s)) return s;
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/[^\s"'<>]*$/i.test(s)) return s;
+    if (/^(?:\.\/|\.\.\/)?[A-Za-z0-9_./-]+(?:\?[A-Za-z0-9_=&%.+-]*)?(?:#[A-Za-z0-9_./-]*)?$/.test(s)) return s;
+    return "";
+  },
+  safeB64(s) {
+    const v = String(s || "").replace(/\s+/g, "");
+    return /^[A-Za-z0-9+/=]+$/.test(v) ? v : "";
+  },
+  safeDataImg(mime, b64) {
+    if (!["image/jpeg", "image/png", "image/webp"].includes(mime)) return "";
+    const clean = this.safeB64(b64);
+    return clean ? `data:${mime};base64,${clean}` : "";
+  },
   shoe: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 20c-1.5-2-3-5-3-9a10 10 0 0 1 20 0c0 4-1.5 7-3 9h-3.2c1.6-2.2 3-5 3-9a6.8 6.8 0 0 0-13.6 0c0 4 1.4 6.8 3 9z"/></svg>',
 
   async loadCatalog() {
@@ -223,11 +243,12 @@ const Lavka = {
   /** Кнопки изделия для этого телефона. */
   appButtons(a, small = true) {
     const p = this.platform(), sz = small ? " small" : "", out = [];
-    if (a.web) out.push(`<a class="btn${sz}${p === "android" && a.apk ? " ghost" : ""}" href="${a.web}">${this.t("play")}</a>`);
+    const webUrl = this.safeUrl(a.web), apkUrl = this.safeUrl(a.apk);
+    if (webUrl) out.push(`<a class="btn${sz}${p === "android" && apkUrl ? " ghost" : ""}" href="${this.esc(webUrl)}">${this.t("play")}</a>`);
     if (p === "android") {
-      out.unshift(a.apk ? `<a class="btn${sz}" href="${a.apk}">${this.shoe}${this.t("download")}</a>`
+      out.unshift(apkUrl ? `<a class="btn${sz}" href="${this.esc(apkUrl)}">${this.shoe}${this.t("download")}</a>`
                         : `<span class="btn${sz} off">${this.t("soon")}</span>`);
-    } else if (!a.web) out.push(`<span class="badge">${this.t("android_only")}</span>`);
+    } else if (!webUrl) out.push(`<span class="badge">${this.t("android_only")}</span>`);
     return out.join("");
   },
 
@@ -259,7 +280,14 @@ const Lavka = {
       d.onclick = (e) => { if (e.target === d || e.target.classList.contains("zclose")) d.close(); };
       document.body.appendChild(d);
     }
-    const list = (Array.isArray(gallery) && gallery.length) ? gallery : [src];
+    const allowZoom = (u) => {
+      const s = String(u || "").trim();
+      if (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/i.test(s)) return s;
+      return this.safeUrl(s);
+    };
+    const rawList = (Array.isArray(gallery) && gallery.length) ? gallery : [src];
+    const list = rawList.map(allowZoom).filter(Boolean);
+    if (!list.length) return;
     let cur = Math.max(0, Math.min(list.length - 1, index || 0));
     const img = d.querySelector("img"), prev = d.querySelector(".zprev"), next = d.querySelector(".znext"), cnt = d.querySelector(".zcnt");
     const show = () => {
@@ -306,7 +334,9 @@ const Lavka = {
     const still = this._reduced();
     const c = navigator.connection, saver = c && (c.saveData || /2g|3g/.test(c.effectiveType || ""));
     const auto = !still && !saver;
-    return `<video class="${cls}" data-src="${src}" poster="${poster ? this.thumb(poster) : ""}" ${auto ? 'data-auto="1" loop' : "controls"} muted playsinline preload="none"></video>`;
+    const s = this.esc(this.safeUrl(src));
+    const p = poster ? this.esc(this.safeUrl(this.thumb(poster))) : "";
+    return `<video class="${this.esc(cls)}" data-src="${s}" poster="${p}" ${auto ? 'data-auto="1" loop' : "controls"} muted playsinline preload="none"></video>`;
   },
   /** Подключить видео из video(): грузить файл, только когда ролик показался (экономит трафик), и ставить на паузу вне экрана. */
   lazyVideos(root = document) {
@@ -324,7 +354,9 @@ const Lavka = {
   /** Лёгкая копия снимка для полосы (tools/content.py thumbs); крупно — оригинал. */
   thumb(src) { return /^https?:/.test(src) ? src : String(src).replace(/\.(jpe?g|png)$/i, ".s.webp"); },
   shotImg(src, alt = "", attrs = "") {
-    return `<img src="${this.thumb(src)}" data-full="${src}" alt="${alt}" loading="lazy" ${attrs} onerror="if(this.src!==this.dataset.full){this.src=this.dataset.full}">`;
+    const full = this.esc(this.safeUrl(src));
+    const thumb = this.esc(this.safeUrl(this.thumb(src)));
+    return `<img src="${thumb}" data-full="${full}" alt="${this.esc(alt)}" loading="lazy" ${attrs}>`;
   },
   promoFor(a) { return (a.promo || []).map(x => x.replace("{lang}", this.lang)); },
   _reduced() {
@@ -345,6 +377,15 @@ const Lavka = {
   },
 
   init() {
+    if (!this._imgErrBound) {
+      this._imgErrBound = true;
+      document.addEventListener("error", e => {
+        const t = e.target;
+        if (t && t.tagName === "IMG" && t.dataset && t.dataset.full && t.src !== t.dataset.full) {
+          t.src = t.dataset.full;
+        }
+      }, true);
+    }
     const saved = this.store("lang");
     this.lang = saved || ((navigator.language || "ru").toLowerCase().startsWith("ru") ? "ru" : "en");
     this.applyLang();

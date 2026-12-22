@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cdn.jsdelivr.net https://raw.githubusercontent.com; media-src 'self' blob: https://cdn.jsdelivr.net https://raw.githubusercontent.com; connect-src 'self' https://rzrdanmylecmkafgekye.supabase.co wss://rzrdanmylecmkafgekye.supabase.co https://cdn.jsdelivr.net https://raw.githubusercontent.com https://api.github.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Люди и статистика — Лавка Левши</title>
 <meta name="description" content="Сколько людей сейчас в «Лавке Левши», сколько скачиваний и кто играет: ники, герои и лиги.">
 <meta name="theme-color" content="#1A0D07">
@@ -76,7 +78,7 @@ async function render() {
   $("stats").innerHTML = st ? [[st.online, x("online")], [st.online_players, x("playing")], [st.registered, x("reg")], [dl, x("dl")],
     [st.installs, x("inst")], [st.groups, x("groups")]].filter(c => c[0] != null).map(c => `<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join("") : "";
   const loc = Lavka.lang === "ru" ? "ru-RU" : "en-GB";
-  $("list").innerHTML = list.length ? `<div class="list">${list.map(p => `<a class="row" href="me.html#player/${p.player_id}">
+  $("list").innerHTML = list.length ? `<div class="list">${list.map(p => `<a class="row" href="me.html#player/${encodeURIComponent(p.player_id)}">
     <span class="av f-${Lavka.esc(p.frame || "")}" style="--s:44px"><img class="px" src="assets/av/${/^[a-z]+$/.test(p.avatar) ? p.avatar : "levsha"}.png" alt=""></span>
     <span class="grow"><b>${Lavka.esc(p.nick)}</b>${p.status_text ? `<span class="muted">${Lavka.esc(p.status_text)}</span>` : ""}
     <small class="muted">${p.league ? `<span class="lg lg-${Lavka.esc(p.league)}">${x("lg")[p.league] || ""}</span> · ` : ""}${x("pf")[p.platform] || "Android"} · ${x("since").replace("{d}", new Date(p.since).toLocaleDateString(loc, { month: "long", year: "numeric" }))}</small></span>

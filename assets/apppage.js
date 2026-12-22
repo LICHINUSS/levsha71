@@ -87,18 +87,18 @@ const AppPage = {
   async render(page, id, opts = {}) {
     this._revLimit = 10;
     const c = Lavka.catalog || await Lavka.loadCatalog(), a = c && c.apps.find(x => x.id === id);
-    if (!a) { page.innerHTML = `<p class="empty">${Lavka.t("notfound")} <a href="${opts.back || "./"}">${Lavka.t("back")}</a></p>`; return; }
+    if (!a) { page.innerHTML = `<p class="empty">${Lavka.t("notfound")} <a href="${Lavka.esc(Lavka.safeUrl(opts.back || "./"))}">${Lavka.t("back")}</a></p>`; return; }
     if (!opts.inApp) document.title = Lavka.L(a, "name") + " — " + Lavka.t("brand");
     const hist = a.history || [], r = this.ratings[a.id], plat = Lavka.platform();
     const hasBoards = a.category === "games" || (a.modes && a.modes.length > 0);
     const modeList = (a.modes && a.modes.length) ? a.modes : ["endless", "campaign", "daily"];
     if (!modeList.includes(this.mode)) this.mode = modeList[0];
     const shots = Lavka.promoFor(a).length ? Lavka.promoFor(a) : (a.screenshots || []);
-    const heroArt = Lavka.coverFor(a) || (a.poster ? Lavka.thumb(a.poster) : "") || Lavka.thumb(shots[0] || "");
+    const heroArt = Lavka.safeUrl(Lavka.coverFor(a) || (a.poster ? Lavka.thumb(a.poster) : "") || Lavka.thumb(shots[0] || ""));
     const devNotes = Lavka.L(a, "dev_notes");
 
     page.innerHTML = `
-      ${opts.inApp ? "" : `<p style="margin:16px 0 8px"><a href="${opts.back || "./#catalog"}">${Lavka.t("back")}</a></p>`}
+      ${opts.inApp ? "" : `<p style="margin:16px 0 8px"><a href="${Lavka.esc(Lavka.safeUrl(opts.back || "./#catalog"))}">${Lavka.t("back")}</a></p>`}
       <div class="detail-hero">
         ${heroArt ? `<div class="detail-art" style="background-image:url('${Lavka.esc(heroArt)}')"></div>` : '<div class="detail-art"></div>'}
         <div class="detail-bar">
@@ -106,7 +106,7 @@ const AppPage = {
           <button class="glass-btn" type="button" id="apShare" aria-label="${Lavka.t("share")}">📤</button>
         </div>
         <div class="detail-head">
-          <img class="icon px" src="${Lavka.esc(a.icon)}" alt="">
+          <img class="icon px" src="${Lavka.esc(Lavka.safeUrl(a.icon))}" alt="">
           <div>
             <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px">
               ${this.catBadge(a)}
@@ -125,7 +125,7 @@ const AppPage = {
         <div><b>${(() => { const ms = a.min_sdk || 24; return ms >= 26 ? "8+" : ms >= 24 ? "7+" : ms >= 23 ? "6+" : "5+"; })()}</b><span>${Lavka.t("f_android")}</span></div>
       </div>
       ${(a.lands || []).length ? `<section><h2>${Lavka.t("app_lands")}</h2><div class="lands" tabindex="0" role="region" aria-label="${Lavka.t("app_lands")}">${a.lands.map(l =>
-        `<figure><img src="${Lavka.esc(Lavka.liveOk() ? l.anim || l.still : l.still || l.anim)}" alt="${Lavka.esc(Lavka.L(l, "name"))}"
+        `<figure><img src="${Lavka.esc(Lavka.safeUrl(Lavka.liveOk() ? l.anim || l.still : l.still || l.anim))}" alt="${Lavka.esc(Lavka.L(l, "name"))}"
           loading="lazy" width="480" height="270"><figcaption>${Lavka.esc(Lavka.L(l, "name"))}</figcaption></figure>`).join("")}</div></section>` : ""}
       ${a.trailer ? `<section><h2>${Lavka.t("app_trailer")}</h2>${this.trailer(a)}</section>` : ""}
       <section><h2>${Lavka.t("app_shots")}</h2>
@@ -146,7 +146,7 @@ const AppPage = {
         <p class="muted small">${plat === "android" ? this.x("arch_android") : this.x("arch_other")}</p>${hist.slice(1).map(h => `
         <details class="ver"><summary>v${Lavka.esc(h.version_name)} <span class="muted" style="font-weight:600">${Lavka.fmtDate(h.date)}</span></summary>
           ${this.changes(h)}${h.approx ? `<p class="approx">${Lavka.t("approx")}</p>` : ""}
-          ${plat === "android" && h.apk ? `<p><a class="btn small ghost" href="${h.apk}">${this.x("dl_ver", { v: Lavka.esc(h.version_name) })}</a></p>` : ""}</details>`).join("")}</section>` : ""}`;
+          ${plat === "android" && Lavka.safeUrl(h.apk) ? `<p><a class="btn small ghost" href="${Lavka.esc(Lavka.safeUrl(h.apk))}">${this.x("dl_ver", { v: Lavka.esc(h.version_name) })}</a></p>` : ""}</details>`).join("")}</section>` : ""}`;
 
     const shareBtn = page.querySelector("#apShare");
     if (shareBtn) shareBtn.onclick = () => {
@@ -206,13 +206,14 @@ const AppPage = {
       const q = { p_game: a.id, p_mode: this.mode, p_period: "all", p_limit: 10 };
       if (this.diff !== "normal" && !this.periodic() && (a.difficulties || []).includes(this.diff)) q.p_difficulty = this.diff;
       const rows = await Lavka.rpc("leaderboard", q);
-      const me = this.profile(), link = (pid) => (document.getElementById("app") ? "#player/" : "me.html#player/") + pid;
+      const me = this.profile(), link = (pid) => (document.getElementById("app") ? "#player/" : "me.html#player/") + encodeURIComponent(pid);
       box.innerHTML = rows.length ? `<ol class="board">${rows.map(r => `<li class="${me && me.id === r.player_id ? "me" : ""}">
           <span class="pl p${r.place}">${r.place}</span><img class="px" src="${this.av(r.avatar)}" alt="" width="34" height="34">
           <a href="${link(r.player_id)}">${Lavka.esc(r.nick)}</a>
           <b>${((this.mode === "campaign" || this.mode === "marathon" || this.mode === "circuit") && r.won ? "🏆 " : "") + this.score(a.id, this.mode, r.waves)}</b></li>`).join("")}</ol>`
         : `<p class="muted">${this.x("rec_empty")}</p>`;
-      if (a.web) box.insertAdjacentHTML("beforeend", `<p><a class="btn small" href="${a.web}">${this.x("rec_more")}</a></p>`);
+      const safeWeb = Lavka.safeUrl(a.web);
+      if (safeWeb) box.insertAdjacentHTML("beforeend", `<p><a class="btn small" href="${Lavka.esc(safeWeb)}">${this.x("rec_more")}</a></p>`);
     } catch (e) { box.innerHTML = `<p class="muted">—</p>`; }
   },
 
@@ -220,7 +221,7 @@ const AppPage = {
     const box = page.querySelector(".rev"), sum = page.querySelector(".revSum"), form = page.querySelector(".revForm");
     const me = this.profile();
     const isMaster = typeof App !== "undefined" && App.info && App.info.is_master;
-    const pLink = (pid) => (document.getElementById("app") ? "#player/" : "me.html#player/") + pid;
+    const pLink = (pid) => (document.getElementById("app") ? "#player/" : "me.html#player/") + encodeURIComponent(pid);
 
     try {
       const [s, list] = await Promise.all([

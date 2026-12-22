@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cdn.jsdelivr.net https://raw.githubusercontent.com; media-src 'self' blob: https://cdn.jsdelivr.net https://raw.githubusercontent.com; connect-src 'self' https://rzrdanmylecmkafgekye.supabase.co wss://rzrdanmylecmkafgekye.supabase.co https://cdn.jsdelivr.net https://raw.githubusercontent.com https://api.github.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Лавка Левши — игры и приложения мастерской «Левша 71»</title>
 <meta name="description" content="Игры и приложения мастерской «Левша 71». Скачайте «Лавку Левши» на Android или откройте её на iPhone — бесплатно и без рекламы.">
 <meta name="theme-color" content="#1A0D07">
@@ -121,11 +123,13 @@ const $ = id => document.getElementById(id);
 function renderCta() {
   const c = Lavka.catalog, s = c && c.store, p = Lavka.platform(), cta = $("cta"), note = $("ctaNote");
   const web = c && c.apps.find(a => a.web);
-  const apkBtn = s && s.apk ? `<a class="btn" id="getBtn" href="${s.apk}">${Lavka.shoe}${Lavka.t("get_android")}</a>` : "";
+  const apkUrl = s && Lavka.safeUrl(s.apk);
+  const webUrl = web && Lavka.safeUrl(web.web);
+  const apkBtn = apkUrl ? `<a class="btn" id="getBtn" href="${Lavka.esc(apkUrl)}">${Lavka.shoe}${Lavka.t("get_android")}</a>` : "";
   if (p === "ios") {
     cta.innerHTML = `<a class="btn" id="getBtn" href="me.html">${Lavka.t("open_shop")}</a>` +
       `<a class="btn ghost" href="install.html#iphone">${Lavka.t("get_ios")}</a>` +
-      (web ? `<a class="btn ghost" href="${web.web}">${Lavka.t("play_web")}</a>` : "");
+      (webUrl ? `<a class="btn ghost" href="${Lavka.esc(webUrl)}">${Lavka.t("play_web")}</a>` : "");
     note.textContent = Lavka.t("ios_note");
   } else if (p === "android") {
     cta.innerHTML = apkBtn + `<a class="btn ghost" href="install.html">${Lavka.t("how_link")}</a>`;
@@ -133,7 +137,7 @@ function renderCta() {
   } else {
     cta.innerHTML = (apkBtn || "") + `<a class="btn ghost" href="me.html">${Lavka.t("web_shop")}</a>` +
       `<a class="btn ghost" href="install.html#iphone">${Lavka.t("for_iphone")}</a>` +
-      (web ? `<a class="btn ghost" href="${web.web}">${Lavka.t("play_web")}</a>` : "");
+      (webUrl ? `<a class="btn ghost" href="${Lavka.esc(webUrl)}">${Lavka.t("play_web")}</a>` : "");
     note.textContent = Lavka.t("desktop_note");
   }
 }
@@ -143,23 +147,28 @@ function renderGrid() {
   const q = $("q").value.trim().toLowerCase();
   const list = c.apps.filter(a => (kind === "all" || (a.category || "games") === kind) &&
     (!q || [a.name, a.name_en, a.tagline, a.tagline_en, a.description, a.description_en].some(x => (x || "").toLowerCase().includes(q))));
-  $("grid").innerHTML = list.map(a => `
+  $("grid").innerHTML = list.map(a => {
+    const eid = encodeURIComponent(a.id);
+    const cov = Lavka.safeUrl(Lavka.coverFor(a) || Lavka.thumb((a.screenshots || [])[0] || ""));
+    const ico = Lavka.safeUrl(a.icon);
+    return `
     <article class="card">
-      <a href="app.html?id=${a.id}" class="shot${Lavka.coverFor(a) ? " anim" : ""}" style="background-image:url('${Lavka.coverFor(a) || Lavka.thumb((a.screenshots || [])[0] || "")}')" aria-label="${Lavka.esc(Lavka.L(a, "name"))}"></a>
-      <div class="body"><img class="icon px" src="${a.icon}" alt="">
-        <div><h3><a href="app.html?id=${a.id}" style="color:inherit;text-decoration:none">${Lavka.esc(Lavka.L(a, "name"))}</a></h3>
+      <a href="app.html?id=${eid}" class="shot${Lavka.coverFor(a) ? " anim" : ""}" style="background-image:url('${Lavka.esc(cov)}')" aria-label="${Lavka.esc(Lavka.L(a, "name"))}"></a>
+      <div class="body"><img class="icon px" src="${Lavka.esc(ico)}" alt="">
+        <div><h3><a href="app.html?id=${eid}" style="color:inherit;text-decoration:none">${Lavka.esc(Lavka.L(a, "name"))}</a></h3>
           <p class="tag">${Lavka.esc(Lavka.L(a, "tagline"))}</p></div></div>
       <div class="meta">${Lavka.ratingHtml(ratings[a.id])}
-        ${a.version_name ? `<span>${Lavka.t("version", { v: a.version_name })}</span><span>${Lavka.fmtSize(a.size)}</span>` : `<span class="badge">${Lavka.t("soon")}</span>`}</div>
-      <div class="row">${Lavka.appButtons(a)}<a class="btn small ghost" href="app.html?id=${a.id}">${Lavka.t("more")}</a></div>
-    </article>`).join("");
+        ${a.version_name ? `<span>${Lavka.t("version", { v: Lavka.esc(a.version_name) })}</span><span>${Lavka.fmtSize(a.size)}</span>` : `<span class="badge">${Lavka.t("soon")}</span>`}</div>
+      <div class="row">${Lavka.appButtons(a)}<a class="btn small ghost" href="app.html?id=${eid}">${Lavka.t("more")}</a></div>
+    </article>`;
+  }).join("");
   $("empty").hidden = list.length > 0;
 }
 
 function renderRoad() {
   const r = (Lavka.catalog && Lavka.catalog.roadmap) || [];
   $("roadList").innerHTML = r.filter(x => x.status !== "done").slice(0, 4).map(x =>
-    `<li><span class="st ${x.status}">${Lavka.t("st_" + x.status)}</span><span>${Lavka.esc(Lavka.L(x, "title"))}</span></li>`).join("");
+    `<li><span class="st ${Lavka.esc(x.status)}">${Lavka.t("st_" + x.status)}</span><span>${Lavka.esc(Lavka.L(x, "title"))}</span></li>`).join("");
 }
 
 function renderHow() {
@@ -194,7 +203,7 @@ Lavka.loadCatalog().then(async c => {
   if (!c) return;
   // старая ссылка из лавки: …/levsha71/#brick-tower → страница изделия
   const shared = c.apps.find(a => "#" + a.id === location.hash);
-  if (shared) { location.replace("app.html?id=" + shared.id); return; }
+  if (shared) { location.replace("app.html?id=" + encodeURIComponent(shared.id)); return; }
   renderAll();
   if (Lavka.platform() !== "ios") setTimeout(() => Lavka.hint($("getBtn"), "get", Lavka.t("hint_get")), 1200);
   setTimeout(() => Lavka.hint($("q"), "search", Lavka.t("hint_search")), 6000);

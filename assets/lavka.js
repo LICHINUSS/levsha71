@@ -379,7 +379,9 @@ const App = {
       try {
         const rows = await this.rpc("avatars_pixels", { p_players: ids });
         for (const r of rows || []) {
-          const k = r.player_id + "_" + r.ver, uri = "data:image/png;base64," + r.pixel;
+          const uri = Lavka.safeDataImg("image/png", r.pixel);
+          if (!uri) continue;
+          const k = r.player_id + "_" + r.ver;
           this.pixels.set(k, uri); Lavka.store("px_" + k, uri);
           for (const el of document.querySelectorAll(`[data-av="${k}"] img`)) el.src = uri;
         }
@@ -1093,18 +1095,19 @@ const App = {
   },
   async player(id) {
     const viewer = this.me ? this.me.id : null;
-    const [p, rel, photo, wall] = await Promise.all([this.rpc("player_profile", { p_player: id, p_viewer: viewer }),
+    const [p, rel, photo, wall] = await Promise.all([this.rpc("player_profile", { p_player: id, p_viewer: viewer, p_code: this.me ? this.me.code : null }),
       this.me && this.me.id !== id ? this.rpc("player_relation", this.auth({ p_other: id })).catch(() => null) : null,
       this.rpc("avatar_get", { p_player: id, p_id: viewer, p_code: this.me ? this.me.code : null }).catch(() => null),
-      this.rpc("wall_list", { p_owner: id, p_viewer: viewer, p_limit: 30 }).catch(() => null)]);
+      this.rpc("wall_list", { p_owner: id, p_viewer: viewer, p_limit: 30, p_code: this.me ? this.me.code : null }).catch(() => null)]);
     if (!p) { this.page(this.head("—", "#friends") + `<p class="empty">—</p>`); return; }
     const cat = this.cat || await Lavka.loadCatalog(); this.cat = cat;
     const mine = this.me && this.me.id === id;
     const isMaster = this.info && this.info.is_master;
     const can = p.can || { stats: true, battles: true, wall: true };
-    const hasRealPhoto = !!(photo && photo.orig);
+    const origUri = photo && photo.orig ? Lavka.safeDataImg("image/jpeg", photo.orig) : "";
+    const hasRealPhoto = !!origUri;
     const big = hasRealPhoto
-      ? `<button type="button" class="photo-btn" id="pZoom"><img class="photo" src="data:image/jpeg;base64,${photo.orig}" alt=""></button>`
+      ? `<button type="button" class="photo-btn" id="pZoom"><img class="photo" src="${origUri}" alt=""></button>`
       : this.av(p, 96, "big");
 
     const SOCIAL_ACH = ["reviewer", "critic", "writer", "talker", "popular", "liked50", "veteran", "friendly", "master"];
@@ -1251,7 +1254,7 @@ const App = {
     this.heroFill();
     this.bindWall(id, can.wall, mine);
 
-    if ($("pZoom") && hasRealPhoto) $("pZoom").onclick = () => Lavka.zoom(`data:image/jpeg;base64,${photo.orig}`);
+    if ($("pZoom") && hasRealPhoto) $("pZoom").onclick = () => Lavka.zoom(origUri);
     for (const b of document.querySelectorAll("[data-ptab]")) b.onclick = () => {
       this._ptab = b.dataset.ptab;
       this.player(id);
@@ -1284,7 +1287,7 @@ const App = {
     if ($("pCmp")) $("pCmp").onclick = (e) => this.act(e.target, async () => {
       const box = $("cmpBox");
       if (box.innerHTML) { box.innerHTML = ""; return; }
-      const me = await this.rpc("player_profile", { p_player: this.me.id, p_viewer: this.me.id });
+      const me = await this.rpc("player_profile", { p_player: this.me.id, p_viewer: this.me.id, p_code: this.me.code });
       box.innerHTML = this.cmpTable(me, p);
       box.scrollIntoView({ behavior: "smooth", block: "start" });
     });
@@ -1483,7 +1486,7 @@ const App = {
     const i = this.info || {};
     const frames = i.frames || [""];
     const pr = i.privacy || {};
-    const prof = await this.rpc("player_profile", { p_player: this.me.id, p_viewer: this.me.id }).catch(() => null);
+    const prof = await this.rpc("player_profile", { p_player: this.me.id, p_viewer: this.me.id, p_code: this.me.code }).catch(() => null);
     const myGames = (prof && prof.games) || [];
     const totalSec = myGames.reduce((s, g) => s + (g.seconds || 0), 0);
     const totalAch = ((prof && prof.achievements) || []).length + myGames.reduce((s, g) => s + (g.achievements || []).length, 0);
@@ -2045,8 +2048,11 @@ const Photo = {
       }
       const r = await App.rpc("avatar_put", App.auth({ p_pixel: pixel, p_orig: orig }));
       App.me.photo_ver = r.photo_ver; App.save();
-      App.pixels.set(App.me.id + "_" + r.photo_ver, "data:image/png;base64," + pixel);
-      Lavka.store("px_" + App.me.id + "_" + r.photo_ver, "data:image/png;base64," + pixel);
+      const pxUri = Lavka.safeDataImg("image/png", pixel);
+      if (pxUri) {
+        App.pixels.set(App.me.id + "_" + r.photo_ver, pxUri);
+        Lavka.store("px_" + App.me.id + "_" + r.photo_ver, pxUri);
+      }
       App.toast("✓"); location.hash = "#me";
     });
   },

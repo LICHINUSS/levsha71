@@ -31,6 +31,7 @@ Object.assign(W.ru, {
   pv_go: "Объединить", pv_done: "Готово: «{n}» теперь в этом профиле. Отменить можно 30 дней",
   runs_n: "забегов {n}", friends_n: "друзей {n}", guest_l: "гостевая игра",
   tk_login_q: "Войти профилем из QR? Профиль «{n}» на этом устройстве закроется (не удалится — вернуть можно по коду).",
+  tk_login_q0: "Войти профилем из QR-кода?",
   tk_merge_need: "Сначала войдите в профиль, в который объединять, — дальше покажем, что с чем сольётся.", tk_bad: "Ссылка неполная — покажите QR ещё раз.",
   ml_t: "Заявки «потерял профиль»", ml_none: "Заявок нет.", ml_it: "Это он", ml_no: "Не найден", ml_reply_ph: "Ответ игроку (до 300 знаков)",
   ml_cands: "Похожие профили", ml_none_c: "Похожих по нику нет.", ml_sure: "Перенести «{a}» в профиль «{b}»?", ml_merged: "Профили объединены", ml_rejected: "Заявка отклонена",
@@ -63,6 +64,7 @@ Object.assign(W.en, {
   pv_go: "Merge", pv_done: "Done: “{n}” is now in this profile. You can undo it for 30 days",
   runs_n: "{n} runs", friends_n: "{n} friends", guest_l: "guest play",
   tk_login_q: "Sign in with the QR profile? “{n}” will be signed out on this device (not deleted — the code brings it back).",
+  tk_login_q0: "Sign in with the profile from the QR code?",
   tk_merge_need: "First sign in to the profile to merge into — then we'll show what merges with what.", tk_bad: "The link is incomplete — show the QR again.",
   ml_t: "“Lost profile” requests", ml_none: "No requests.", ml_it: "That's it", ml_no: "Not found", ml_reply_ph: "Answer to the player (up to 300 characters)",
   ml_cands: "Similar profiles", ml_none_c: "No similar nicks.", ml_sure: "Move “{a}” into “{b}”?", ml_merged: "Profiles merged", ml_rejected: "Request declined",
@@ -278,7 +280,7 @@ const Acc = {
       App.page(App.head(w("acc_t"), "#me") + `<p class="empty">${w("tk_bad")}</p>`); return;
     }
     if (kind === "login") {
-      if (App.me && !confirm(w("tk_login_q", { n: App.me.nick }))) { location.hash = "#home"; return; }
+      if (!confirm(App.me ? w("tk_login_q", { n: App.me.nick }) : w("tk_login_q0"))) { location.hash = "#home"; return; }
       history.replaceState(null, "", "#home");   // одноразовая ссылка — не оставлять её в адресе
       try {
         const p = await App.rpc("ticket_login", { p_ticket: tk });

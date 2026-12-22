@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cdn.jsdelivr.net https://raw.githubusercontent.com; media-src 'self' blob: https://cdn.jsdelivr.net https://raw.githubusercontent.com; connect-src 'self' https://rzrdanmylecmkafgekye.supabase.co wss://rzrdanmylecmkafgekye.supabase.co https://cdn.jsdelivr.net https://raw.githubusercontent.com https://api.github.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Как установить — Лавка Левши</title>
 <meta name="description" content="Как поставить «Лавку Левши» на Android и как открыть её на iPhone — по шагам, с картинками.">
 <meta name="theme-color" content="#1A0D07">
@@ -57,8 +59,9 @@ function render() {
   document.getElementById("tA").setAttribute("aria-pressed", which === "android");
   document.getElementById("tI").setAttribute("aria-pressed", which === "iphone");
   const s = Lavka.catalog && Lavka.catalog.store;
-  document.getElementById("dl").innerHTML = which === "android" && s && s.apk
-    ? `<a class="btn" href="${s.apk}">${Lavka.shoe}${Lavka.t("get_android")}</a> <span class="muted">${Lavka.t("store_ver", { v: s.version_name, s: Lavka.fmtSize(s.size) })}</span>` : "";
+  const apkUrl = s && Lavka.safeUrl(s.apk);
+  document.getElementById("dl").innerHTML = which === "android" && apkUrl
+    ? `<a class="btn" href="${Lavka.esc(apkUrl)}">${Lavka.shoe}${Lavka.t("get_android")}</a> <span class="muted">${Lavka.t("store_ver", { v: Lavka.esc(s.version_name), s: Lavka.fmtSize(s.size) })}</span>` : "";
   const en = Lavka.lang === "en";
   document.getElementById("steps").innerHTML = INSTALL[which].map(st => `<div class="step">
     <img src="assets/how/${en ? st.img.replace(".svg", "_en.svg") : st.img}" alt="" loading="lazy">

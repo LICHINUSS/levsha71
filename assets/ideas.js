@@ -174,8 +174,9 @@ const Ideas = {
       const f = $("fShot").files[0]; if (!f) return;
       try {
         shot = await this.shrink(f);
-        $("fShotView").innerHTML = `<img class="shotprev" src="data:image/jpeg;base64,${shot}" alt=""> <button class="btn small ghost" id="fShotDel">${w("i_shot_del")}</button>`;
-        $("fShotDel").onclick = () => { shot = null; $("fShotView").innerHTML = ""; $("fShot").value = ""; };
+        const u = Lavka.safeDataImg("image/jpeg", shot);
+        $("fShotView").innerHTML = u ? `<img class="shotprev" src="${u}" alt=""> <button class="btn small ghost" id="fShotDel">${w("i_shot_del")}</button>` : "";
+        if ($("fShotDel")) $("fShotDel").onclick = () => { shot = null; $("fShotView").innerHTML = ""; $("fShot").value = ""; };
       } catch (e) { App.toast(e.message); }
     };
     $("fSend").onclick = (e) => App.act(e.target, async () => {
@@ -214,7 +215,7 @@ const Ideas = {
       for (const i of await App.rpc("master_ideas", App.auth({ p_filter: "all", p_limit: 100 })).catch(() => [])) this.cache.set(i.id, i);
     }
     try {
-      data = await App.rpc("idea_get", { p_idea: id, p_viewer: App.me ? App.me.id : null, p_install: App.me ? null : this.install() });
+      data = await App.rpc("idea_get", { p_idea: id, p_viewer: App.me ? App.me.id : null, p_install: App.me ? null : this.install(), p_code: App.me ? App.me.code : null });
     } catch (e) {
       if (!(this.isMaster() && this.cache.has(id))) throw e;    // мастер открывает скрытую/анонимную из ящика
     }
@@ -285,7 +286,8 @@ const Ideas = {
     $("mDupGo").onclick = (e) => App.act(e.target, () => set({ p_dup_of: +$("mDup").value || null }));
     if ($("mShot")) $("mShot").onclick = (e) => App.act(e.target, async () => {
       const b64 = await App.rpc("master_idea_shot", App.auth({ p_idea: i.id }));
-      $("mShotView").innerHTML = b64 ? `<img class="shotfull" src="data:image/jpeg;base64,${b64}" alt="">` : "—";
+      const u = b64 ? Lavka.safeDataImg("image/jpeg", b64) : "";
+      $("mShotView").innerHTML = u ? `<img class="shotfull" src="${u}" alt="">` : "—";
     });
   },
   mstate: { filter: "new", sort: "new", q: "" },

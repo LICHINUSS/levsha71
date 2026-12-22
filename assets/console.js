@@ -762,7 +762,7 @@ const ConsoleOS = {
           this.loadProfileData();
         };
       } else {
-        const p = await App.rpc("player_profile", { p_player: App.me.id, p_viewer: App.me.id });
+        const p = await App.rpc("player_profile", { p_player: App.me.id, p_viewer: App.me.id, p_code: App.me.code });
         if (t === 1) {
           const all = [...(p.achievements || []), ...(p.games || []).flatMap(g => g.achievements || [])];
           box.innerHTML = all.length ? `<div class="con-tabs">${all.map(k => `<span class="con-chip">🏅 ${esc(App.achName(k))}</span>`).join("")}</div>`

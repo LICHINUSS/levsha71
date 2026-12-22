@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cdn.jsdelivr.net https://raw.githubusercontent.com; media-src 'self' blob: https://cdn.jsdelivr.net https://raw.githubusercontent.com; connect-src 'self' https://rzrdanmylecmkafgekye.supabase.co wss://rzrdanmylecmkafgekye.supabase.co https://cdn.jsdelivr.net https://raw.githubusercontent.com https://api.github.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Планы мастерской — Лавка Левши</title>
 <meta name="description" content="Открытые планы мастерской «Левша 71»: что готово, что делается сейчас и что будет дальше.">
 <meta name="theme-color" content="#1A0D07">
@@ -48,7 +50,7 @@
 const order = { now: 0, soon: 1, idea: 2, done: 3 };
 function render() {
   const r = ((Lavka.catalog && Lavka.catalog.roadmap) || []).slice().sort((a, b) => order[a.status] - order[b.status]);
-  document.getElementById("road").innerHTML = r.map(x => `<li><span class="st ${x.status}">${Lavka.t("st_" + x.status)}</span>
+  document.getElementById("road").innerHTML = r.map(x => `<li><span class="st ${Lavka.esc(x.status)}">${Lavka.t("st_" + x.status)}</span>
     <div><b>${Lavka.esc(Lavka.L(x, "title"))}</b>${x.note ? `<div class="muted">${Lavka.esc(Lavka.L(x, "note"))}</div>` : ""}</div></li>`).join("");
 }
 Lavka.init();
@@ -59,7 +61,7 @@ Lavka.rpc("ideas_done", { p_limit: 20 }).then(d => {
   if (!d || !d.length) return;
   document.getElementById("doneSec").hidden = false;
   const draw = () => { document.getElementById("done").innerHTML = d.map(x => `<li><span class="st done">${Lavka.t("st_done")}</span>
-    <div><a href="me.html#idea/${x.id}"><b>${Lavka.esc(x.title)}</b></a>${x.nick ? `<div class="muted">${Lavka.esc(Lavka.t("idea_by", { n: x.nick }))}</div>` : ""}</div></li>`).join(""); };
+    <div><a href="me.html#idea/${Number(x.id) || 0}"><b>${Lavka.esc(x.title)}</b></a>${x.nick ? `<div class="muted">${Lavka.esc(Lavka.t("idea_by", { n: x.nick }))}</div>` : ""}</div></li>`).join(""); };
   draw(); document.addEventListener("lavka:lang", draw);
 }).catch(() => {});
 </script>

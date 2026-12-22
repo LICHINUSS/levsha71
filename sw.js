@@ -2,7 +2,7 @@
 // Игры (play/<игра>/): тяжёлые файлы (движок .wasm, данные .pck, .js) — в отдельном кэше «game-<игра>-<версия>»
 // по версии из каталога: второй запуск на iPhone не качает 10+ МБ заново, а новая версия берёт новые файлы целиком
 // (старые и новые части не смешиваются). Страница игры — всегда из сети и заодно освежает каталог.
-const CACHE = "lavka-v19";
+const CACHE = "lavka-v20";
 const GAME_FILE = /\/play\/([a-z0-9-]+)\/(index\.(wasm|pck|js)|index\.audio\.(position\.)?worklet\.js|[a-z_]+\.pck|music\/[a-z_]+\.ogg)$/;
 let catalogFresh = false;
 let catalogPending = null;
@@ -94,7 +94,12 @@ self.addEventListener("push", e => {
 });
 self.addEventListener("notificationclick", e => {
   e.notification.close();
-  const url = e.notification.data && e.notification.data.url || "me.html#notes";
+  let url = new URL("me.html#notes", self.location.href).href;
+  try {
+    const raw = (e.notification.data && e.notification.data.url) || "me.html#notes";
+    const resolved = new URL(raw, self.location.href);
+    if (resolved.origin === self.location.origin) url = resolved.href;
+  } catch (err) { url = new URL("me.html#notes", self.location.href).href; }
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(list => {
     for (const c of list) if (c.url.includes("me.html") && "focus" in c) { c.navigate(url).catch(() => {}); return c.focus(); }
     return self.clients.openWindow(url);
