@@ -3315,7 +3315,9 @@
       "screenshots": [
         "apps/teeny-titans/shot1.jpg",
         "apps/teeny-titans/shot2.jpg",
-        "apps/teeny-titans/shot3.jpg"
+        "apps/teeny-titans/shot3.jpg",
+        "apps/teeny-titans/shot4.jpg",
+        "apps/teeny-titans/shot5.jpg"
       ],
       "changelog": "Добавлено: Первый релиз офлайн-порта Teeny Titans 1.2.7 (arm64-v8a) для современных Android — вшитый OBB, технические исправления вылетов и экрана, локальные достижения и скорость боя 1x/2x/3x, полностью без читов.",
       "status": "ready",
@@ -3346,7 +3348,8 @@
             ]
           }
         }
-      ]
+      ],
+      "poster": "apps/teeny-titans/poster.jpg"
     },
     {
       "id": "teeny-titans-2",
@@ -3370,7 +3373,11 @@
       "screenshots": [
         "apps/teeny-titans-2/shot1.jpg",
         "apps/teeny-titans-2/shot2.jpg",
-        "apps/teeny-titans-2/shot3.jpg"
+        "apps/teeny-titans-2/shot3.jpg",
+        "apps/teeny-titans-2/shot4.jpg",
+        "apps/teeny-titans-2/shot5.jpg",
+        "apps/teeny-titans-2/shot6.jpg",
+        "apps/teeny-titans-2/shot7.jpg"
       ],
       "changelog": "Добавлено: Первый релиз офлайн-порта Teeny Titans 2 (1.1.10, arm64-v8a) для современных Android — вшитый OBB, 120 FPS, офлайн-фикс лавки Загадочника, разблокировка кросс-промо фигурок и скорость боя 1x/2x/3x, полностью без читов.",
       "status": "ready",
@@ -3401,7 +3408,8 @@
             ]
           }
         }
-      ]
+      ],
+      "poster": "apps/teeny-titans-2/poster.jpg"
     }
   ],
   "featured": "brick-tower",
@@ -3774,7 +3782,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1798044902,
+  "seq": 1798045881,
   "help": [
     {
       "title": "Установка на Android",
