@@ -4,14 +4,33 @@
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
-    "version_code": 40,
-    "version_name": "5.6.0",
-    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.6.0/levsha-5.6.0.apk",
-    "sha256": "a8007c41f68bc6090febea175872f565c72b9d5e55b584e79adb735a158b2512",
-    "size": 3545117,
-    "changelog": "Исправлено: Усилена защита профиля, входа по QR, скачивания обновлений и проверки подписей приложений. Изменено: Код восстановления теперь шифруется в Android Keystore; защищены все сетевые запросы и глубокие ссылки.",
-    "updated": "2026-12-22",
+    "version_code": 41,
+    "version_name": "5.6.1",
+    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.6.1/levsha-5.6.1.apk",
+    "sha256": "3384272a4d0b82009afff05b93f2a1d1a474d6eae391dc7e86fd4837c4540a63",
+    "size": 3643760,
+    "changelog": "Исправлено: Исправлено ложное срабатывание Google Play Защиты: убраны тихая установка без подтверждения и лишний доступ к списку всех приложений, все функции и защита безопасности сохранены.",
+    "updated": "2026-12-23",
     "history": [
+      {
+        "version_name": "5.6.1",
+        "version_code": 41,
+        "date": "2026-12-23",
+        "changelog": "Исправлено: Исправлено ложное срабатывание Google Play Защиты: убраны тихая установка без подтверждения и лишний доступ к списку всех приложений, все функции и защита безопасности сохранены.",
+        "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.6.1/levsha-5.6.1.apk",
+        "sha256": "3384272a4d0b82009afff05b93f2a1d1a474d6eae391dc7e86fd4837c4540a63",
+        "size": 3643760,
+        "changes": {
+          "fixed": [
+            "Исправлено ложное срабатывание Google Play Защиты: убраны тихая установка без подтверждения и лишний доступ к списку всех приложений, все функции и защита безопасности сохранены"
+          ]
+        },
+        "changes_en": {
+          "fixed": [
+            "Fixed Google Play Protect false positive: removed silent install without confirmation and broad QUERY_ALL_PACKAGES permission while keeping all features and security hardening"
+          ]
+        }
+      },
       {
         "version_name": "5.6.0",
         "version_code": 40,
@@ -3588,7 +3607,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1797987870,
+  "seq": 1798011806,
   "help": [
     {
       "title": "Установка на Android",
