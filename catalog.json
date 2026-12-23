@@ -4,14 +4,35 @@
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
-    "version_code": 43,
-    "version_name": "5.6.3",
-    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.6.3/levsha-5.6.3.apk",
-    "sha256": "dedaed9c5d08d32564da96e24f304ce1b5a433265d9c51d7dd67d15487d15436",
+    "version_code": 44,
+    "version_name": "5.7.0",
+    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.7.0/levsha-5.7.0.apk",
+    "sha256": "09c6e19d68d4ddaf58c0385b962c448be75fda086f1d85fc0f1551e9527bbff7",
     "size": 3643792,
-    "changelog": "Изменено: Увеличен лимит загрузки APK-файлов в лавке с 250 МБ до 1 ГБ, чтобы без ошибок скачивать и устанавливать крупные порты вроде Teeny Titans 2.",
+    "changelog": "Добавлено: Учёт уникальных скачиваний по пользователям — теперь на странице каждой игры и в консольном режиме (на Android и на сайте) видно не только общее число скачиваний, но и сколько уникальных человек скачали игру (повторные установки и обновления одного пользователя не накручивают счётчик).",
     "updated": "2026-12-23",
     "history": [
+      {
+        "version_name": "5.7.0",
+        "version_code": 44,
+        "date": "2026-12-23",
+        "changelog": "Добавлено: Учёт уникальных скачиваний по пользователям — теперь на странице каждой игры и в консольном режиме (на Android и на сайте) видно не только общее число скачиваний, но и сколько уникальных человек скачали игру (повторные установки и обновления одного пользователя не накручивают счётчик).",
+        "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.7.0/levsha-5.7.0.apk",
+        "sha256": "09c6e19d68d4ddaf58c0385b962c448be75fda086f1d85fc0f1551e9527bbff7",
+        "size": 3643792,
+        "changes": {
+          "added": [
+            "Учёт уникальных скачиваний по пользователям (профиль или анонимный идентификатор установки с автоматическим слиянием гостя в профиль без удвоения)",
+            "На странице каждой игры, в консольном режиме и на сайте теперь отображаются оба числа: уникальные пользователи и общее количество скачиваний («уник. / всего»)"
+          ]
+        },
+        "changes_en": {
+          "added": [
+            "Per-user unique download tracking (deduplicated by profile or anonymous install ID, with automatic guest-to-profile merge so reinstalls and updates never double-count)",
+            "Game pages, Console Mode, and the website now show both unique users and total downloads (“unique / total”)"
+          ]
+        }
+      },
       {
         "version_name": "5.6.3",
         "version_code": 43,
@@ -3787,7 +3808,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1798046475,
+  "seq": 1798047610,
   "help": [
     {
       "title": "Установка на Android",

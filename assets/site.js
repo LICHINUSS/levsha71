@@ -41,9 +41,11 @@ const T = {
     join_open: "Открыть в лавке", join_how: "Если лавка не открылась: откройте её → «Мои» → «Друзья и группы» → «Войти по коду» и введите код.",
     join_noapp: "Лавки ещё нет? Сначала поставьте её:", copy: "Скопировать код", copied: "Скопировано!",
     open_shop: "Открыть лавку", web_shop: "Лавка в браузере", nav_people: "Люди", nav_help: "Помощь", nav_me: "Моя лавка", nav_ideas: "Идеи", ideas_done_t: "Сделано по вашим идеям", idea_by: "по идее {n}", ideas_all: "Все идеи →",
-    live_dl: "Сейчас в лавке: {n} · профилей: {p} · скачиваний: {d}", join_web: "Вступить в браузере",
+    live_dl: "Сейчас в лавке: {n} · профилей: {p} · скачиваний: {d}",
+    live_dl_uniq: "Сейчас в лавке: {n} · профилей: {p} · скачиваний: {u} уник. ({d} всего)", join_web: "Вступить в браузере",
     join_web_s: "Нет Android? Вступите в группу прямо в лавке в браузере — на iPhone и компьютере.",
-    dev_notes: "Заметки разработчика", downloads_lbl: "загрузок", sort_new: "Новые", sort_rating: "Оценка", sort_name: "А–Я",
+    dev_notes: "Заметки разработчика", downloads_lbl: "загрузок", downloads_uniq_lbl: "уник. / всего", downloads_only_uniq: "уник.",
+    downloads_tip: "Уникальных пользователей: {u} · Всего скачиваний: {t}", sort_new: "Новые", sort_rating: "Оценка", sort_name: "А–Я",
     console_mode: "Консоль", cat_game: "ИГРА", cat_port: "ПОРТ", cat_tool: "ПРИЛОЖ.", share: "Поделиться",
   },
   en: {
@@ -79,9 +81,11 @@ const T = {
     join_open: "Open in the shop", join_how: "If the shop didn't open: open it → Library → Friends & groups → Join by code and enter the code.",
     join_noapp: "No shop yet? Install it first:", copy: "Copy the code", copied: "Copied!",
     open_shop: "Open the shop", web_shop: "Shop in the browser", nav_people: "People", nav_help: "Help", nav_me: "My shop", nav_ideas: "Ideas", ideas_done_t: "Done thanks to your ideas", idea_by: "idea by {n}", ideas_all: "All ideas →",
-    live_dl: "In the shop now: {n} · profiles: {p} · downloads: {d}", join_web: "Join in the browser",
+    live_dl: "In the shop now: {n} · profiles: {p} · downloads: {d}",
+    live_dl_uniq: "In the shop now: {n} · profiles: {p} · downloads: {u} uniq. ({d} total)", join_web: "Join in the browser",
     join_web_s: "No Android? Join the group right in the browser shop — on iPhone or a computer.",
-    dev_notes: "Developer notes", downloads_lbl: "downloads", sort_new: "New", sort_rating: "Rating", sort_name: "A–Z",
+    dev_notes: "Developer notes", downloads_lbl: "downloads", downloads_uniq_lbl: "unique / total", downloads_only_uniq: "unique",
+    downloads_tip: "Unique users: {u} · Total downloads: {t}", sort_new: "New", sort_rating: "Rating", sort_name: "A–Z",
     console_mode: "Console", cat_game: "GAME", cat_port: "PORT", cat_tool: "APP", share: "Share",
   },
 };
@@ -177,7 +181,7 @@ const Lavka = {
   _isRetryable(fn) {
     const pfx = ["player_", "friends_", "groups_", "feed", "reviews_", "review_", "ideas_",
       "leaderboard", "notifications", "people", "store_prefs_", "presence_",
-      "save_get", "week_summary", "avatars_", "switches", "arena_", "online_", "stats_public", "master_death_stats"];
+      "save_get", "week_summary", "avatars_", "switches", "arena_", "online_", "stats_public", "master_death_stats", "download_stats"];
     const wr = ["_create", "_delete", "_post", "_send", "_submit", "_add", "_vote", "_report", "_merge", "_reply", "_like", "_comment"];
     return pfx.some(p => fn.startsWith(p)) && !wr.some(s => fn.endsWith(s));
   },
@@ -234,6 +238,41 @@ const Lavka = {
     const res = await this._fetchReleases();
     return (res && res.apps) || {};
   },
+  installId() {
+    let id = this.store("install_id");
+    if (!id) {
+      id = (typeof crypto !== "undefined" && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ (Math.random() * 16) >> (c / 4)).toString(16));
+      this.store("install_id", id);
+    }
+    return id;
+  },
+  /** Уникальные пользователи по каждому приложению (с сервера мастерской; храним 5 минут). */
+  async uniqueDownloads(force = false) {
+    const c = JSON.parse(this.store("dl_uniq_cache_v1") || "null");
+    if (!force && c && Date.now() - c.at < 300e3) return c;
+    try {
+      const res = await this.rpc("download_stats");
+      const out = { total_unique: res && res.total_unique != null ? res.total_unique : 0, apps: (res && res.apps) || {}, at: Date.now() };
+      this.store("dl_uniq_cache_v1", JSON.stringify(out));
+      return out;
+    } catch (e) { return c || null; }
+  },
+  /** Зафиксировать скачивание (один профиль/браузер = 1 уникальное скачивание; keepalive для перехода на APK). */
+  recordDownload(appId) {
+    const clean = String(appId || "").trim().toLowerCase();
+    if (!/^[a-z0-9][a-z0-9_-]{0,48}$/.test(clean)) return;
+    let me = null;
+    try { me = JSON.parse(localStorage.getItem("lavka_profile") || "null"); } catch (e) {}
+    const plat = this.platform() === "ios" ? "iphone" : this.platform() === "android" ? "android" : "web";
+    const body = { p_app_id: clean, p_install: this.installId(), p_id: me && me.id ? me.id : null, p_code: me && me.code ? me.code : null, p_platform: plat };
+    try { localStorage.removeItem("dl_uniq_cache_v1"); } catch (e) {}
+    fetch(API + "download_record", {
+      method: "POST", keepalive: true, body: JSON.stringify(body),
+      headers: { apikey: API_KEY, "Content-Type": "application/json" },
+    }).catch(() => {});
+  },
   async ratings() {
     try { const list = await this.rpc("review_summaries"); return Object.fromEntries(list.map(x => [x.app_id, x])); }
     catch (e) { return {}; }
@@ -246,7 +285,7 @@ const Lavka = {
     const webUrl = this.safeUrl(a.web), apkUrl = this.safeUrl(a.apk);
     if (webUrl) out.push(`<a class="btn${sz}${p === "android" && apkUrl ? " ghost" : ""}" href="${this.esc(webUrl)}">${this.t("play")}</a>`);
     if (p === "android") {
-      out.unshift(apkUrl ? `<a class="btn${sz}" href="${this.esc(apkUrl)}">${this.shoe}${this.t("download")}</a>`
+      out.unshift(apkUrl ? `<a class="btn${sz}" data-dl-app="${this.esc(a.id)}" href="${this.esc(apkUrl)}">${this.shoe}${this.t("download")}</a>`
                         : `<span class="btn${sz} off">${this.t("soon")}</span>`);
     } else if (!webUrl) out.push(`<span class="badge">${this.t("android_only")}</span>`);
     return out.join("");
@@ -385,6 +424,10 @@ const Lavka = {
           t.src = t.dataset.full;
         }
       }, true);
+      document.addEventListener("click", e => {
+        const a = e.target && e.target.closest ? e.target.closest("[data-dl-app]") : null;
+        if (a && a.dataset.dlApp) this.recordDownload(a.dataset.dlApp);
+      });
     }
     const saved = this.store("lang");
     this.lang = saved || ((navigator.language || "ru").toLowerCase().startsWith("ru") ? "ru" : "en");

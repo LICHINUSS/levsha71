@@ -65,7 +65,7 @@ const W = {
       box_ko10: "Нокаутёр", box_ko50: "Железный кулак", box_lko1: "Молниеносный удар",
       box_lko10: "Король ринга", box_endurance5: "Стойкий боец", box_endurance10: "Железная выдержка",
       box_arcade25: "Аркадный мастер", box_top10: "В десятке", box_champion: "Чемпион Лавки" },
-    st_online: "сейчас в лавке", st_reg: "профилей", st_dl: "скачиваний", st_groups: "групп", since: "в мастерской с {d}",
+    st_online: "сейчас в лавке", st_reg: "профилей", st_dl: "скачиваний", st_dl_uniq: "уник. / всего", st_groups: "групп", since: "в мастерской с {d}",
     pf_android: "Android", pf_iphone: "iPhone", pf_web: "браузер",
     notes: "Уведомления", notes_empty: "Новых уведомлений нет.", n_reply: "Мастер ответил на ваш отзыв о «{a}»",
     n_req: "{n} зовёт вас в друзья", n_acc: "{n} теперь ваш друг", n_beat: "{n} побил(а) ваш рекорд!", n_rec: "Новый рекорд у {n}",
@@ -190,7 +190,7 @@ const W = {
       box_ko10: "Knockout artist", box_ko50: "Iron fist", box_lko1: "Lightning strike",
       box_lko10: "King of the ring", box_endurance5: "Iron chin", box_endurance10: "Unbreakable",
       box_arcade25: "Arcade master", box_top10: "Top 10 contender", box_champion: "Lavka champion" },
-    st_online: "in the shop now", st_reg: "profiles", st_dl: "downloads", st_groups: "groups", since: "in the workshop since {d}",
+    st_online: "in the shop now", st_reg: "profiles", st_dl: "downloads", st_dl_uniq: "unique / total", st_groups: "groups", since: "in the workshop since {d}",
     pf_android: "Android", pf_iphone: "iPhone", pf_web: "browser",
     notes: "Notifications", notes_empty: "No new notifications.", n_reply: "The master replied to your review of “{a}”",
     n_req: "{n} sent you a friend request", n_acc: "{n} is now your friend", n_beat: "{n} beat your record!", n_rec: "New record by {n}",
@@ -1055,9 +1055,15 @@ const App = {
     } catch (e) { box.innerHTML = `<p class="empty">${esc(e.message)}</p>`; }
   },
   async people() {
-    const [st, dl] = await Promise.all([this.rpc("stats_public").catch(() => null), Site.downloads()]);
+    const [st, dl, udl] = await Promise.all([
+      this.rpc("stats_public").catch(() => null),
+      Site.downloads(),
+      Lavka.uniqueDownloads ? Lavka.uniqueDownloads().catch(() => null) : Promise.resolve(null),
+    ]);
+    const uTotal = udl && udl.total_unique != null ? udl.total_unique : null;
+    const dlCell = uTotal != null && dl != null ? [`${uTotal} / ${Math.max(dl, uTotal)}`, w("st_dl_uniq")] : [dl, w("st_dl")];
     let html = this.head(w("people"), "#me") + this.subTabs("people");
-    if (st) html += `<div class="stats mini">${[[st.online, w("st_online")], [st.registered, w("st_reg")], [dl, w("st_dl")], [st.groups, w("st_groups")]]
+    if (st) html += `<div class="stats mini">${[[st.online, w("st_online")], [st.registered, w("st_reg")], dlCell, [st.groups, w("st_groups")]]
       .filter(x => x[0] != null).map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>`;
     const hidden = this.me && this.info && this.info.privacy && !this.info.privacy.people;
     html += `<p class="muted pad">${w("people_s")}${hidden ? ` <button class="btn small ghost" id="pMe">${w("people_me")}</button>` : ""}</p>

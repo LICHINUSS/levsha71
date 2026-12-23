@@ -125,7 +125,7 @@ function renderCta() {
   const web = c && c.apps.find(a => a.web);
   const apkUrl = s && Lavka.safeUrl(s.apk);
   const webUrl = web && Lavka.safeUrl(web.web);
-  const apkBtn = apkUrl ? `<a class="btn" id="getBtn" href="${Lavka.esc(apkUrl)}">${Lavka.shoe}${Lavka.t("get_android")}</a>` : "";
+  const apkBtn = apkUrl ? `<a class="btn" id="getBtn" data-dl-app="levsha" href="${Lavka.esc(apkUrl)}">${Lavka.shoe}${Lavka.t("get_android")}</a>` : "";
   if (p === "ios") {
     cta.innerHTML = `<a class="btn" id="getBtn" href="me.html">${Lavka.t("open_shop")}</a>` +
       `<a class="btn ghost" href="install.html#iphone">${Lavka.t("get_ios")}</a>` +
@@ -208,10 +208,12 @@ Lavka.loadCatalog().then(async c => {
   if (Lavka.platform() !== "ios") setTimeout(() => Lavka.hint($("getBtn"), "get", Lavka.t("hint_get")), 1200);
   setTimeout(() => Lavka.hint($("q"), "search", Lavka.t("hint_search")), 6000);
   ratings = await Lavka.ratings(); renderGrid();
-  Promise.all([Lavka.rpc("stats_public").catch(() => null), Lavka.downloads()]).then(([st, dl]) => {
+  Promise.all([Lavka.rpc("stats_public").catch(() => null), Lavka.downloads(), Lavka.uniqueDownloads()]).then(([st, dl, udl]) => {
     if (!st || !st.registered) return;
     $("live").hidden = false;
-    $("live").querySelector("span").textContent = dl ? Lavka.t("live_dl", { n: st.online, p: st.registered, d: dl })
+    const u = udl && udl.total_unique != null ? udl.total_unique : null;
+    $("live").querySelector("span").textContent = (u != null && dl) ? Lavka.t("live_dl_uniq", { n: st.online, p: st.registered, u, d: Math.max(dl, u) })
+      : dl ? Lavka.t("live_dl", { n: st.online, p: st.registered, d: dl })
       : Lavka.t("live", { n: st.online, p: st.registered });
     $("live").onclick = () => { location.href = "people.html"; };
   });

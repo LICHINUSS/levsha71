@@ -146,7 +146,7 @@ const AppPage = {
         <p class="muted small">${plat === "android" ? this.x("arch_android") : this.x("arch_other")}</p>${hist.slice(1).map(h => `
         <details class="ver"><summary>v${Lavka.esc(h.version_name)} <span class="muted" style="font-weight:600">${Lavka.fmtDate(h.date)}</span></summary>
           ${this.changes(h)}${h.approx ? `<p class="approx">${Lavka.t("approx")}</p>` : ""}
-          ${plat === "android" && Lavka.safeUrl(h.apk) ? `<p><a class="btn small ghost" href="${Lavka.esc(Lavka.safeUrl(h.apk))}">${this.x("dl_ver", { v: Lavka.esc(h.version_name) })}</a></p>` : ""}</details>`).join("")}</section>` : ""}`;
+          ${plat === "android" && Lavka.safeUrl(h.apk) ? `<p><a class="btn small ghost" data-dl-app="${Lavka.esc(a.id)}" href="${Lavka.esc(Lavka.safeUrl(h.apk))}">${this.x("dl_ver", { v: Lavka.esc(h.version_name) })}</a></p>` : ""}</details>`).join("")}</section>` : ""}`;
 
     const shareBtn = page.querySelector("#apShare");
     if (shareBtn) shareBtn.onclick = () => {
@@ -193,10 +193,27 @@ const AppPage = {
         if (f) f.innerHTML = `<b>${Lavka.ratingHtml(rt[a.id])}</b><span>${Lavka.t("reviews", { n: rt[a.id].count })}</span>`;
       }
     });
-    Lavka.appDownloads().then(dls => {
-      const n = dls[this._dlStem(a)] || dls[a.id];
-      const f = page.querySelector("#factDl b");
-      if (f && n != null) f.textContent = String(n);
+    Promise.all([Lavka.appDownloads(), Lavka.uniqueDownloads()]).then(([dls, uniq]) => {
+      const stem = this._dlStem(a);
+      const rawT = dls[stem] != null ? dls[stem] : dls[a.id];
+      const uMap = uniq && uniq.apps ? uniq.apps : null;
+      const uEntry = uMap ? (uMap[a.id] || uMap[stem]) : null;
+      const u = uMap ? (uEntry ? uEntry.unique : 0) : null;
+      const t = rawT != null && u != null ? Math.max(rawT, u) : rawT;
+      const box = page.querySelector("#factDl");
+      const b = box && box.querySelector("b"), sp = box && box.querySelector("span");
+      if (!b || !sp) return;
+      if (u != null && t != null) {
+        b.textContent = `${u} / ${t}`;
+        sp.textContent = Lavka.t("downloads_uniq_lbl");
+        box.title = Lavka.t("downloads_tip", { u, t });
+      } else if (u != null) {
+        b.textContent = String(u);
+        sp.textContent = Lavka.t("downloads_only_uniq");
+      } else if (t != null) {
+        b.textContent = String(t);
+        sp.textContent = Lavka.t("downloads_lbl");
+      }
     });
   },
 

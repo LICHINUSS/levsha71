@@ -171,7 +171,7 @@ const ConsoleOS = {
     setTimeout(() => {
       gb.remove();
       if (a.web) location.href = a.web;
-      else if (Lavka.platform() === "android" && a.apk) location.href = a.apk;
+      else if (Lavka.platform() === "android" && a.apk) { if (Lavka.recordDownload) Lavka.recordDownload(a.id); location.href = a.apk; }
       else this.go("hub", a.id, 0);
     }, 680);
   },
