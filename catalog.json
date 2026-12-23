@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
@@ -2469,11 +2469,11 @@
       "description_en": "Classic Punch-Out! style arcade boxing. Step into the ring against 15 quirky challengers across Circuit, Arcade, Endurance, and Challenge modes. Features full Russian & English localization, cloud save sync, trophies, and shared leaderboards with friends in Levsha's Shop.",
       "dev_notes": "Порт игры Glu Mobile (2010) на Android 5.0–17 одним APK без кэша. Собственные 4 растровых шрифта с кириллицей, переключатель языка внутри игры, интеграция Lavka SSO, облачных сохранений, 4 таблиц рекордов, трофеев OpenFeint и отправки отзывов со скриншотом.",
       "dev_notes_en": "Self-contained Android 5.0–17 port of Glu Mobile's 2010 boxing game with no extra OBB cache. Includes 4 custom Cyrillic bitmap fonts, in-game language switcher, Lavka SSO, cloud save sync, 4 leaderboards, OpenFeint trophy mapping, and screenshot bug reporting.",
-      "version_code": 33,
-      "version_name": "2.13",
+      "version_code": 34,
+      "version_name": "2.14",
       "min_sdk": 21,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/super-ko-boxing-2-v2.13/super-ko-boxing-2-2.13.apk",
-      "sha256": "485f21cbdb8c6fed60a4726cb875484226a96d6b20578b779c9f10c3189c3a83",
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/super-ko-boxing-2-v2.14/super-ko-boxing-2-2.14.apk",
+      "sha256": "28ce55234af87f43319ba1369c96488cccc520c50505c587a0d61779e60605b9",
       "size": 119298498,
       "icon": "apps/super-ko-boxing-2/icon.png",
       "screenshots": [
@@ -2483,12 +2483,31 @@
         "apps/super-ko-boxing-2/shot4.jpg",
         "apps/super-ko-boxing-2/shot5.jpg"
       ],
-      "changelog": "Исправлено: Усилена защита входа через Лавку (единая подпись мастерской), отключены авто-бэкап и открытый HTTP-трафик, ограничены редиректы RPC, добавлена авторизация просмотра профиля и лимит размера файлов облачных сохранений.",
+      "changelog": "Изменено: Кнопка «Лавки Левши» в правом верхнем углу заменена на аккуратный компактный значок с золотой подковой и точкой статуса — единый стиль со всеми портами мастерской и больше свободного места на экране.",
       "status": "ready",
       "developer": "Мастерская Левши",
       "added": "2026-12-01",
-      "updated": "2026-12-22",
+      "updated": "2026-12-24",
       "history": [
+        {
+          "version_name": "2.14",
+          "version_code": 34,
+          "date": "2026-12-24",
+          "changelog": "Изменено: Кнопка «Лавки Левши» в правом верхнем углу заменена на аккуратный компактный значок с золотой подковой и точкой статуса — единый стиль со всеми портами мастерской и больше свободного места на экране.",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/super-ko-boxing-2-v2.14/super-ko-boxing-2-2.14.apk",
+          "sha256": "28ce55234af87f43319ba1369c96488cccc520c50505c587a0d61779e60605b9",
+          "size": 119298498,
+          "changes": {
+            "changed": [
+              "Кнопка «Лавки Левши» в верхней панели заменена на компактный круглый значок с золотой подковой и индикатором статуса вместо длинной плашки с ником"
+            ]
+          },
+          "changes_en": {
+            "changed": [
+              "Replaced the top-bar Lavka nickname pill with a compact circular golden horseshoe icon badge with a status dot matching all workshop ports"
+            ]
+          }
+        },
         {
           "version_name": "2.13",
           "version_code": 33,
@@ -2693,12 +2712,12 @@
       "description_en": "The beloved blacksmithing and strategy classic, now fully localized into Russian! Play as Jacksmith the donkey: smelt ores, pour swords, bows, axes, and shields, assemble parts with precision, and equip warriors before battle. Works completely offline, while automatically backing up saves and tracking playtime in your Lavka profile when online.",
       "dev_notes": "Порт Flash-игры Jacksmith (Flipline Studios, 2012) через встроенный Ruffle WebView для Android 8.0+ (minSdk 26, targetSdk 35). Полная русская локализация: вшиты векторные кириллические шрифты во все 20 шрифтовых тегов SWF (включая сказочный Kurale, комиксный BalsamiqSans и RussoOne), переведены все 378 статических надписей, 38 динамических полей и 549 строк кода (сюжет, обучение, книга помощи, 80 значков, 137 врагов, ~70 эпических чертежей, звания, пушечные ядра и поддержка кириллицы при вводе имени). Все старые сохранения полностью совместимы.",
       "dev_notes_en": "Android 8.0+ port (minSdk 26, targetSdk 35) of Flipline Studios' 2012 Flash game powered by self-hosted Ruffle in WebView. Full Russian localization with vector Cyrillic glyphs injected into all 20 SWF DefineFont3 tags (Kurale, BalsamiqSans-Bold, RussoOne, Arial family), 378 DefineText tags, 38 DefineEditText fields, and 549 DoABC strings (story, tutorials, Help book, 80 badges, 137 enemies, ~70 epic weapon designs, ranks, cannonballs, and Cyrillic player names). 100% compatible with existing saves.",
-      "version_code": 10,
-      "version_name": "1.2.1",
+      "version_code": 11,
+      "version_name": "1.2.2",
       "min_sdk": 26,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/jacksmith-v1.2.1/jacksmith-v1.2.1.apk",
-      "sha256": "dcfcd06f6009b7e2e0a74fd0259c2b158005a86d00e0ab51017db2f126e907cb",
-      "size": 18012940,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/jacksmith-v1.2.2/jacksmith-1.2.2.apk",
+      "sha256": "e9d7aaaac3182c07e01a6fc7c86b808c5d26f5a15b2fb75199ff292a7f02a21e",
+      "size": 18008645,
       "icon": "apps/jacksmith/icon.png",
       "screenshots": [
         "apps/jacksmith/shot1.jpg",
@@ -2708,12 +2727,31 @@
         "apps/jacksmith/shot5.jpg",
         "apps/jacksmith/shot6.jpg"
       ],
-      "changelog": "Усиление безопасности: строгий TLS/HTTPS, оптимистическая блокировка облачных сохранений (save_put) и защита клиентского API «Лавки Левши».",
+      "changelog": "Изменено: Кнопка «Лавки Левши» в правом верхнем углу заменена на компактный кузнечный значок с золотой подковой и точкой статуса — единый аккуратный стиль со всеми портами мастерской.",
       "status": "ready",
       "developer": "Мастерская Левши (оригинал: Flipline Studios)",
       "added": "2026-12-08",
-      "updated": "2026-12-23",
+      "updated": "2026-12-24",
       "history": [
+        {
+          "version_name": "1.2.2",
+          "version_code": 11,
+          "date": "2026-12-24",
+          "changelog": "Изменено: Кнопка «Лавки Левши» в правом верхнем углу заменена на компактный кузнечный значок с золотой подковой и точкой статуса — единый аккуратный стиль со всеми портами мастерской.",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/jacksmith-v1.2.2/jacksmith-1.2.2.apk",
+          "sha256": "e9d7aaaac3182c07e01a6fc7c86b808c5d26f5a15b2fb75199ff292a7f02a21e",
+          "size": 18008645,
+          "changes": {
+            "changed": [
+              "Кнопка «Лавки Левши» стала компактным квадратным значком с золотой подковой и индикатором статуса вместо текстовой плашки с ником"
+            ]
+          },
+          "changes_en": {
+            "changed": [
+              "Replaced the corner Lavka nickname pill with a compact forge-styled golden horseshoe icon badge with a status dot"
+            ]
+          }
+        },
         {
           "version_name": "1.2.1",
           "version_code": 10,
@@ -2975,11 +3013,11 @@
       "description_en": "The cult pixel action-fighter with gunfights, melee combos, bullet time, grenades, and destructible arenas — now on Android with full Russian localization! Play solo against bots (VS Mode, Stage Mode, Survival), 2 players on one screen, with Bluetooth gamepads, or online with a friend via a 4-digit room code. Works offline and syncs saves & playtime with your Lavka profile.",
       "dev_notes": "Порт оригинальной Flash-игры Superfighters v1.3 (MythoLogic Interactive) для Android 8.0+ (minSdk 26, targetSdk 35) на базе встроенного Ruffle 0.8.0 (wgpu-webgl). Полная русская локализация SWF, 3 раскладки с точечным редактором кнопок, широкий экран без растяжения (16:9 / Весь / 4:3) и Умный гибридный мультиплеер 3.0: родные 24 FPS, защита чёткости (maintain-resolution, VP9/H.264), быстрый декодер WebCodecs, режим «Авто», смена хоста и встроенный локальный сервер «Рядом» (Wi-Fi / точка доступа + офлайн QR-код).",
       "dev_notes_en": "Android 8.0+ port (minSdk 26, targetSdk 35) of the original Flash game Superfighters v1.3 (MythoLogic Interactive) powered by self-hosted Ruffle 0.8.0 (wgpu-webgl). Full Russian SWF localization, 3 touch layouts with per-button editor, un-stretched widescreen (16:9 / Full / 4:3), and Smart Hybrid Multiplayer 3.0: native 24 FPS synced capture, anti-blur WebRTC tuning (VP9/H.264), WebCodecs low-latency path, AUTO mode, Host Swap, and built-in Nearby Wi-Fi/Hotspot LAN server with offline QR.",
-      "version_code": 10,
-      "version_name": "1.4.1",
+      "version_code": 11,
+      "version_name": "1.4.2",
       "min_sdk": 26,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/superfighters-v1.4.1/superfighters-1.4.1.apk",
-      "sha256": "67ae50a0326fca6ab07959c8f81d8aa8a81f5bb03c197be38af15f89602ec89a",
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/superfighters-v1.4.2/superfighters-1.4.2.apk",
+      "sha256": "d6c5efd4a8da0ea6a26eef738b6bfae11e1263c284c3e0a622423c04999ba115",
       "size": 13826487,
       "icon": "apps/superfighters/icon.png",
       "screenshots": [
@@ -2989,12 +3027,31 @@
         "apps/superfighters/shot4.png",
         "apps/superfighters/shot5.png"
       ],
-      "changelog": "Исправлено: Усилена защита локальной Wi-Fi игры (токен сессии, защита от CSWSH, лимиты подключений и фреймов), проверка подписи Лавки при входе, защита от редиректов RPC и проверка источника микрофона в WebView.",
+      "changelog": "Изменено: Кнопка «Лавки Левши» в правом верхнем углу заменена на компактный значок с золотой подковой и точкой статуса в стиле игры — единый аккуратный стиль со всеми портами мастерской.",
       "status": "ready",
       "developer": "Мастерская Левши (оригинал: MythoLogic Interactive)",
       "added": "2026-12-12",
-      "updated": "2026-12-22",
+      "updated": "2026-12-24",
       "history": [
+        {
+          "version_name": "1.4.2",
+          "version_code": 11,
+          "date": "2026-12-24",
+          "changelog": "Изменено: Кнопка «Лавки Левши» в правом верхнем углу заменена на компактный значок с золотой подковой и точкой статуса в стиле игры — единый аккуратный стиль со всеми портами мастерской.",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/superfighters-v1.4.2/superfighters-1.4.2.apk",
+          "sha256": "d6c5efd4a8da0ea6a26eef738b6bfae11e1263c284c3e0a622423c04999ba115",
+          "size": 13826487,
+          "changes": {
+            "changed": [
+              "Кнопка «Лавки Левши» стала компактным значком с золотой подковой и индикатором статуса вместо текстовой плашки с ником"
+            ]
+          },
+          "changes_en": {
+            "changed": [
+              "Replaced the corner Lavka nickname pill with a compact arcade-styled golden horseshoe icon badge with a status dot"
+            ]
+          }
+        },
         {
           "version_name": "1.4.1",
           "version_code": 10,
@@ -3389,12 +3446,12 @@
       "description_en": "Collect over 70 DC hero and villain figures, level them up in real-time 3v3 battles, and explore Jump City! This workshop port runs fully offline on modern Android (arm64-v8a) with the OBB embedded inside the APK, crash and widescreen/cutout fixes, local offline achievements (EN/RU), and 1x/2x/3x battle speed toggle. All cheats and hacks are stripped for a clean playthrough.",
       "dev_notes": "Порт Teeny Titans 1.2.7 (arm64-v8a, minSdk 21, targetSdk 28) для современных версий Android (включая Android 14–16). Внутри: вшитый OBB, фикс 64K/TBI-аллокатора libunity.so и JNIBridgeFix, корректный полноэкранный режим с вырезом камеры и 60 Гц, исправление FOV/аспекта и формулы атаки, офлайн-система локальных достижений (31 иконка) и ускорение боёв 1x/2x/3x. Редактор сохранений, читы на монеты и отладочные кнопки полностью удалены.",
       "dev_notes_en": "Android port of Teeny Titans 1.2.7 (arm64-v8a, minSdk 21, targetSdk 28) adapted for modern Android (14–16). Includes embedded OBB, libunity.so 64K/TBI allocator fix & JNIBridgeFix, cutout/60Hz immersive support, FOV/aspect and attack-formula fixes, local offline achievements (31 icons), and 1x/2x/3x battle speed. Save editors, coin cheats, and debug unlock buttons are completely removed.",
-      "version_code": 1152,
-      "version_name": "1.2.8",
+      "version_code": 1153,
+      "version_name": "1.2.9",
       "min_sdk": 21,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/teeny-titans-v1.2.8/teeny-titans-1.2.8.apk",
-      "sha256": "b3638b90460e2e3f20701ad736a940071038fcb95edf1d92bfe67c437b2507ab",
-      "size": 252273824,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/teeny-titans-v1.2.9/teeny-titans-1.2.9.apk",
+      "sha256": "1df3e506e8cb868a1803cc2fe94bdaedf11da759b6e0ad0350cbb70becf45a8f",
+      "size": 252277920,
       "icon": "apps/teeny-titans/icon.png",
       "screenshots": [
         "apps/teeny-titans/shot1.jpg",
@@ -3403,12 +3460,39 @@
         "apps/teeny-titans/shot4.jpg",
         "apps/teeny-titans/shot5.jpg"
       ],
-      "changelog": "Добавлено: Фирменный комиксный оверлей «Лавки Левши» в стиле Teeny Titans (жёлто-голубая палитра Джамп-Сити, мультяшные комикс-шрифты, перетаскиваемая кнопка в углу и переключатель темы «Титаны / Обычный»): авто-вход через профиль Лавки, облачные сохранения TTG.sav, учёт времени игры, друзья, уведомления, быстрый вход в достижения и форма «Написать мастеру».",
+      "changelog": "Изменено: Кнопка «Лавки Левши» заменена на аккуратный компактный значок с золотой подковой и точкой статуса — больше не занимает место и не выходит за край экрана. Исправлено: Учтены вырезы экрана и безопасные границы при перетаскивании (с прилипанием к краю), выровнены заголовок, вкладки и кнопка «СИНХРОН.» в одну строку без переносов.",
       "status": "ready",
       "developer": "Мастерская Левши (оригинал: Grumpyface Studios / Cartoon Network)",
       "added": "2026-12-23",
-      "updated": "2026-12-23",
+      "updated": "2026-12-24",
       "history": [
+        {
+          "version_name": "1.2.9",
+          "version_code": 1153,
+          "date": "2026-12-24",
+          "changelog": "Изменено: Кнопка «Лавки Левши» заменена на аккуратный компактный значок с золотой подковой и точкой статуса — больше не занимает место и не выходит за край экрана. Исправлено: Учтены вырезы экрана и безопасные границы при перетаскивании (с прилипанием к краю), выровнены заголовок, вкладки и кнопка «СИНХРОН.» в одну строку без переносов.",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/teeny-titans-v1.2.9/teeny-titans-1.2.9.apk",
+          "sha256": "1df3e506e8cb868a1803cc2fe94bdaedf11da759b6e0ad0350cbb70becf45a8f",
+          "size": 252277920,
+          "changes": {
+            "changed": [
+              "Кнопка «Лавки Левши» стала компактным круглым значком с золотой подковой и точкой статуса вместо длинной надписи с ником"
+            ],
+            "fixed": [
+              "Кнопка больше не выходит за границы экрана (учтены вырезы и реальные размеры окна) и мягко прилипает к ближайшему краю после перетаскивания",
+              "В окне «Лавки» заголовок, вкладки и кнопки «СИНХРОН.» / «ОТКРЫТЬ ЛАВКУ» теперь помещаются в одну аккуратную строку без разрыва слов"
+            ]
+          },
+          "changes_en": {
+            "changed": [
+              "Replaced the wide Lavka nickname pill with a compact circular golden horseshoe emblem badge with a status dot"
+            ],
+            "fixed": [
+              "Strictly clamped button placement inside display cutout & window safe bounds with magnetic edge-snap after dragging",
+              "Fixed modal header, tabs, and Sync/Shop button labels so every control fits cleanly on a single line"
+            ]
+          }
+        },
         {
           "version_name": "1.2.8",
           "version_code": 1152,
@@ -3470,11 +3554,11 @@
       "description_en": "The sequel to Teeny Titans (Teen Titans GO Figure!): travel across Jump City, Metropolis, and Gotham, collect over 100 figures, customize repaints and abilities, and uncover the Hooded Hood mystery! This workshop port runs fully offline on modern Android (arm64-v8a) with embedded OBB, 120 FPS support, an offline fix for the Riddler Shop, unlocked cross-promo figures (Chibi & Hood), and 1x/2x/3x battle speed. All cheats and IAP hacks are stripped. Requires Levsha's Shop 5.6.3+ to download.",
       "dev_notes": "Порт Teeny Titans 2 v1.1.10 (arm64-v8a, minSdk 22, targetSdk 28) для современных версий Android (включая Android 14–16). Внутри: вшитый OBB, фикс 64K/TBI-аллокатора libunity.so и JNIBridgeFix, поддержка выреза камеры и 120 Гц, исправление шрифтов/шейдеров TextMeshPro, офлайн-фикс лавки Загадочника, разблокировка недоступных кросс-промо фигурок (Chibi + Hood) и ускорение боя 1x/2x/3x. Редактор сохранений, бесплатный взлом покупок, Rainbow Coins и все 9 отладочных чит-кнопок полностью удалены.",
       "dev_notes_en": "Android port of Teeny Titans 2 v1.1.10 (arm64-v8a, minSdk 22, targetSdk 28) for modern Android (14–16). Includes embedded OBB, libunity.so 64K/TBI allocator fix & JNIBridgeFix, cutout/120Hz support, TextMeshPro font/shader fixes, offline Riddler Shop fix, unlocked cross-promo figures (Chibi + Hood), and 1x/2x/3x battle speed. Save editors, IAP/FREE store bypasses, Rainbow Coin cheats, and all 9 debug cheat buttons are completely removed.",
-      "version_code": 199,
-      "version_name": "1.1.11",
+      "version_code": 200,
+      "version_name": "1.1.12",
       "min_sdk": 22,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/teeny-titans-2-v1.1.11/teeny-titans-2-1.1.11.apk",
-      "sha256": "3cbe74f02a4d78de4556b4c1d8d2789af8c12524698dce4c6dab178d8983978a",
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/teeny-titans-2-v1.1.12/teeny-titans-2-1.1.12.apk",
+      "sha256": "9e6b3152ced2fdb30acd24481bcd09d1590448889e042d472c79e7a2ba043916",
       "size": 461079525,
       "icon": "apps/teeny-titans-2/icon.png",
       "screenshots": [
@@ -3486,12 +3570,39 @@
         "apps/teeny-titans-2/shot6.jpg",
         "apps/teeny-titans-2/shot7.jpg"
       ],
-      "changelog": "Добавлено: Фирменный комиксный оверлей «Лавки Левши» в стиле Teeny Titans 2 (неоново-фиолетовая и лаймовая палитра GO! Figure!, мультяшные комикс-шрифты, перетаскиваемая кнопка в углу и переключатель темы «Титаны / Обычный»): авто-вход через профиль Лавки, облачные сохранения TT2.sav, учёт времени игры, друзья, уведомления и форма «Написать мастеру».",
+      "changelog": "Изменено: Кнопка «Лавки Левши» заменена на аккуратный компактный значок с золотой подковой и точкой статуса — больше не занимает место и не выходит за край экрана. Исправлено: Учтены вырезы экрана и безопасные границы при перетаскивании (с прилипанием к краю), выровнены заголовок, вкладки и кнопка «СИНХРОН.» в одну строку без переносов.",
       "status": "ready",
       "developer": "Мастерская Левши (оригинал: Grumpyface Studios / Cartoon Network)",
       "added": "2026-12-23",
-      "updated": "2026-12-23",
+      "updated": "2026-12-24",
       "history": [
+        {
+          "version_name": "1.1.12",
+          "version_code": 200,
+          "date": "2026-12-24",
+          "changelog": "Изменено: Кнопка «Лавки Левши» заменена на аккуратный компактный значок с золотой подковой и точкой статуса — больше не занимает место и не выходит за край экрана. Исправлено: Учтены вырезы экрана и безопасные границы при перетаскивании (с прилипанием к краю), выровнены заголовок, вкладки и кнопка «СИНХРОН.» в одну строку без переносов.",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/teeny-titans-2-v1.1.12/teeny-titans-2-1.1.12.apk",
+          "sha256": "9e6b3152ced2fdb30acd24481bcd09d1590448889e042d472c79e7a2ba043916",
+          "size": 461079525,
+          "changes": {
+            "changed": [
+              "Кнопка «Лавки Левши» стала компактным круглым значком с золотой подковой и точкой статуса вместо длинной надписи с ником"
+            ],
+            "fixed": [
+              "Кнопка больше не выходит за границы экрана (учтены вырезы и реальные размеры окна) и мягко прилипает к ближайшему краю после перетаскивания",
+              "В окне «Лавки» заголовок, вкладки и кнопки «СИНХРОН.» / «ОТКРЫТЬ ЛАВКУ» теперь помещаются в одну аккуратную строку без разрыва слов"
+            ]
+          },
+          "changes_en": {
+            "changed": [
+              "Replaced the wide Lavka nickname pill with a compact circular golden horseshoe emblem badge with a status dot"
+            ],
+            "fixed": [
+              "Strictly clamped button placement inside display cutout & window safe bounds with magnetic edge-snap after dragging",
+              "Fixed modal header, tabs, and Sync/Shop button labels so every control fits cleanly on a single line"
+            ]
+          }
+        },
         {
           "version_name": "1.1.11",
           "version_code": 199,
@@ -3912,7 +4023,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1798058756,
+  "seq": 1798061053,
   "help": [
     {
       "title": "Установка на Android",
