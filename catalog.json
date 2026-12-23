@@ -4,14 +4,33 @@
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
-    "version_code": 41,
-    "version_name": "5.6.1",
-    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.6.1/levsha-5.6.1.apk",
-    "sha256": "3384272a4d0b82009afff05b93f2a1d1a474d6eae391dc7e86fd4837c4540a63",
-    "size": 3643760,
-    "changelog": "Исправлено: Исправлено ложное срабатывание Google Play Защиты: убраны тихая установка без подтверждения и лишний доступ к списку всех приложений, все функции и защита безопасности сохранены.",
+    "version_code": 42,
+    "version_name": "5.6.2",
+    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.6.2/levsha-5.6.2.apk",
+    "sha256": "46504649bfbe9e0c147b2eb4e821c2e260b5a746683cc4a57e3edb66c03c94b0",
+    "size": 3643792,
+    "changelog": "Добавлено: Добавлена наглядная пошаговая инструкция с макетами экрана и кнопкой «Открыть Google Play», если Play Защита блокирует обновление самой лавки (если блокирует сейчас: Google Play → профиль → Play Защита → ⚙ → выключите сканирование на 1 мин, обновитесь и включите обратно; игры обновляются без этого).",
     "updated": "2026-12-23",
     "history": [
+      {
+        "version_name": "5.6.2",
+        "version_code": 42,
+        "date": "2026-12-23",
+        "changelog": "Добавлено: Добавлена наглядная пошаговая инструкция с макетами экрана и кнопкой «Открыть Google Play», если Play Защита блокирует обновление самой лавки (если блокирует сейчас: Google Play → профиль → Play Защита → ⚙ → выключите сканирование на 1 мин, обновитесь и включите обратно; игры обновляются без этого).",
+        "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.6.2/levsha-5.6.2.apk",
+        "sha256": "46504649bfbe9e0c147b2eb4e821c2e260b5a746683cc4a57e3edb66c03c94b0",
+        "size": 3643792,
+        "changes": {
+          "added": [
+            "Добавлена наглядная пошаговая инструкция с макетами экрана и кнопкой «Открыть Google Play», если Play Защита блокирует обновление самой лавки (если блокирует сейчас: Google Play → профиль → Play Защита → ⚙ → выключите сканирование на 1 мин, обновитесь и включите обратно; игры обновляются без этого)"
+          ]
+        },
+        "changes_en": {
+          "added": [
+            "Added an illustrated step-by-step guide with screen previews and an Open Google Play button if Play Protect blocks shop updates (if blocked now: Google Play → profile → Play Protect → ⚙ → pause scanning for 1 min, update, then re-enable; games update without this)"
+          ]
+        }
+      },
       {
         "version_name": "5.6.1",
         "version_code": 41,
@@ -3607,7 +3626,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1798011806,
+  "seq": 1798027809,
   "help": [
     {
       "title": "Установка на Android",
