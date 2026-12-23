@@ -15,6 +15,7 @@ const Prefs = {
   KEY: "lavka_prefs",
   DEFAULTS: {
     theme: "SYSTEM",
+    palette: "CLASSIC",
     lang: "RU",
     largeText: false,
     highContrast: false,
@@ -71,6 +72,8 @@ const Prefs = {
     if (p.theme === "DARK") root.setAttribute("data-theme", "dark");
     else if (p.theme === "LIGHT") root.setAttribute("data-theme", "light");
     else root.removeAttribute("data-theme");
+    if (p.palette && p.palette !== "CLASSIC") root.setAttribute("data-palette", p.palette.toLowerCase());
+    else root.removeAttribute("data-palette");
     root.toggleAttribute("data-contrast", !!p.highContrast);
     root.toggleAttribute("data-large", !!p.largeText);
     root.toggleAttribute("data-reduce", !!p.reduceMotion);

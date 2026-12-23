@@ -111,6 +111,8 @@ const W = {
     console_dim: "Приглушать экран в простое", layout_xmb: "XMB", layout_shelf: "Полка",
     sfx_xmb: "XMB эпохи", sfx_lavka: "Лавка", acc_gold: "Золото", acc_crystal: "Кристалл", acc_ps5: "PS5", acc_switch: "Switch",
     theme_t: "Тема", theme_sys: "Система", theme_light: "Сливочная", theme_dark: "Шоколадная",
+    pal_t: "Палитра мастерской", pal_classic: "Классика", pal_obsidian: "Обсидиан", pal_pryanik: "Пряник", pal_kremlin: "Кремль", pal_forest: "Застава",
+    replay_intro: "Посмотреть заставку",
     appear_t: "Вид и удобство", large_text: "Крупный шрифт", high_contrast: "Высокий контраст",
     reduce_motion: "Меньше анимации", seasonal: "Сезонные украшения",
     sound_vib_t: "Звук и отклик", sound_t: "Звук нажатий", vib_t: "Вибрация", replay_onb: "Повторить обучение",
@@ -236,6 +238,8 @@ const W = {
     console_dim: "OLED idle dimmer", layout_xmb: "XMB", layout_shelf: "Shelf",
     sfx_xmb: "Era XMB", sfx_lavka: "Shop", acc_gold: "Gold", acc_crystal: "Crystal", acc_ps5: "PS5", acc_switch: "Switch",
     theme_t: "Theme", theme_sys: "System", theme_light: "Light", theme_dark: "Dark",
+    pal_t: "Workshop palette", pal_classic: "Classic", pal_obsidian: "Obsidian", pal_pryanik: "Pryanik", pal_kremlin: "Kremlin", pal_forest: "Forest",
+    replay_intro: "Preview intro",
     appear_t: "Appearance & ease", large_text: "Large text", high_contrast: "High contrast",
     reduce_motion: "Reduce motion", seasonal: "Seasonal decorations",
     sound_vib_t: "Sound & haptics", sound_t: "Sound effects", vib_t: "Vibration", replay_onb: "Replay onboarding",
@@ -1603,6 +1607,9 @@ const App = {
           <span class="lbl">${w("theme_t")}</span>
           <div class="chips" style="margin-bottom:10px">${[["SYSTEM", w("theme_sys")], ["LIGHT", w("theme_light")], ["DARK", w("theme_dark")]].map(([k, t]) =>
             `<button class="chip small" data-th="${k}" aria-pressed="${p.theme === k}">${t}</button>`).join("")}</div>
+          <span class="lbl">${w("pal_t")}</span>
+          <div class="chips" style="margin-bottom:10px">${[["CLASSIC", w("pal_classic")], ["OBSIDIAN", w("pal_obsidian")], ["PRYANIK", w("pal_pryanik")], ["KREMLIN", w("pal_kremlin")], ["FOREST", w("pal_forest")]].map(([k, t]) =>
+            `<button class="chip small" data-pal="${k}" aria-pressed="${(p.palette || "CLASSIC") === k}">${t}</button>`).join("")}</div>
           <span class="lbl">${w("lang_t")}</span>
           <div class="chips" style="margin-bottom:10px">${["ru", "en"].map(l =>
             `<button class="chip small" data-l="${l}" aria-pressed="${Lavka.lang === l}">${l === "ru" ? "Русский" : "English"}</button>`).join("")}</div>
@@ -1631,7 +1638,10 @@ const App = {
       + `<h2 class="sec">${w("sound_vib_t")}</h2><div class="panel">
           ${sw("sSnd", p.sound, w("sound_t"))}
           ${sw("sVib", p.vibration, w("vib_t"))}
-          <button class="btn small ghost" id="sOnb" style="margin-top:10px">${w("replay_onb")}</button>
+          <div class="btns" style="margin-top:10px">
+            <button class="btn small ghost" id="sIntro">${w("replay_intro")}</button>
+            <button class="btn small ghost" id="sOnb">${w("replay_onb")}</button>
+          </div>
         </div>`
       + `<h2 class="sec">${w("push")}</h2><div class="panel" id="push">${this.me ? '<div class="skel short"></div>' : `<p class="muted">${w("need_profile")}</p>`}</div>`
       + `<h2 class="sec">${w("cache_t")}</h2><div class="panel"><button class="btn ghost wide" id="sClear">${w("clear_cache")}</button></div>`
@@ -1648,6 +1658,11 @@ const App = {
       setPref({ theme: b.dataset.th });
       for (const x of document.querySelectorAll("[data-th]")) x.setAttribute("aria-pressed", x === b);
     };
+    for (const b of document.querySelectorAll("[data-pal]")) b.onclick = () => {
+      setPref({ palette: b.dataset.pal });
+      for (const x of document.querySelectorAll("[data-pal]")) x.setAttribute("aria-pressed", x === b);
+    };
+    $("sIntro") && ($("sIntro").onclick = () => { if (typeof Effects !== "undefined") Effects.forgeIntro(() => {}, true); });
     for (const b of document.querySelectorAll("[data-l]")) b.onclick = () => setPref({ lang: b.dataset.l.toUpperCase() });
     for (const b of document.querySelectorAll("[data-era]")) b.onclick = () => {
       setPref({ consoleEra: b.dataset.era });

@@ -2,7 +2,7 @@
 // Игры (play/<игра>/): тяжёлые файлы (движок .wasm, данные .pck, .js) — в отдельном кэше «game-<игра>-<версия>»
 // по версии из каталога: второй запуск на iPhone не качает 10+ МБ заново, а новая версия берёт новые файлы целиком
 // (старые и новые части не смешиваются). Страница игры — всегда из сети и заодно освежает каталог.
-const CACHE = "lavka-v21";
+const CACHE = "lavka-v22";
 const GAME_FILE = /\/play\/([a-z0-9-]+)\/(index\.(wasm|pck|js)|index\.audio\.(position\.)?worklet\.js|[a-z_]+\.pck|music\/[a-z_]+\.ogg)$/;
 let catalogFresh = false;
 let catalogPending = null;
