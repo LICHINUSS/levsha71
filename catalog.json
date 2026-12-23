@@ -4,14 +4,33 @@
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
-    "version_code": 42,
-    "version_name": "5.6.2",
-    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.6.2/levsha-5.6.2.apk",
-    "sha256": "46504649bfbe9e0c147b2eb4e821c2e260b5a746683cc4a57e3edb66c03c94b0",
+    "version_code": 43,
+    "version_name": "5.6.3",
+    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.6.3/levsha-5.6.3.apk",
+    "sha256": "dedaed9c5d08d32564da96e24f304ce1b5a433265d9c51d7dd67d15487d15436",
     "size": 3643792,
-    "changelog": "Добавлено: Добавлена наглядная пошаговая инструкция с макетами экрана и кнопкой «Открыть Google Play», если Play Защита блокирует обновление самой лавки (если блокирует сейчас: Google Play → профиль → Play Защита → ⚙ → выключите сканирование на 1 мин, обновитесь и включите обратно; игры обновляются без этого).",
+    "changelog": "Изменено: Увеличен лимит загрузки APK-файлов в лавке с 250 МБ до 1 ГБ, чтобы без ошибок скачивать и устанавливать крупные порты вроде Teeny Titans 2.",
     "updated": "2026-12-23",
     "history": [
+      {
+        "version_name": "5.6.3",
+        "version_code": 43,
+        "date": "2026-12-23",
+        "changelog": "Изменено: Увеличен лимит загрузки APK-файлов в лавке с 250 МБ до 1 ГБ, чтобы без ошибок скачивать и устанавливать крупные порты вроде Teeny Titans 2.",
+        "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.6.3/levsha-5.6.3.apk",
+        "sha256": "dedaed9c5d08d32564da96e24f304ce1b5a433265d9c51d7dd67d15487d15436",
+        "size": 3643792,
+        "changes": {
+          "changed": [
+            "Увеличен лимит загрузки APK-файлов в лавке с 250 МБ до 1 ГБ для крупных портов (включая Teeny Titans 2)"
+          ]
+        },
+        "changes_en": {
+          "changed": [
+            "Raised the in-app APK download size cap from 250 MB to 1 GB to support large game ports such as Teeny Titans 2"
+          ]
+        }
+      },
       {
         "version_name": "5.6.2",
         "version_code": 42,
@@ -3273,6 +3292,116 @@
       "added": "2026-12-19",
       "updated": "2026-12-19",
       "poster": "apps/cube-world-alpha/steam-hero.jpg"
+    },
+    {
+      "id": "teeny-titans",
+      "package": "ru.levsha71.teenytitans",
+      "name": "Teeny Titans",
+      "name_en": "Teeny Titans",
+      "category": "ports",
+      "tagline": "Коллекционная RPG про фигурки Юных Титанов — полностью офлайн и без читов",
+      "tagline_en": "Collectible Teen Titans figure RPG — fully offline and cheat-free",
+      "description": "Собери команду из более чем 70 коллекционных фигурок героев и злодеев DC, прокачивай их в битвах 3 на 3 в реальном времени и исследуй весь Джамп-Сити! В порте мастерской игра работает полностью офлайн на современных Android (arm64-v8a): все ресурсы OBB вшиты внутрь APK, исправлены вылеты и отображение на широких экранах с вырезом камеры, добавлены локальные достижения (на русском и английском) и переключение скорости боя 1x/2x/3x. Все читы и взломы вырезаны — честное прохождение.",
+      "description_en": "Collect over 70 DC hero and villain figures, level them up in real-time 3v3 battles, and explore Jump City! This workshop port runs fully offline on modern Android (arm64-v8a) with the OBB embedded inside the APK, crash and widescreen/cutout fixes, local offline achievements (EN/RU), and 1x/2x/3x battle speed toggle. All cheats and hacks are stripped for a clean playthrough.",
+      "dev_notes": "Порт Teeny Titans 1.2.7 (arm64-v8a, minSdk 21, targetSdk 28) для современных версий Android (включая Android 14–16). Внутри: вшитый OBB, фикс 64K/TBI-аллокатора libunity.so и JNIBridgeFix, корректный полноэкранный режим с вырезом камеры и 60 Гц, исправление FOV/аспекта и формулы атаки, офлайн-система локальных достижений (31 иконка) и ускорение боёв 1x/2x/3x. Редактор сохранений, читы на монеты и отладочные кнопки полностью удалены.",
+      "dev_notes_en": "Android port of Teeny Titans 1.2.7 (arm64-v8a, minSdk 21, targetSdk 28) adapted for modern Android (14–16). Includes embedded OBB, libunity.so 64K/TBI allocator fix & JNIBridgeFix, cutout/60Hz immersive support, FOV/aspect and attack-formula fixes, local offline achievements (31 icons), and 1x/2x/3x battle speed. Save editors, coin cheats, and debug unlock buttons are completely removed.",
+      "version_code": 1151,
+      "version_name": "1.2.7",
+      "min_sdk": 21,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/teeny-titans-v1.2.7/teeny-titans-1.2.7.apk",
+      "sha256": "53d08c5e1a3bbe2d2fd2723e14284486c56c197c0a2dbb4ba323163b51e56f78",
+      "size": 251835381,
+      "icon": "apps/teeny-titans/icon.png",
+      "screenshots": [
+        "apps/teeny-titans/shot1.jpg",
+        "apps/teeny-titans/shot2.jpg",
+        "apps/teeny-titans/shot3.jpg"
+      ],
+      "changelog": "Добавлено: Первый релиз офлайн-порта Teeny Titans 1.2.7 (arm64-v8a) для современных Android — вшитый OBB, технические исправления вылетов и экрана, локальные достижения и скорость боя 1x/2x/3x, полностью без читов.",
+      "status": "ready",
+      "developer": "Мастерская Левши (оригинал: Grumpyface Studios / Cartoon Network)",
+      "added": "2026-12-23",
+      "updated": "2026-12-23",
+      "history": [
+        {
+          "version_name": "1.2.7",
+          "version_code": 1151,
+          "date": "2026-12-23",
+          "changelog": "Добавлено: Первый релиз офлайн-порта Teeny Titans 1.2.7 (arm64-v8a) для современных Android — вшитый OBB, технические исправления вылетов и экрана, локальные достижения и скорость боя 1x/2x/3x, полностью без читов.",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/teeny-titans-v1.2.7/teeny-titans-1.2.7.apk",
+          "sha256": "53d08c5e1a3bbe2d2fd2723e14284486c56c197c0a2dbb4ba323163b51e56f78",
+          "size": 251835381,
+          "changes": {
+            "added": [
+              "Полный офлайн Android-порт Teeny Titans 1.2.7 (arm64-v8a) со вшитым OBB внутри APK",
+              "Локальные офлайн-достижения (31 достижение с переводом на русский и английский) и переключение скорости боя 1x/2x/3x",
+              "Адаптация под современные Android 14–16: фикс 64K/TBI libunity.so, вырез камеры, FOV/аспект и честный баланс без читов"
+            ]
+          },
+          "changes_en": {
+            "added": [
+              "Full offline Android port of Teeny Titans 1.2.7 (arm64-v8a) with embedded OBB inside the APK",
+              "Local offline achievements (31 achievements in EN/RU) and 1x/2x/3x battle speed toggle",
+              "Modern Android 14–16 compatibility: libunity.so 64K/TBI fix, display cutout & aspect fixes, completely cheat-free"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "teeny-titans-2",
+      "package": "ru.levsha71.teenytitans2",
+      "name": "Teeny Titans 2",
+      "name_en": "Teeny Titans 2",
+      "category": "ports",
+      "tagline": "Продолжение легендарной RPG с фигурками: 3 города, 100+ бойцов, 120 FPS и полный офлайн",
+      "tagline_en": "Sequel to the hit figure RPG: 3 cities, 100+ fighters, 120 FPS & full offline play",
+      "description": "Вторая часть приключений Юных Титанов (Teen Titans GO Figure!): путешествуй между Джамп-Сити, Метрополисом и Готэмом, собери более 100 фигурок, настраивай перекраски и способности и раскрой тайну Капюшона! Порт мастерской работает полностью офлайн на современных Android (arm64-v8a): OBB вшит внутрь APK, добавлена поддержка 120 FPS, исправлена лавка Загадочника (работает без отключённых серверов), открыты кросс-промо фигурки (Чиби и Капюшон) и ускорение боя 1x/2x/3x. Все читы и взломы магазина вырезаны. Для скачивания обновите «Лавку Левши» до 5.6.3+.",
+      "description_en": "The sequel to Teeny Titans (Teen Titans GO Figure!): travel across Jump City, Metropolis, and Gotham, collect over 100 figures, customize repaints and abilities, and uncover the Hooded Hood mystery! This workshop port runs fully offline on modern Android (arm64-v8a) with embedded OBB, 120 FPS support, an offline fix for the Riddler Shop, unlocked cross-promo figures (Chibi & Hood), and 1x/2x/3x battle speed. All cheats and IAP hacks are stripped. Requires Levsha's Shop 5.6.3+ to download.",
+      "dev_notes": "Порт Teeny Titans 2 v1.1.10 (arm64-v8a, minSdk 22, targetSdk 28) для современных версий Android (включая Android 14–16). Внутри: вшитый OBB, фикс 64K/TBI-аллокатора libunity.so и JNIBridgeFix, поддержка выреза камеры и 120 Гц, исправление шрифтов/шейдеров TextMeshPro, офлайн-фикс лавки Загадочника, разблокировка недоступных кросс-промо фигурок (Chibi + Hood) и ускорение боя 1x/2x/3x. Редактор сохранений, бесплатный взлом покупок, Rainbow Coins и все 9 отладочных чит-кнопок полностью удалены.",
+      "dev_notes_en": "Android port of Teeny Titans 2 v1.1.10 (arm64-v8a, minSdk 22, targetSdk 28) for modern Android (14–16). Includes embedded OBB, libunity.so 64K/TBI allocator fix & JNIBridgeFix, cutout/120Hz support, TextMeshPro font/shader fixes, offline Riddler Shop fix, unlocked cross-promo figures (Chibi + Hood), and 1x/2x/3x battle speed. Save editors, IAP/FREE store bypasses, Rainbow Coin cheats, and all 9 debug cheat buttons are completely removed.",
+      "version_code": 198,
+      "version_name": "1.1.10",
+      "min_sdk": 22,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/teeny-titans-2-v1.1.10/teeny-titans-2-1.1.10.apk",
+      "sha256": "678443597a8939c2f11017fa4667d70c854860de2f0dd98ca78c9dfadd8e1acc",
+      "size": 460641082,
+      "icon": "apps/teeny-titans-2/icon.png",
+      "screenshots": [
+        "apps/teeny-titans-2/shot1.jpg",
+        "apps/teeny-titans-2/shot2.jpg",
+        "apps/teeny-titans-2/shot3.jpg"
+      ],
+      "changelog": "Добавлено: Первый релиз офлайн-порта Teeny Titans 2 (1.1.10, arm64-v8a) для современных Android — вшитый OBB, 120 FPS, офлайн-фикс лавки Загадочника, разблокировка кросс-промо фигурок и скорость боя 1x/2x/3x, полностью без читов.",
+      "status": "ready",
+      "developer": "Мастерская Левши (оригинал: Grumpyface Studios / Cartoon Network)",
+      "added": "2026-12-23",
+      "updated": "2026-12-23",
+      "history": [
+        {
+          "version_name": "1.1.10",
+          "version_code": 198,
+          "date": "2026-12-23",
+          "changelog": "Добавлено: Первый релиз офлайн-порта Teeny Titans 2 (1.1.10, arm64-v8a) для современных Android — вшитый OBB, 120 FPS, офлайн-фикс лавки Загадочника, разблокировка кросс-промо фигурок и скорость боя 1x/2x/3x, полностью без читов.",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/teeny-titans-2-v1.1.10/teeny-titans-2-1.1.10.apk",
+          "sha256": "678443597a8939c2f11017fa4667d70c854860de2f0dd98ca78c9dfadd8e1acc",
+          "size": 460641082,
+          "changes": {
+            "added": [
+              "Полный офлайн Android-порт Teeny Titans 2 (1.1.10, arm64-v8a) со вшитым OBB внутри APK",
+              "Поддержка 120 FPS, офлайн-фикс лавки Загадочника, разблокировка кросс-промо фигурок (Chibi + Hood) и ускорение боя 1x/2x/3x",
+              "Адаптация под современные Android 14–16: фикс 64K/TBI libunity.so, вырез камеры, шрифты TextMeshPro и честный баланс без читов"
+            ]
+          },
+          "changes_en": {
+            "added": [
+              "Full offline Android port of Teeny Titans 2 (1.1.10, arm64-v8a) with embedded OBB inside the APK",
+              "120 FPS support, offline Riddler Shop fix, unlocked cross-promo figures (Chibi + Hood), and 1x/2x/3x battle speed",
+              "Modern Android 14–16 compatibility: libunity.so 64K/TBI fix, display cutout & TextMeshPro fixes, completely cheat-free"
+            ]
+          }
+        }
+      ]
     }
   ],
   "featured": "brick-tower",
@@ -3645,7 +3774,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1798041574,
+  "seq": 1798044902,
   "help": [
     {
       "title": "Установка на Android",
