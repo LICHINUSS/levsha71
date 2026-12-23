@@ -2593,8 +2593,8 @@
       "description_en": "The beloved blacksmithing and strategy classic, now fully localized into Russian! Play as Jacksmith the donkey: smelt ores, pour swords, bows, axes, and shields, assemble parts with precision, and equip warriors before battle. Works completely offline, while automatically backing up saves and tracking playtime in your Lavka profile when online.",
       "dev_notes": "Порт Flash-игры Jacksmith (Flipline Studios, 2012) через встроенный Ruffle WebView для Android 8.0+ (minSdk 26, targetSdk 35). Полная русская локализация: вшиты векторные кириллические шрифты во все 20 шрифтовых тегов SWF (включая сказочный Kurale, комиксный BalsamiqSans и RussoOne), переведены все 378 статических надписей, 38 динамических полей и 549 строк кода (сюжет, обучение, книга помощи, 80 значков, 137 врагов, ~70 эпических чертежей, звания, пушечные ядра и поддержка кириллицы при вводе имени). Все старые сохранения полностью совместимы.",
       "dev_notes_en": "Android 8.0+ port (minSdk 26, targetSdk 35) of Flipline Studios' 2012 Flash game powered by self-hosted Ruffle in WebView. Full Russian localization with vector Cyrillic glyphs injected into all 20 SWF DefineFont3 tags (Kurale, BalsamiqSans-Bold, RussoOne, Arial family), 378 DefineText tags, 38 DefineEditText fields, and 549 DoABC strings (story, tutorials, Help book, 80 badges, 137 enemies, ~70 epic weapon designs, ranks, cannonballs, and Cyrillic player names). 100% compatible with existing saves.",
-      "version_code": 9,
-      "version_name": "1.2.0",
+      "version_code": 10,
+      "version_name": "1.2.1",
       "min_sdk": 26,
       "apk": "https://github.com/LICHINUSS/levsha71/releases/download/jacksmith-v1.2.1/jacksmith-v1.2.1.apk",
       "sha256": "dcfcd06f6009b7e2e0a74fd0259c2b158005a86d00e0ab51017db2f126e907cb",
@@ -2606,12 +2606,31 @@
         "apps/jacksmith/shot3.png",
         "apps/jacksmith/shot4.png"
       ],
-      "changelog": "Усиление безопасности: оптимистическая блокировка облачных сохранений и защита API Лавки Левши.",
+      "changelog": "Усиление безопасности: строгий TLS/HTTPS, оптимистическая блокировка облачных сохранений (save_put) и защита клиентского API «Лавки Левши».",
       "status": "ready",
       "developer": "Мастерская Левши (оригинал: Flipline Studios)",
       "added": "2026-12-08",
-      "updated": "2026-12-15",
+      "updated": "2026-12-23",
       "history": [
+        {
+          "version_name": "1.2.1",
+          "version_code": 10,
+          "date": "2026-12-23",
+          "changelog": "Усиление безопасности: строгий TLS/HTTPS, оптимистическая блокировка облачных сохранений (save_put) и защита клиентского API «Лавки Левши».",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/jacksmith-v1.2.1/jacksmith-v1.2.1.apk",
+          "sha256": "dcfcd06f6009b7e2e0a74fd0259c2b158005a86d00e0ab51017db2f126e907cb",
+          "size": 18012940,
+          "changes": {
+            "changed": [
+              "Усиление безопасности: строгий TLS/HTTPS, оптимистическая блокировка облачных сохранений (save_put) и защита клиентского API «Лавки Левши»."
+            ]
+          },
+          "changes_en": {
+            "changed": [
+              "Security hardening: strict TLS/HTTPS, optimistic concurrency control for cloud saves (save_put), and protection of the Lavka Levshi client API."
+            ]
+          }
+        },
         {
           "version_name": "1.2.0",
           "version_code": 9,
@@ -3626,7 +3645,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1798027809,
+  "seq": 1798041574,
   "help": [
     {
       "title": "Установка на Android",
