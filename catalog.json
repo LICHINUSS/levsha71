@@ -2401,7 +2401,8 @@
         "apps/super-ko-boxing-2/shot1.jpg",
         "apps/super-ko-boxing-2/shot2.jpg",
         "apps/super-ko-boxing-2/shot3.jpg",
-        "apps/super-ko-boxing-2/shot4.jpg"
+        "apps/super-ko-boxing-2/shot4.jpg",
+        "apps/super-ko-boxing-2/shot5.jpg"
       ],
       "changelog": "Исправлено: Усилена защита входа через Лавку (единая подпись мастерской), отключены авто-бэкап и открытый HTTP-трафик, ограничены редиректы RPC, добавлена авторизация просмотра профиля и лимит размера файлов облачных сохранений.",
       "status": "ready",
@@ -2598,7 +2599,8 @@
             ]
           }
         }
-      ]
+      ],
+      "poster": "apps/super-ko-boxing-2/poster.jpg"
     },
     {
       "id": "jacksmith",
@@ -2620,10 +2622,12 @@
       "size": 18012940,
       "icon": "apps/jacksmith/icon.png",
       "screenshots": [
-        "apps/jacksmith/shot1.png",
-        "apps/jacksmith/shot2.png",
-        "apps/jacksmith/shot3.png",
-        "apps/jacksmith/shot4.png"
+        "apps/jacksmith/shot1.jpg",
+        "apps/jacksmith/shot2.jpg",
+        "apps/jacksmith/shot3.jpg",
+        "apps/jacksmith/shot4.jpg",
+        "apps/jacksmith/shot5.jpg",
+        "apps/jacksmith/shot6.jpg"
       ],
       "changelog": "Усиление безопасности: строгий TLS/HTTPS, оптимистическая блокировка облачных сохранений (save_put) и защита клиентского API «Лавки Левши».",
       "status": "ready",
@@ -2877,7 +2881,8 @@
       "web": "play/jacksmith/",
       "versionName": "1.2.1",
       "versionCode": 10,
-      "signingSha256": "90740e5142840908050a2525825c82ca544be6e333ebdf92950c22d1ed85f31c"
+      "signingSha256": "90740e5142840908050a2525825c82ca544be6e333ebdf92950c22d1ed85f31c",
+      "poster": "apps/jacksmith/poster.jpg"
     },
     {
       "id": "superfighters",
@@ -3782,7 +3787,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1798045881,
+  "seq": 1798046475,
   "help": [
     {
       "title": "Установка на Android",
