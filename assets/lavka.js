@@ -1119,7 +1119,7 @@ const App = {
     const SOCIAL_ACH = ["reviewer", "critic", "writer", "talker", "popular", "liked50", "veteran", "friendly", "master"];
     const GAME_ACH = ["first_run", "first_win", "waves10", "waves20", "waves30", "kills100", "kills1000", "boss1", "boss10", "daily1", "daily_top", "top10", "champion"];
     const BOX_ACH = ["box_first_fight", "box_first_win", "box_circuit_champ", "box_ko10", "box_ko50", "box_lko1", "box_lko10", "box_endurance5", "box_endurance10", "box_arcade25", "box_top10", "box_champion"];
-    const gameAchIds = (gid) => gid === "super-ko-boxing-2" ? BOX_ACH : (gid === "jacksmith" || gid === "superfighters") ? [] : GAME_ACH;
+    const gameAchIds = (gid) => gid === "super-ko-boxing-2" ? BOX_ACH : (gid === "jacksmith" || gid === "superfighters" || gid === "teeny-titans" || gid === "teeny-titans-2") ? [] : GAME_ACH;
 
     const gamesList = p.games || [];
     const socialEarned = SOCIAL_ACH.filter(x => (p.achievements || []).includes(x)).length;
@@ -1156,7 +1156,7 @@ const App = {
       : `<span class="badge">🏅 ${esc(this.achName(k))}</span>`;
 
     const gameCard = (g) => {
-      const isPlaytimeOnly = g.game === "jacksmith" || g.game === "superfighters";
+      const isPlaytimeOnly = g.game === "jacksmith" || g.game === "superfighters" || g.game === "teeny-titans" || g.game === "teeny-titans-2";
       const ids = gameAchIds(g.game);
       const ge = ids.filter(x => (g.achievements || []).includes(x)).length, gt = ids.length;
       const gpct = gt ? Math.round(ge * 100 / gt) : 0;
@@ -1504,7 +1504,7 @@ const App = {
     const gamesHtml = myGames.length ? `<div class="panel"><b>${w("games_in_prof")}</b><div class="list" style="margin:8px 0 0;border:0">
       ${myGames.map(g => {
         const app = this.cat && this.cat.apps.find(a => a.id === g.game);
-        const isPlaytimeOnly = g.game === "jacksmith" || g.game === "superfighters";
+        const isPlaytimeOnly = g.game === "jacksmith" || g.game === "superfighters" || g.game === "teeny-titans" || g.game === "teeny-titans-2";
         const bestStr = isPlaytimeOnly ? "" : g.game === "super-ko-boxing-2"
           ? (g.best_arcade != null ? ptsTxt(g.best_arcade) : g.best_endurance != null ? winsTxt(g.best_endurance) : g.best_circuit != null ? `${g.best_circuit}/17` : "")
           : (g.best_endless != null ? wavesTxt(g.best_endless) : "");

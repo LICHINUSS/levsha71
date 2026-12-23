@@ -4,14 +4,39 @@
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
-    "version_code": 44,
-    "version_name": "5.7.0",
-    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.7.0/levsha-5.7.0.apk",
-    "sha256": "09c6e19d68d4ddaf58c0385b962c448be75fda086f1d85fc0f1551e9527bbff7",
-    "size": 3643792,
-    "changelog": "Добавлено: Учёт уникальных скачиваний по пользователям — теперь на странице каждой игры и в консольном режиме (на Android и на сайте) видно не только общее число скачиваний, но и сколько уникальных человек скачали игру (повторные установки и обновления одного пользователя не накручивают счётчик).",
+    "version_code": 45,
+    "version_name": "5.7.1",
+    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.7.1/levsha-5.7.1.apk",
+    "sha256": "bb56c3fc689b856de1e39841196e9118bb97fe6afa7bdb567f0f38c014e2a2ef",
+    "size": 3643840,
+    "changelog": "Исправлено: Добавлена видимость пакетов Teeny Titans и Teeny Titans 2 на Android 11+ — теперь уже установленные игры корректно показывают «Открыть» / «Обновить» вместо повторного «Установить». Добавлено: Поддержка отображения игрового времени обеих частей Teeny Titans в профиле игрока.",
     "updated": "2026-12-23",
     "history": [
+      {
+        "version_name": "5.7.1",
+        "version_code": 45,
+        "date": "2026-12-23",
+        "changelog": "Исправлено: Добавлена видимость пакетов Teeny Titans и Teeny Titans 2 на Android 11+ — теперь уже установленные игры корректно показывают «Открыть» / «Обновить» вместо повторного «Установить». Добавлено: Поддержка отображения игрового времени обеих частей Teeny Titans в профиле игрока.",
+        "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v5.7.1/levsha-5.7.1.apk",
+        "sha256": "bb56c3fc689b856de1e39841196e9118bb97fe6afa7bdb567f0f38c014e2a2ef",
+        "size": 3643840,
+        "changes": {
+          "fixed": [
+            "Исправлена видимость установленных портов Teeny Titans и Teeny Titans 2 на Android 11+ (вместо повторного «Установить» теперь показывается «Открыть» / «Обновить»)"
+          ],
+          "added": [
+            "Поддержка отображения наигранного времени в Teeny Titans и Teeny Titans 2 в профиле игрока"
+          ]
+        },
+        "changes_en": {
+          "fixed": [
+            "Fixed Android 11+ package visibility for Teeny Titans and Teeny Titans 2 so installed games properly show Open / Update instead of Install"
+          ],
+          "added": [
+            "Added playtime display support for Teeny Titans and Teeny Titans 2 in Player and Profile screens"
+          ]
+        }
+      },
       {
         "version_name": "5.7.0",
         "version_code": 44,
@@ -3331,12 +3356,12 @@
       "description_en": "Collect over 70 DC hero and villain figures, level them up in real-time 3v3 battles, and explore Jump City! This workshop port runs fully offline on modern Android (arm64-v8a) with the OBB embedded inside the APK, crash and widescreen/cutout fixes, local offline achievements (EN/RU), and 1x/2x/3x battle speed toggle. All cheats and hacks are stripped for a clean playthrough.",
       "dev_notes": "Порт Teeny Titans 1.2.7 (arm64-v8a, minSdk 21, targetSdk 28) для современных версий Android (включая Android 14–16). Внутри: вшитый OBB, фикс 64K/TBI-аллокатора libunity.so и JNIBridgeFix, корректный полноэкранный режим с вырезом камеры и 60 Гц, исправление FOV/аспекта и формулы атаки, офлайн-система локальных достижений (31 иконка) и ускорение боёв 1x/2x/3x. Редактор сохранений, читы на монеты и отладочные кнопки полностью удалены.",
       "dev_notes_en": "Android port of Teeny Titans 1.2.7 (arm64-v8a, minSdk 21, targetSdk 28) adapted for modern Android (14–16). Includes embedded OBB, libunity.so 64K/TBI allocator fix & JNIBridgeFix, cutout/60Hz immersive support, FOV/aspect and attack-formula fixes, local offline achievements (31 icons), and 1x/2x/3x battle speed. Save editors, coin cheats, and debug unlock buttons are completely removed.",
-      "version_code": 1151,
-      "version_name": "1.2.7",
+      "version_code": 1152,
+      "version_name": "1.2.8",
       "min_sdk": 21,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/teeny-titans-v1.2.7/teeny-titans-1.2.7.apk",
-      "sha256": "53d08c5e1a3bbe2d2fd2723e14284486c56c197c0a2dbb4ba323163b51e56f78",
-      "size": 251835381,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/teeny-titans-v1.2.8/teeny-titans-1.2.8.apk",
+      "sha256": "b3638b90460e2e3f20701ad736a940071038fcb95edf1d92bfe67c437b2507ab",
+      "size": 252273824,
       "icon": "apps/teeny-titans/icon.png",
       "screenshots": [
         "apps/teeny-titans/shot1.jpg",
@@ -3345,12 +3370,35 @@
         "apps/teeny-titans/shot4.jpg",
         "apps/teeny-titans/shot5.jpg"
       ],
-      "changelog": "Добавлено: Первый релиз офлайн-порта Teeny Titans 1.2.7 (arm64-v8a) для современных Android — вшитый OBB, технические исправления вылетов и экрана, локальные достижения и скорость боя 1x/2x/3x, полностью без читов.",
+      "changelog": "Добавлено: Фирменный комиксный оверлей «Лавки Левши» в стиле Teeny Titans (жёлто-голубая палитра Джамп-Сити, мультяшные комикс-шрифты, перетаскиваемая кнопка в углу и переключатель темы «Титаны / Обычный»): авто-вход через профиль Лавки, облачные сохранения TTG.sav, учёт времени игры, друзья, уведомления, быстрый вход в достижения и форма «Написать мастеру».",
       "status": "ready",
       "developer": "Мастерская Левши (оригинал: Grumpyface Studios / Cartoon Network)",
       "added": "2026-12-23",
       "updated": "2026-12-23",
       "history": [
+        {
+          "version_name": "1.2.8",
+          "version_code": 1152,
+          "date": "2026-12-23",
+          "changelog": "Добавлено: Фирменный комиксный оверлей «Лавки Левши» в стиле Teeny Titans (жёлто-голубая палитра Джамп-Сити, мультяшные комикс-шрифты, перетаскиваемая кнопка в углу и переключатель темы «Титаны / Обычный»): авто-вход через профиль Лавки, облачные сохранения TTG.sav, учёт времени игры, друзья, уведомления, быстрый вход в достижения и форма «Написать мастеру».",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/teeny-titans-v1.2.8/teeny-titans-1.2.8.apk",
+          "sha256": "b3638b90460e2e3f20701ad736a940071038fcb95edf1d92bfe67c437b2507ab",
+          "size": 252273824,
+          "changes": {
+            "added": [
+              "Комиксный оверлей «Лавки Левши» в стиле Teeny Titans (жёлто-голубая палитра Джамп-Сити, толстые чёрные обводки, комикс-шрифты и переключатель «Титаны / Обычный»)",
+              "Компактная перетаскиваемая кнопка «ЛАВКА» в углу экрана (запоминает позицию и мягко приглушается в бою)",
+              "Автоматический вход через профиль «Лавки Левши», облачная синхронизация сохранений TTG.sav, учёт игрового времени, список друзей, уведомления, быстрый доступ к достижениям и отправка обращений мастеру"
+            ]
+          },
+          "changes_en": {
+            "added": [
+              "Comic-styled Levsha's Shop overlay tailored to Teeny Titans (Jump City yellow/cyan palette, bold black outlines, comic fonts, and Titans / Standard theme toggle)",
+              "Compact draggable LAVKA pill button (remembers position and softly dims during play)",
+              "Automatic Lavka profile sign-in, TTG.sav cloud save sync, playtime tracking, friends & notifications list, quick achievements shortcut, and feedback form"
+            ]
+          }
+        },
         {
           "version_name": "1.2.7",
           "version_code": 1151,
@@ -3389,12 +3437,12 @@
       "description_en": "The sequel to Teeny Titans (Teen Titans GO Figure!): travel across Jump City, Metropolis, and Gotham, collect over 100 figures, customize repaints and abilities, and uncover the Hooded Hood mystery! This workshop port runs fully offline on modern Android (arm64-v8a) with embedded OBB, 120 FPS support, an offline fix for the Riddler Shop, unlocked cross-promo figures (Chibi & Hood), and 1x/2x/3x battle speed. All cheats and IAP hacks are stripped. Requires Levsha's Shop 5.6.3+ to download.",
       "dev_notes": "Порт Teeny Titans 2 v1.1.10 (arm64-v8a, minSdk 22, targetSdk 28) для современных версий Android (включая Android 14–16). Внутри: вшитый OBB, фикс 64K/TBI-аллокатора libunity.so и JNIBridgeFix, поддержка выреза камеры и 120 Гц, исправление шрифтов/шейдеров TextMeshPro, офлайн-фикс лавки Загадочника, разблокировка недоступных кросс-промо фигурок (Chibi + Hood) и ускорение боя 1x/2x/3x. Редактор сохранений, бесплатный взлом покупок, Rainbow Coins и все 9 отладочных чит-кнопок полностью удалены.",
       "dev_notes_en": "Android port of Teeny Titans 2 v1.1.10 (arm64-v8a, minSdk 22, targetSdk 28) for modern Android (14–16). Includes embedded OBB, libunity.so 64K/TBI allocator fix & JNIBridgeFix, cutout/120Hz support, TextMeshPro font/shader fixes, offline Riddler Shop fix, unlocked cross-promo figures (Chibi + Hood), and 1x/2x/3x battle speed. Save editors, IAP/FREE store bypasses, Rainbow Coin cheats, and all 9 debug cheat buttons are completely removed.",
-      "version_code": 198,
-      "version_name": "1.1.10",
+      "version_code": 199,
+      "version_name": "1.1.11",
       "min_sdk": 22,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/teeny-titans-2-v1.1.10/teeny-titans-2-1.1.10.apk",
-      "sha256": "678443597a8939c2f11017fa4667d70c854860de2f0dd98ca78c9dfadd8e1acc",
-      "size": 460641082,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/teeny-titans-2-v1.1.11/teeny-titans-2-1.1.11.apk",
+      "sha256": "3cbe74f02a4d78de4556b4c1d8d2789af8c12524698dce4c6dab178d8983978a",
+      "size": 461079525,
       "icon": "apps/teeny-titans-2/icon.png",
       "screenshots": [
         "apps/teeny-titans-2/shot1.jpg",
@@ -3405,12 +3453,35 @@
         "apps/teeny-titans-2/shot6.jpg",
         "apps/teeny-titans-2/shot7.jpg"
       ],
-      "changelog": "Добавлено: Первый релиз офлайн-порта Teeny Titans 2 (1.1.10, arm64-v8a) для современных Android — вшитый OBB, 120 FPS, офлайн-фикс лавки Загадочника, разблокировка кросс-промо фигурок и скорость боя 1x/2x/3x, полностью без читов.",
+      "changelog": "Добавлено: Фирменный комиксный оверлей «Лавки Левши» в стиле Teeny Titans 2 (неоново-фиолетовая и лаймовая палитра GO! Figure!, мультяшные комикс-шрифты, перетаскиваемая кнопка в углу и переключатель темы «Титаны / Обычный»): авто-вход через профиль Лавки, облачные сохранения TT2.sav, учёт времени игры, друзья, уведомления и форма «Написать мастеру».",
       "status": "ready",
       "developer": "Мастерская Левши (оригинал: Grumpyface Studios / Cartoon Network)",
       "added": "2026-12-23",
       "updated": "2026-12-23",
       "history": [
+        {
+          "version_name": "1.1.11",
+          "version_code": 199,
+          "date": "2026-12-23",
+          "changelog": "Добавлено: Фирменный комиксный оверлей «Лавки Левши» в стиле Teeny Titans 2 (неоново-фиолетовая и лаймовая палитра GO! Figure!, мультяшные комикс-шрифты, перетаскиваемая кнопка в углу и переключатель темы «Титаны / Обычный»): авто-вход через профиль Лавки, облачные сохранения TT2.sav, учёт времени игры, друзья, уведомления и форма «Написать мастеру».",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/teeny-titans-2-v1.1.11/teeny-titans-2-1.1.11.apk",
+          "sha256": "3cbe74f02a4d78de4556b4c1d8d2789af8c12524698dce4c6dab178d8983978a",
+          "size": 461079525,
+          "changes": {
+            "added": [
+              "Комиксный оверлей «Лавки Левши» в стиле Teeny Titans 2 (неоново-фиолетовая и лаймово-жёлтая палитра GO! Figure!, толстые чёрные обводки, комикс-шрифты и переключатель «Титаны / Обычный»)",
+              "Компактная перетаскиваемая кнопка «ЛАВКА» в углу экрана (запоминает позицию и мягко приглушается в бою)",
+              "Автоматический вход через профиль «Лавки Левши», облачная синхронизация сохранений TT2.sav, учёт игрового времени, список друзей, уведомления и отправка обращений мастеру"
+            ]
+          },
+          "changes_en": {
+            "added": [
+              "Comic-styled Levsha's Shop overlay tailored to Teeny Titans 2 (neon purple & lime GO! Figure! palette, bold black outlines, comic fonts, and Titans / Standard theme toggle)",
+              "Compact draggable LAVKA pill button (remembers position and softly dims during play)",
+              "Automatic Lavka profile sign-in, TT2.sav cloud save sync, playtime tracking, friends & notifications list, and feedback form"
+            ]
+          }
+        },
         {
           "version_name": "1.1.10",
           "version_code": 198,
@@ -3808,7 +3879,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1798047610,
+  "seq": 1798053401,
   "help": [
     {
       "title": "Установка на Android",
