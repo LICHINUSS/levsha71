@@ -3355,12 +3355,12 @@
       "description_en": "Unofficial single-player beta of an Android port of Cube World Alpha. Free offline play with touch controls, character and world creation, and local saves. This work-in-progress beta may contain bugs and incomplete gameplay compatibility. Multiplayer has not been verified. The cover and first four screenshots come from Picroma’s official PC listing on Steam. The last two screenshots show this Android port.",
       "developer": "Мастерская Левши (оригинальная игра — Picroma; код реконструкции — voximity/cw-decomp)",
       "status": "ready",
-      "version_name": "0.9.4-beta.3",
-      "version_code": 3,
+      "version_name": "0.9.5-beta.4",
+      "version_code": 4,
       "min_sdk": 28,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/cube-world-alpha-v0.9.4-beta.3/cube-world-alpha-0.9.4-beta.3.apk",
-      "sha256": "42ee61aa08c9a3ece4c09c36f1cdff6ffcd9ad698a2e69f577d48a4038612a45",
-      "size": 75982446,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/cube-world-alpha-v0.9.5-beta.4/cube-world-alpha-0.9.5-beta.4.apk",
+      "sha256": "d00d06bf544f3a8c68fdb33a2b03c5d19e3f8f05cecd837bd095170c1ec625d2",
+      "size": 75986542,
       "icon": "apps/cube-world-alpha/icon.png",
       "screenshots": [
         "apps/cube-world-alpha/steam-village.jpg",
@@ -3370,8 +3370,45 @@
         "apps/cube-world-alpha/shot1.png",
         "apps/cube-world-alpha/shot2.png"
       ],
-      "changelog": "Исправлено повторное открытие поля имени при создании персонажа или мира.",
+      "changelog": "Изменено: Крупный мобильный интерфейс и переработанное сенсорное управление с иконками, крупным стиком и увеличенным HUD. Добавлено: Кнопка уклонения (кувырка) и кнопки боевых навыков 1–3; выбор размера интерфейса теперь масштабирует и сенсорные кнопки. Исправлено: Убрана ложная надпись «Загружаем местность...» поверх карты мира и перекрытия панелей с кнопкой «Закрыть».",
       "history": [
+        {
+          "version_name": "0.9.5-beta.4",
+          "version_code": 4,
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/cube-world-alpha-v0.9.5-beta.4/cube-world-alpha-0.9.5-beta.4.apk",
+          "sha256": "d00d06bf544f3a8c68fdb33a2b03c5d19e3f8f05cecd837bd095170c1ec625d2",
+          "size": 75986542,
+          "changelog": "Изменено: Крупный мобильный интерфейс и переработанное сенсорное управление с иконками, крупным стиком и увеличенным HUD. Добавлено: Кнопка уклонения (кувырка) и кнопки боевых навыков 1–3; выбор размера интерфейса теперь масштабирует и сенсорные кнопки. Исправлено: Убрана ложная надпись «Загружаем местность...» поверх карты мира и перекрытия панелей с кнопкой «Закрыть».",
+          "date": "2026-12-24",
+          "changes": {
+            "changed": [
+              "Увеличен масштаб интерфейса на всех экранах: главное меню, выбор и создание персонажа/мира, игровой HUD, сумка, крафт, навыки и опции",
+              "Переработан мобильный оверлей в стиле игры: крупные контрастные кнопки с векторными иконками, увеличенный стик и аккуратная верхняя панель"
+            ],
+            "added": [
+              "Кнопка уклонения (кувырка) и быстрая панель зелья и классовых навыков 1–3",
+              "Настройка «Размер интерфейса» теперь масштабирует одновременно игровой HUD, панели и сенсорные кнопки"
+            ],
+            "fixed": [
+              "На карте мира больше не появляется ложная плашка «Загружаем местность...», кнопка «Закрыть» остаётся активной",
+              "Кнопки «Закрыть» и «Меню» при открытии Сумки, Крафта и Навыков уходят в правый верхний угол и не перекрывают вкладки"
+            ]
+          },
+          "changes_en": {
+            "changed": [
+              "Enlarged UI scaling across every screen: start menu, character & world select/creation, in-game HUD, inventory, crafting, skills, and options",
+              "Redesigned mobile touch overlay in game style with larger high-contrast buttons, crisp icons, bigger thumbstick, and a cleaner top bar"
+            ],
+            "added": [
+              "Added Dodge/Roll button and quick-access Potion + Class Skills 1–3 strip",
+              "UI Scale setting now scales both the native HUD/panels and touch controls together"
+            ],
+            "fixed": [
+              "Fixed false 'Loading terrain...' overlay appearing over the world map so Close stays responsive",
+              "Moved Close & Menu buttons to top-right while panels are open so inventory and crafting tabs remain unobstructed"
+            ]
+          }
+        },
         {
           "version_name": "0.9.4-beta.3",
           "version_code": 3,
@@ -3431,7 +3468,7 @@
         }
       ],
       "added": "2026-12-19",
-      "updated": "2026-12-19",
+      "updated": "2026-12-24",
       "poster": "apps/cube-world-alpha/steam-hero.jpg"
     },
     {
@@ -4023,7 +4060,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1798061053,
+  "seq": 1798070966,
   "help": [
     {
       "title": "Установка на Android",
