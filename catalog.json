@@ -3355,11 +3355,11 @@
       "description_en": "Unofficial single-player beta of an Android port of Cube World Alpha. Free offline play with touch controls, character and world creation, and local saves. This work-in-progress beta may contain bugs and incomplete gameplay compatibility. Multiplayer has not been verified. The cover and first four screenshots come from Picroma’s official PC listing on Steam. The last two screenshots show this Android port.",
       "developer": "Мастерская Левши (оригинальная игра — Picroma; код реконструкции — voximity/cw-decomp)",
       "status": "ready",
-      "version_name": "0.9.5-beta.4",
-      "version_code": 4,
+      "version_name": "0.9.6-beta.5",
+      "version_code": 5,
       "min_sdk": 28,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/cube-world-alpha-v0.9.5-beta.4/cube-world-alpha-0.9.5-beta.4.apk",
-      "sha256": "d00d06bf544f3a8c68fdb33a2b03c5d19e3f8f05cecd837bd095170c1ec625d2",
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/cube-world-alpha-v0.9.6-beta.5/cube-world-alpha-0.9.6-beta.5.apk",
+      "sha256": "990615b78afc7607f38cc2492376f6dc61b817a291943848c36bf6c797cd3d8a",
       "size": 75986542,
       "icon": "apps/cube-world-alpha/icon.png",
       "screenshots": [
@@ -3370,8 +3370,39 @@
         "apps/cube-world-alpha/shot1.png",
         "apps/cube-world-alpha/shot2.png"
       ],
-      "changelog": "Изменено: Крупный мобильный интерфейс и переработанное сенсорное управление с иконками, крупным стиком и увеличенным HUD. Добавлено: Кнопка уклонения (кувырка) и кнопки боевых навыков 1–3; выбор размера интерфейса теперь масштабирует и сенсорные кнопки. Исправлено: Убрана ложная надпись «Загружаем местность...» поверх карты мира и перекрытия панелей с кнопкой «Закрыть».",
+      "changelog": "Изменено: Все кнопки управления и элементы HUD прижаты к краям экрана — центр полностью открыт для геймплея; Сумка с 12 слотами экипировки и Крафт разложены широко по горизонтали с крупными 3D-иконками предметов и читаемым шрифтом подсказок. Исправлено: Убраны скачки масштаба HUD при открытии и закрытии Сумки, Крафта и Навыков.",
       "history": [
+        {
+          "version_name": "0.9.6-beta.5",
+          "version_code": 5,
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/cube-world-alpha-v0.9.6-beta.5/cube-world-alpha-0.9.6-beta.5.apk",
+          "sha256": "990615b78afc7607f38cc2492376f6dc61b817a291943848c36bf6c797cd3d8a",
+          "size": 75986542,
+          "changelog": "Изменено: Все кнопки управления и элементы HUD прижаты к краям экрана — центр полностью открыт для геймплея; Сумка с 12 слотами экипировки и Крафт разложены широко по горизонтали с крупными 3D-иконками предметов и читаемым шрифтом подсказок. Исправлено: Убраны скачки масштаба HUD при открытии и закрытии Сумки, Крафта и Навыков.",
+          "date": "2026-12-24",
+          "changes": {
+            "changed": [
+              "Все сенсорные кнопки, стик, блок 1–3/Зелье (2×2), верхняя панель и миникарта прижаты к краям экрана — весь центр свободен для обзора и боя",
+              "Широкоэкранная раскладка Сумки (ячейки + все 12 слотов экипировки рядом) и Крафта (рецепты + предпросмотр рядом)",
+              "Увеличены 3D-модели предметов в ячейках (+60%) и шрифт описаний/подсказок предметов, рецептов и навыков"
+            ],
+            "fixed": [
+              "Единый постоянный масштаб HUD: интерфейс больше не прыгает и не сжимается при открытии и закрытии Сумки, Крафта и Навыков",
+              "Подсказки предметов и сравнения «Currently equipped» теперь всегда умещаются в кадре и легко читаются"
+            ]
+          },
+          "changes_en": {
+            "changed": [
+              "Anchored all touch buttons, thumbstick, compact 2×2 Skills 1–3 / Potion pad, top bar, and minimap tightly to screen edges so center gameplay stays unobstructed",
+              "Side-by-side widescreen layout for Bag + all 12 Equipment slots and Crafting list + Blueprint Preview",
+              "Enlarged 3D item models inside bag/craft cells (+60%) and scaled up item tooltips, recipe labels, and skill text for mobile readability"
+            ],
+            "fixed": [
+              "Unified constant HUD scale eliminates shrinking/resizing jumps when opening or closing Bag, Crafting, and Skills",
+              "Clamped item and 'Currently equipped' comparison tooltips inside the viewport so stats never clip off-screen"
+            ]
+          }
+        },
         {
           "version_name": "0.9.5-beta.4",
           "version_code": 4,
@@ -4060,7 +4091,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1798070966,
+  "seq": 1798071973,
   "help": [
     {
       "title": "Установка на Android",
