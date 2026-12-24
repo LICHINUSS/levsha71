@@ -3355,12 +3355,12 @@
       "description_en": "Unofficial single-player beta of an Android port of Cube World Alpha. Free offline play with touch controls, character and world creation, and local saves. This work-in-progress beta may contain bugs and incomplete gameplay compatibility. Multiplayer has not been verified. The cover and first four screenshots come from Picroma’s official PC listing on Steam. The last two screenshots show this Android port.",
       "developer": "Мастерская Левши (оригинальная игра — Picroma; код реконструкции — voximity/cw-decomp)",
       "status": "ready",
-      "version_name": "0.9.6-beta.5",
-      "version_code": 5,
+      "version_name": "0.9.7-beta.6",
+      "version_code": 6,
       "min_sdk": 28,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/cube-world-alpha-v0.9.6-beta.5/cube-world-alpha-0.9.6-beta.5.apk",
-      "sha256": "990615b78afc7607f38cc2492376f6dc61b817a291943848c36bf6c797cd3d8a",
-      "size": 75986542,
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/cube-world-alpha-v0.9.7-beta.6/cube-world-alpha-0.9.7-beta.6.apk",
+      "sha256": "4f6234db1c01d12aa4fe2187bf60c7240ca141a7ea5f13b0a610a8d3bb3fa2b4",
+      "size": 76031598,
       "icon": "apps/cube-world-alpha/icon.png",
       "screenshots": [
         "apps/cube-world-alpha/steam-village.jpg",
@@ -3370,8 +3370,43 @@
         "apps/cube-world-alpha/shot1.png",
         "apps/cube-world-alpha/shot2.png"
       ],
-      "changelog": "Изменено: Все кнопки управления и элементы HUD прижаты к краям экрана — центр полностью открыт для геймплея; Сумка с 12 слотами экипировки и Крафт разложены широко по горизонтали с крупными 3D-иконками предметов и читаемым шрифтом подсказок. Исправлено: Убраны скачки масштаба HUD при открытии и закрытии Сумки, Крафта и Навыков.",
+      "changelog": "Добавлено: Все недостающие действия ПК Alpha в выдвижной панели «Доп.» у верхнего края (Фонарь, Планёр/лодка, Питомец, Лазать, Красться, Колесо зелий Tab, Чат и команды /name и /namepet, Имена существ и Справка F1); Панорамирование карты мира 1 пальцем и переключение «Двигать / Вращать»; Сенсорная адаптация городских NPC-панелей (Магазин «Купить / Продать», Кастомизация оружия «Ставить куб / Вращать 3D», Опознание, Адаптация, сброс очков «−1» в Навыках); Расширенные настройки прямо в игре (дальность прорисовки, чувствительность обзора, инверсия Y, лимит FPS и вход во «Все настройки ПК Alpha»).",
       "history": [
+        {
+          "version_name": "0.9.7-beta.6",
+          "version_code": 6,
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/cube-world-alpha-v0.9.7-beta.6/cube-world-alpha-0.9.7-beta.6.apk",
+          "sha256": "4f6234db1c01d12aa4fe2187bf60c7240ca141a7ea5f13b0a610a8d3bb3fa2b4",
+          "size": 76031598,
+          "changelog": "Добавлено: Все недостающие действия ПК Alpha в выдвижной панели «Доп.» у верхнего края (Фонарь, Планёр/лодка, Питомец, Лазать, Красться, Колесо зелий Tab, Чат и команды /name и /namepet, Имена существ и Справка F1); Панорамирование карты мира 1 пальцем и переключение «Двигать / Вращать»; Сенсорная адаптация городских NPC-панелей (Магазин «Купить / Продать», Кастомизация оружия «Ставить куб / Вращать 3D», Опознание, Адаптация, сброс очков «−1» в Навыках); Расширенные настройки прямо в игре (дальность прорисовки, чувствительность обзора, инверсия Y, лимит FPS и вход во «Все настройки ПК Alpha»).",
+          "date": "2026-12-24",
+          "changes": {
+            "added": [
+              "Выдвижная верхняя панель «Доп.» (свёрнута по умолчанию, центр экрана чист): Фонарь (F), Планёр/лодка (G), Питомец (T), переключатели Лазать (LCtrl) и Красться (LShift), Колесо зелий (Tab), Чат и команды (/name, /namepet), Имена существ (V) и Справка (F1)",
+              "Сенсорное колесо зелий (Tab) с кнопками «◀ / Выбрать / Исп. / ▶ / Готово» и запуском по долгому нажатию на «Зелье»",
+              "Панорамирование карты мира 1 пальцем, переключение «Двигать / Вращать», тап для телепорта и 2 пальца для масштаба",
+              "Сенсорная адаптация городских NPC-панелей: «Купить / Продать» в магазине, «Выбрать оружие» и «Ставить куб / Вращать 3D» в кастомизации, «Выбрать предмет» у опознания и адаптации, режим «+1 очко / −1 убрать» в навыках",
+              "Расширенное меню настроек прямо в игре: дальность прорисовки (25–100%), чувствительность обзора (50–200%), инверсия оси Y, лимит FPS (30/60/Макс), громкость, масштаб HUD и прямой вход во «Все настройки ПК Alpha»"
+            ],
+            "changed": [
+              "Увеличены шрифты и 3D-иконки в панелях опознания, адаптации и кастомизации оружия",
+              "Нижние кнопки меню («Сохранить и в меню», «Сохранить и выйти», «Продолжить») закреплены в одну ровную строку без обрезки"
+            ]
+          },
+          "changes_en": {
+            "added": [
+              "Collapsible top-edge 'More' bar (hidden by default to keep gameplay clear): Lamp (F), Glider/Boat (G), Call Pet (T), Climb (LCtrl) & Sneak (LShift) toggles, Quick-Item Wheel (Tab), Chat & commands (/name, /namepet), Nameplates (V), and Help overlay (F1)",
+              "Touch Quick-Item Wheel (Tab) with Prev/Use/Next/Done controls and long-press access on the Potion button",
+              "One-finger World Map panning, Pan/Rotate mode toggle, tap-to-teleport, and two-finger pinch zoom",
+              "Touch adaptation for city NPC panels: Buy/Sell in Shop, Select Weapon & Place/Rotate 3D in Weapon Customization, Select Item in Identification & Adaption, and +1/−1 point toggle in Skills",
+              "Expanded in-game Settings: Render Distance (25–100%), Look Sensitivity (50–200%), Invert Y Axis, FPS Limit (30/60/Max), Volume, UI Scale, and direct access to full native PC Alpha Options"
+            ],
+            "changed": [
+              "Enlarged fonts and 3D icons across Identification, Adaption, and Weapon Customization panels",
+              "Pinned Menu action buttons into a single unclipped footer row on landscape phones"
+            ]
+          }
+        },
         {
           "version_name": "0.9.6-beta.5",
           "version_code": 5,
@@ -4091,7 +4126,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1798071973,
+  "seq": 1798074810,
   "help": [
     {
       "title": "Установка на Android",
