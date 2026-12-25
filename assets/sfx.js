@@ -113,6 +113,7 @@ const Prefs = {
       consoleFavorites: p.consoleFavorites,
       consoleRecent: p.consoleRecent.slice(0, 5),
       theme: p.theme,
+      palette: p.palette || "CLASSIC",
       lang: (Lavka.lang || "ru").toUpperCase(),
       unlocked: p.unlocked,
       updatedAt: p.updatedAt || Date.now(),
@@ -163,6 +164,7 @@ const Prefs = {
         if (["XMB", "LAVKA"].includes(d.consoleSoundPack)) patch.consoleSoundPack = d.consoleSoundPack;
         if (typeof d.consoleOledDim === "boolean") patch.consoleOledDim = d.consoleOledDim;
         if (["SYSTEM", "LIGHT", "DARK"].includes(d.theme)) patch.theme = d.theme;
+        if (["CLASSIC", "OBSIDIAN", "PRYANIK", "KREMLIN", "FOREST"].includes(d.palette)) patch.palette = d.palette;
         if (["RU", "EN"].includes(d.lang)) patch.lang = d.lang;
         patch.updatedAt = remoteAt || Date.now();
       }

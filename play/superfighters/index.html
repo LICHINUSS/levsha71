@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: https://rzrdanmylecmkafgekye.supabase.co wss://rzrdanmylecmkafgekye.supabase.co; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Superfighters — Лавка Левши</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -39,7 +41,7 @@
   </div>
 
   <div id="web-bar" style="position:fixed;top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));z-index:22;display:flex;flex-direction:column;align-items:flex-end;gap:4px;opacity:0.84">
-    <a class="sf-pill" href="../../app.html#superfighters" style="text-decoration:none;color:#ffd447">← ЛАВКА</a>
+    <a class="sf-pill" href="../../app.html?id=superfighters" style="text-decoration:none;color:#ffd447">← ЛАВКА</a>
     <div style="display:flex;gap:4px"><button type="button" class="sf-pill" id="wb-ratio">ПОЛЯ</button><button type="button" class="sf-pill" id="wb-fs">⛶</button><button type="button" class="sf-pill" id="wb-mute">🔊</button></div>
   </div>
   <!-- Top-left quick bar -->

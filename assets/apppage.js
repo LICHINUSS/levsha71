@@ -80,8 +80,8 @@ const AppPage = {
   },
   _dlStem(a) {
     const file = (a.apk || "").split("/").pop() || "";
-    const i = file.lastIndexOf("-");
-    return i > 0 ? file.slice(0, i) : a.id;
+    const m = file.match(/^(.+?)-\d+\.\d+.*\.apk$/i);
+    return m ? m[1] : a.id;
   },
 
   async render(page, id, opts = {}) {
@@ -122,7 +122,7 @@ const AppPage = {
         <div id="factRating"><b>${r && r.count ? Lavka.ratingHtml(r) : "—"}</b><span>${r && r.count ? Lavka.t("reviews", { n: r.count }) : Lavka.t("f_rating")}</span></div>
         <div><b>${Lavka.fmtSize(a.size) || "—"}</b><span>${Lavka.t("f_size")}</span></div>
         <div id="factDl"><b>—</b><span>${Lavka.t("downloads_lbl")}</span></div>
-        <div><b>${(() => { const ms = a.min_sdk || 24; return ms >= 26 ? "8+" : ms >= 24 ? "7+" : ms >= 23 ? "6+" : "5+"; })()}</b><span>${Lavka.t("f_android")}</span></div>
+        <div><b>${(() => { const ms = a.min_sdk || 24; return ms >= 29 ? "10+" : ms >= 28 ? "9+" : ms >= 26 ? "8+" : ms >= 24 ? "7+" : ms >= 23 ? "6+" : "5+"; })()}</b><span>${Lavka.t("f_android")}</span></div>
       </div>
       ${(a.lands || []).length ? `<section><h2>${Lavka.t("app_lands")}</h2><div class="lands" tabindex="0" role="region" aria-label="${Lavka.t("app_lands")}">${a.lands.map(l =>
         `<figure><img src="${Lavka.esc(Lavka.safeUrl(Lavka.liveOk() ? l.anim || l.still : l.still || l.anim))}" alt="${Lavka.esc(Lavka.L(l, "name"))}"

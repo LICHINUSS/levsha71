@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Jacksmith — Лавка Левши</title>
@@ -25,7 +27,7 @@
 <body>
   <main id="stage" aria-label="Jacksmith"></main>
   <div id="web-bar" style="position:fixed;top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));z-index:22;display:flex;flex-direction:column;align-items:flex-end;gap:4px;opacity:0.84">
-    <a class="wb-pill" href="../../app.html#jacksmith" style="color:#ffd447">← ЛАВКА</a>
+    <a class="wb-pill" href="../../app.html?id=jacksmith" style="color:#ffd447">← ЛАВКА</a>
     <div style="display:flex;gap:4px">
       <button type="button" class="wb-pill" id="wb-ratio">ПОЛЯ</button>
       <button type="button" class="wb-pill" id="wb-fs">⛶</button>

@@ -61,11 +61,7 @@ const Ideas = {
   state: { cat: "", status: "", sort: "top", q: "" },
   cache: new Map(),          // id → идея (из списка или ящика мастера)
 
-  install() {
-    let id = Lavka.store("install_id");
-    if (!id) { id = crypto.randomUUID ? crypto.randomUUID() : String(Date.now()); Lavka.store("install_id", id); }
-    return id;
-  },
+  install() { return Lavka.installId(); },
   isMaster() { return !!(App.me && App.info && App.info.is_master); },
   device() {
     const ua = navigator.userAgent, p = Lavka.platform();
@@ -145,9 +141,13 @@ const Ideas = {
     } catch (e) { /* без этого блока */ }
   },
   async mine() {
-    const list = await App.rpc("my_ideas", App.me ? App.auth() : { p_install: this.install() });
-    App.page(App.head(w("i_mine"), "#ideas") + (list.length ? list.map(i => this.card(i)).join("") : `<p class="empty">${w("i_empty")}</p>`));
-    this.bindVotes();
+    try {
+      const list = await App.rpc("my_ideas", App.me ? App.auth() : { p_install: this.install() });
+      App.page(App.head(w("i_mine"), "#ideas") + (list.length ? list.map(i => this.card(i)).join("") : `<p class="empty">${w("i_empty")}</p>`));
+      this.bindVotes();
+    } catch (e) {
+      App.page(App.head(w("i_mine"), "#ideas") + `<p class="empty">${esc(e.message)}</p>`);
+    }
   },
 
   // ---------- форма ----------
@@ -192,7 +192,13 @@ const Ideas = {
   },
   /** Скриншот: не больше 1280 px по большей стороне, JPEG до ~190 КБ; заново нарисованная картинка — без EXIF. */
   async shrink(file) {
-    const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = URL.createObjectURL(file); });
+    const objUrl = URL.createObjectURL(file);
+    let img;
+    try {
+      img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = objUrl; });
+    } finally {
+      URL.revokeObjectURL(objUrl);
+    }
     let k = Math.min(1, 1280 / Math.max(img.width, img.height));
     for (let tries = 0; tries < 6; tries++, k *= 0.8) {
       const c = document.createElement("canvas");

@@ -20,8 +20,8 @@ const INSTALL = {
       ru: { t: "Только Samsung", p: "Если установка запрещена: Настройки → Безопасность и конфиденциальность → «Автоблокировщик» — выключите на время установки." },
       en: { t: "Samsung only", p: "If installing is blocked: Settings → Security and privacy → “Auto Blocker” — turn it off while installing." } },
     { img: "a6_done.svg",
-      ru: { t: "Готово!", p: "В лавке нажимайте «Установить» у игр. Новые версии лавка поставит сама — ночью по Wi-Fi." },
-      en: { t: "Done!", p: "In the shop, tap “Install” on any game. The shop installs new versions by itself — at night on Wi-Fi." } },
+      ru: { t: "Готово!", p: "В лавке нажимайте «Установить» у игр. Новые версии лавка скачает и подготовит ночью по Wi-Fi, а потом попросит подтвердить установку." },
+      en: { t: "Done!", p: "In the shop, tap “Install” on any game. The shop downloads and prepares new versions at night on Wi-Fi, then asks you to confirm the install." } },
   ],
   iphone: [
     { img: "i1_safari.svg",

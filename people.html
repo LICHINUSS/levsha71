@@ -73,15 +73,20 @@ const x = (k) => (TX[Lavka.lang] || TX.ru)[k];
 async function render() {
   for (const k of ["h1", "sub", "note", "h2", "ps", "go"]) $(k).textContent = x(k);
   document.title = x("h1") + " — " + Lavka.t("brand");
-  const [st, dl, list] = await Promise.all([Lavka.rpc("stats_public").catch(() => null), Lavka.downloads(),
-    Lavka.rpc("people", { p_limit: 50 }).catch(() => [])]);
-  $("stats").innerHTML = st ? [[st.online, x("online")], [st.online_players, x("playing")], [st.registered, x("reg")], [dl, x("dl")],
-    [st.installs, x("inst")], [st.groups, x("groups")]].filter(c => c[0] != null).map(c => `<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join("") : "";
+  const [st, dl, uniq, list] = await Promise.all([
+    Lavka.rpc("stats_public").catch(() => null),
+    Lavka.downloads().catch(() => null),
+    Lavka.uniqueDownloads().catch(() => null),
+    Lavka.rpc("people", { p_limit: 50 }).catch(() => [])
+  ]);
+  const dlShow = (uniq && uniq.total_unique != null) ? (dl != null ? `${Number(uniq.total_unique)} / ${Math.max(Number(dl), Number(uniq.total_unique))}` : Number(uniq.total_unique)) : dl;
+  $("stats").innerHTML = st ? [[Number(st.online || 0), x("online")], [Number(st.online_players || 0), x("playing")], [Number(st.registered || 0), x("reg")], [dlShow, x("dl")],
+    [Number(st.installs || 0), x("inst")], [Number(st.groups || 0), x("groups")]].filter(c => c[0] != null).map(c => `<div><b>${Lavka.esc(String(c[0]))}</b><span>${Lavka.esc(c[1])}</span></div>`).join("") : "";
   const loc = Lavka.lang === "ru" ? "ru-RU" : "en-GB";
   $("list").innerHTML = list.length ? `<div class="list">${list.map(p => `<a class="row" href="me.html#player/${encodeURIComponent(p.player_id)}">
     <span class="av f-${Lavka.esc(p.frame || "")}" style="--s:44px"><img class="px" src="assets/av/${/^[a-z]+$/.test(p.avatar) ? p.avatar : "levsha"}.png" alt=""></span>
     <span class="grow"><b>${Lavka.esc(p.nick)}</b>${p.status_text ? `<span class="muted">${Lavka.esc(p.status_text)}</span>` : ""}
-    <small class="muted">${p.league ? `<span class="lg lg-${Lavka.esc(p.league)}">${x("lg")[p.league] || ""}</span> · ` : ""}${x("pf")[p.platform] || "Android"} · ${x("since").replace("{d}", new Date(p.since).toLocaleDateString(loc, { month: "long", year: "numeric" }))}</small></span>
+    <small class="muted">${p.league ? `<span class="lg lg-${Lavka.esc(p.league)}">${Object.hasOwn(x("lg"), p.league) ? x("lg")[p.league] : ""}</span> · ` : ""}${Object.hasOwn(x("pf"), p.platform) ? x("pf")[p.platform] : "Android"} · ${x("since").replace("{d}", new Date(p.since).toLocaleDateString(loc, { month: "long", year: "numeric" }))}</small></span>
     ${typeof HeroLook === "object" ? HeroLook.img(p.look, 40) : ""}</a>`).join("")}</div>`
     : `<p class="empty">${x("empty")}</p>`;
   if (typeof HeroLook === "object") HeroLook.fill($("list"));

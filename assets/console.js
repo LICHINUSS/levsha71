@@ -101,6 +101,7 @@ const ConsoleOS = {
     clearInterval(this._clockIv);
     clearTimeout(this._idleTm);
     removeEventListener("keydown", this._onKeyBound);
+    if (this._bgResize) { removeEventListener("resize", this._bgResize); this._bgResize = null; }
     if (this._el) { this._el.remove(); this._el = null; }
     document.body.classList.remove("console-active");
     if (typeof Prefs !== "undefined") Prefs.set({ consoleMode: false });
@@ -161,17 +162,19 @@ const ConsoleOS = {
       : mode === "PS3" ? "PLAYSTATION 3"
       : mode === "SWITCH" ? this.tx("Запуск программы…", "Starting software…")
       : this.tx("Запуск…", "Launching…");
-    gb.innerHTML = `${art && (mode === "PS5" || mode === "PS4") ? `<div class="gb-bg" style="background-image:url('${esc(art)}')"></div>` : ""}
+    gb.innerHTML = `${art && (mode === "PS5" || mode === "PS4") ? `<div class="gb-bg" style="background-image:url('${esc(Lavka.safeUrl(art))}')"></div>` : ""}
       ${mode === "PS3" ? `<div class="gb-sweep"></div>` : ""}
       ${mode === "SWITCH" ? `<div class="gb-ring"></div>` : ""}
-      <img class="gb-icon" src="${esc(a.icon)}" alt="">
+      <img class="gb-icon" src="${esc(Lavka.safeUrl(a.icon))}" alt="">
       <h2>${esc(Lavka.L(a, "name"))}</h2>
       <small class="muted">${esc(sub)}</small>`;
     this._el.appendChild(gb);
     setTimeout(() => {
       gb.remove();
-      if (a.web) location.href = a.web;
-      else if (Lavka.platform() === "android" && a.apk) { if (Lavka.recordDownload) Lavka.recordDownload(a.id); location.href = a.apk; }
+      const webUrl = Lavka.safeUrl(a.web);
+      const apkUrl = Lavka.safeUrl(a.apk);
+      if (webUrl) location.href = webUrl;
+      else if (Lavka.platform() === "android" && apkUrl) { if (Lavka.recordDownload) Lavka.recordDownload(a.id); location.href = apkUrl; }
       else this.go("hub", a.id, 0);
     }, 680);
   },
@@ -186,6 +189,7 @@ const ConsoleOS = {
     const cv = wrap.querySelector("canvas");
     const resize = () => { cv.width = innerWidth; cv.height = innerHeight; };
     resize();
+    addEventListener("resize", resize);
     const ctx = cv.getContext("2d");
     if (typeof Sfx !== "undefined") Sfx.boot(era);
 
@@ -196,6 +200,7 @@ const ConsoleOS = {
       if (closed) return;
       closed = true;
       cancelAnimationFrame(raf);
+      removeEventListener("resize", resize);
       wrap.remove();
       this._introStop = null;
     };
@@ -674,7 +679,8 @@ const ConsoleOS = {
       const curBg = r.querySelector(`[data-ps5bg="${this._ps5BgSlot}"]`);
       const nextBg = r.querySelector(`[data-ps5bg="${nextSlot}"]`);
       if (nextBg) {
-        nextBg.style.backgroundImage = `url('${nextArt.replace(/'/g, "\\'")}')`;
+        const safeArt = Lavka.safeUrl(nextArt);
+        if (safeArt) nextBg.style.backgroundImage = `url('${safeArt.replace(/['\\]/g, "\\$&")}')`;
         nextBg.classList.add("on");
       }
       if (curBg) curBg.classList.remove("on");
@@ -796,6 +802,9 @@ const ConsoleOS = {
           <button class="con-chip" data-cset-pack>${this.tx("Набор", "Pack")}: ${p.consoleSoundPack}</button>
           <button class="con-chip" data-cset-oled>OLED: ${p.consoleOledDim ? "ON" : "OFF"}</button>
         </div></div>
+      <div class="con-panel"><b>${this.tx("Палитра мастерской", "Workshop palette")}</b>
+        <div class="con-tabs" style="margin-top:8px">${[["CLASSIC", w("pal_classic")], ["OBSIDIAN", w("pal_obsidian")], ["PRYANIK", w("pal_pryanik")], ["KREMLIN", w("pal_kremlin")], ["FOREST", w("pal_forest")]].map(([k, t]) =>
+          `<button class="con-chip${(p.palette || "CLASSIC") === k ? " focus" : ""}" data-cset-pal="${k}">${t}</button>`).join("")}</div></div>
       <div class="con-panel"><b>${this.tx("Язык и экран", "Language & Display")}</b>
         <div class="con-tabs" style="margin-top:8px">
           <button class="con-chip" data-cset-lang="${Lavka.lang === "ru" ? "EN" : "RU"}">${Lavka.lang === "ru" ? "Русский → EN" : "English → RU"}</button>
@@ -1034,6 +1043,7 @@ const ConsoleOS = {
       this._playOk(); this.render();
     };
     for (const b of r.querySelectorAll("[data-cset-acc]")) b.onclick = () => { Prefs.set({ consoleAccent: b.dataset.csetAcc }); this._playOk(); this.render(); };
+    for (const b of r.querySelectorAll("[data-cset-pal]")) b.onclick = () => { Prefs.set({ palette: b.dataset.csetPal }); this._playOk(); this.render(); };
     const ss = r.querySelector("[data-cset-sfx]"); if (ss) ss.onclick = () => { Prefs.set({ sound: !Prefs.get().sound }); this.render(); };
     const sv = r.querySelector("[data-cset-vib]"); if (sv) sv.onclick = () => { Prefs.set({ vibration: !Prefs.get().vibration }); this._playOk(); this.render(); };
     const sp = r.querySelector("[data-cset-pack]"); if (sp) sp.onclick = () => { Prefs.set({ consoleSoundPack: Prefs.get().consoleSoundPack === "XMB" ? "LAVKA" : "XMB" }); this._playOk(); this.render(); };
@@ -1049,7 +1059,21 @@ const ConsoleOS = {
     if (sq) {
       sq.focus();
       sq.selectionStart = sq.selectionEnd = sq.value.length;
-      sq.oninput = () => { this._sq = sq.value; this.render(); };
+      sq.oninput = () => {
+        this._sq = sq.value;
+        const cards = r.querySelector(".con-cards");
+        if (!cards) { this.render(); return; }
+        const q = (this._sq || "").toLowerCase();
+        const fk = this._sf || "all";
+        const list = this.apps().filter(a => (fk === "all" || (fk === "web" ? !!a.web : (a.category || "games") === fk))
+          && (!q || [a.name, a.name_en, a.tagline, a.tagline_en].some(x => (x || "").toLowerCase().includes(q))));
+        cards.innerHTML = list.map(a => `<div class="con-panel" style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;gap:10px;align-items:center"><img src="${esc(a.icon)}" width="48" height="48" style="border-radius:12px" alt="">
+          <b class="grow">${esc(Lavka.L(a, "name"))}</b></div>
+          <div class="btns"><button class="con-btn" data-launch="${esc(a.id)}">▶</button>
+          <button class="con-btn ghost" data-hub="${esc(a.id)}">${this.tx("Обзор", "Hub")}</button></div></div>`).join("");
+        this.bindHandlers(cards);
+      };
     }
     for (const b of r.querySelectorAll("[data-csf]")) b.onclick = () => { this._sf = b.dataset.csf; this._playMove(0, 4); this.render(); };
   },
@@ -1166,6 +1190,9 @@ const ConsoleOS = {
     if (era === "PS1" || era === "SWITCH") return;
     const fit = () => { cv.width = innerWidth; cv.height = innerHeight; };
     fit();
+    if (this._bgResize) removeEventListener("resize", this._bgResize);
+    this._bgResize = fit;
+    addEventListener("resize", fit);
     const ctx = cv.getContext("2d");
     const orbs = Array.from({ length: 7 }, (_, i) => ({ ang: (i / 7) * Math.PI * 2, r: 92 + (i % 2) * 38 }));
     const stars = Array.from({ length: 54 }, () => ({ x: Math.random(), y: Math.random(), s: 1.3 + Math.random() * 1.9, sp: 0.012 + Math.random() * 0.02 }));
@@ -1199,7 +1226,10 @@ const ConsoleOS = {
     };
 
     const loop = (t) => {
-      if (!this.active || !document.body.contains(cv)) return;
+      if (!this.active || !document.body.contains(cv)) {
+        if (this._bgResize === fit) { removeEventListener("resize", fit); this._bgResize = null; }
+        return;
+      }
       const dt = Math.min(0.05, (t - lastT) / 1000);
       lastT = t;
       this._bgSurge = Math.max(0, this._bgSurge - dt * 2.1);

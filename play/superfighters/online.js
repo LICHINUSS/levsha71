@@ -140,6 +140,7 @@
   let lobbyHb = 0;
   let lobbyReady = false;
   let adTimer = 0;
+  let guestJoinRetryTimer = 0;
   const openRooms = new Map();
   let pendingInvite = null;
 
@@ -1979,6 +1980,7 @@
             if (pEl) pEl.hidden = !d.v;
           } else if (d.t === "swap_host" && d.code) {
             const targetCode = String(d.code);
+            if (!/^\d{4}$/.test(targetCode)) return;
             setStatus("Меняемся ролями — теперь вы Хост!");
             startHostWithCode(targetCode, () => {
               broadcastRoom({ type: "host_ready" });
@@ -2347,8 +2349,9 @@
       return;
     }
     lanGuestDecoding = true;
-    const u8 = base64ToU8(b64);
-    if (u8.length < 4 || u8[0] !== 0x01) { lanGuestDecoding = false; return; }
+    let u8;
+    try { u8 = base64ToU8(b64); } catch (_) { lanGuestDecoding = false; return; }
+    if (!u8 || u8.length < 4 || u8[0] !== 0x01) { lanGuestDecoding = false; return; }
     const mime = u8[1] === 0 ? "image/webp" : "image/jpeg";
     const blob = new Blob([u8.subarray(2)], { type: mime });
     const draw = (img) => {
@@ -2613,10 +2616,12 @@
       setStatus(`Ищем комнату ${code}…`);
       sendGuestJoin();
       let tries = 0;
-      const retry = window.setInterval(() => {
+      if (guestJoinRetryTimer) { window.clearInterval(guestJoinRetryTimer); guestJoinRetryTimer = 0; }
+      guestJoinRetryTimer = window.setInterval(() => {
         tries++;
         if (role !== "guest" || transport !== "rtc" || peerConnected || guestPc || tries > 8) {
-          window.clearInterval(retry);
+          window.clearInterval(guestJoinRetryTimer);
+          guestJoinRetryTimer = 0;
           return;
         }
         sendGuestJoin();
@@ -2626,6 +2631,8 @@
 
   function disconnect(silent = false) {
     guestManualLeave = true;
+    if (guestJoinRetryTimer) { window.clearInterval(guestJoinRetryTimer); guestJoinRetryTimer = 0; }
+    if (lanAudioCtx) { try { lanAudioCtx.close(); } catch (_) {} lanAudioCtx = null; lanNextAudioAt = 0; }
     if (adTimer) { window.clearInterval(adTimer); adTimer = 0; }
     if (!silent && role === "host" && transport === "rtc") unpublishRoomAd();
     if (!silent && role !== "none" && transport === "rtc") {

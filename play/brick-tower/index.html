@@ -3,6 +3,8 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover">
+		<meta name="referrer" content="no-referrer">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: https://rzrdanmylecmkafgekye.supabase.co https://lichinuss.github.io; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 		<title>Brick Tower</title>
 		<!-- Своя стартовая страница «Кирпичной башни»: та же синяя пластина, что у заставки в игре, полоса из кирпичиков
 		     и понятные слова (сколько скачано, что происходит дальше). Шаблон Godot: подстановки заполняет экспорт. -->
@@ -50,7 +52,7 @@ body { color: white; background-color: #1a6ae0; overflow: hidden; touch-action: 
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<meta name="theme-color" content="#1a6ae0"><script>addEventListener('DOMContentLoaded',function(){if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone))return;var a=document.createElement('a');a.href='../../';a.textContent='‹ Лавка';a.style.cssText='position:fixed;left:10px;top:10px;z-index:9;padding:6px 12px;border-radius:99px;background:rgba(26,13,7,.75);color:#FBE2B8;font:700 15px sans-serif;text-decoration:none';document.body.appendChild(a)})</script>
+<meta name="theme-color" content="#1a6ae0"><script>addEventListener('DOMContentLoaded',function(){if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone))return;var a=document.createElement('a');a.href='../../';a.textContent='‹ Лавка';a.style.cssText='position:fixed;left:max(10px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));z-index:9;padding:6px 12px;border-radius:99px;background:rgba(26,13,7,.75);color:#FBE2B8;font:700 15px sans-serif;text-decoration:none';document.body.appendChild(a)})</script>
 	</head>
 	<body>
 		<canvas id="canvas">

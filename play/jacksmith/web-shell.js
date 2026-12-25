@@ -6,13 +6,6 @@
   let modeIdx = 0;
   let muted = false;
 
-  // On desktop mouse+keyboard, start with touch buttons hidden by default unless user explicitly chose a mode
-  if (window.matchMedia && window.matchMedia("(pointer: fine)").matches && !window.localStorage.getItem("sf_ui_controls_v2")) {
-    window.addEventListener("DOMContentLoaded", () => {
-      window.setTimeout(() => window.sfControls?.setMode("off"), 60);
-    });
-  }
-
   function initBar() {
     const bar = document.getElementById("web-bar");
     if (!bar) return;

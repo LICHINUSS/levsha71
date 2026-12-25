@@ -169,7 +169,7 @@ details.ver[open] summary::before { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
 /* Окно-подсказка «Добавить на экран» (iPhone) */
-.sheet { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; max-width: 520px; margin: 0 auto;
+.sheet { position: fixed; left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); z-index: 40; max-width: 520px; margin: 0 auto;
          background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 20px; padding: 14px 16px; box-shadow: 0 16px 40px rgba(0, 0, 0, .35); }
 .sheet .x { float: right; border: 0; background: var(--surface2); color: var(--text); border-radius: 50%; width: 30px; height: 30px; cursor: pointer; font-size: 16px; }
 
@@ -321,3 +321,19 @@ details.devnotes[open] summary::after { transform: rotate(90deg); }
 .zprev { left: 10px; }
 .znext { right: 10px; }
 .zcnt { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); background: rgba(20, 11, 7, .75); color: #fff; border-radius: 99px; padding: 3px 12px; font: 800 13px Nunito, sans-serif; }
+
+/* 6.0: дополнительные палитры мастерской доступны на всех страницах сайта */
+:root[data-palette="obsidian"] { --bg: #F4F2F6; --surface: #FEFEFF; --surface2: #EAE6EF; --border: #D6CEDF; --text: #1B1523; --text2: #665A73; --gold-text: #8A5E06; }
+:root[data-palette="pryanik"] { --bg: #FDF2DF; --surface: #FFFAF2; --surface2: #F7E5C9; --border: #E5C99E; --text: #33180A; --text2: #8C5327; --gold-text: #8F5906; }
+:root[data-palette="kremlin"] { --bg: #FBF1F0; --surface: #FFFCFC; --surface2: #F5E3E1; --border: #E6C8C4; --text: #2E1015; --text2: #894B53; --gold-text: #9A3024; }
+:root[data-palette="forest"] { --bg: #F2F7F1; --surface: #FCFFFC; --surface2: #E3EFE2; --border: #C8DEC8; --text: #14261C; --text2: #486D57; --gold-text: #236E41; }
+:root[data-theme="dark"][data-palette="obsidian"] { --bg: #09070B; --surface: #131018; --surface2: #1D1824; --border: #2F283B; --text: #F6F1EA; --text2: #B5A7BD; --gold-text: #F7C348; }
+:root[data-theme="dark"][data-palette="pryanik"] { --bg: #1A0F07; --surface: #26160B; --surface2: #351F10; --border: #4D2E18; --text: #FFF0D9; --text2: #DAB183; --gold-text: #FFC94A; }
+:root[data-theme="dark"][data-palette="kremlin"] { --bg: #160A0D; --surface: #221116; --surface2: #301820; --border: #4B2531; --text: #F9EAE7; --text2: #D2A4AA; --gold-text: #F5BC3F; --brick: #ED5542; }
+:root[data-theme="dark"][data-palette="forest"] { --bg: #0C1410; --surface: #14211B; --surface2: #1D3028; --border: #2D493D; --text: #ECF4EC; --text2: #9EC0AE; --gold-text: #F2C14E; --green: #4FD080; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="obsidian"] { --bg: #09070B; --surface: #131018; --surface2: #1D1824; --border: #2F283B; --text: #F6F1EA; --text2: #B5A7BD; --gold-text: #F7C348; }
+  :root:not([data-theme="light"])[data-palette="pryanik"] { --bg: #1A0F07; --surface: #26160B; --surface2: #351F10; --border: #4D2E18; --text: #FFF0D9; --text2: #DAB183; --gold-text: #FFC94A; }
+  :root:not([data-theme="light"])[data-palette="kremlin"] { --bg: #160A0D; --surface: #221116; --surface2: #301820; --border: #4B2531; --text: #F9EAE7; --text2: #D2A4AA; --gold-text: #F5BC3F; --brick: #ED5542; }
+  :root:not([data-theme="light"])[data-palette="forest"] { --bg: #0C1410; --surface: #14211B; --surface2: #1D3028; --border: #2D493D; --text: #ECF4EC; --text2: #9EC0AE; --gold-text: #F2C14E; --green: #4FD080; }
+}

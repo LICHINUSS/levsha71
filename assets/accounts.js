@@ -97,7 +97,8 @@ const Acc = {
 
   // ---------- окно поверх экрана ----------
   modal(html) {
-    document.querySelector(".modal")?.remove();
+    const old = document.querySelector(".modal");
+    if (old) { clearInterval(old._t); old.remove(); }
     const m = document.createElement("div");
     m.className = "modal";
     m.innerHTML = `<div class="modal-in" role="dialog" aria-modal="true">${html}</div>`;
@@ -305,5 +306,10 @@ const Acc = {
 
 App.extraViews = Object.assign(App.extraViews || {}, {
   accounts: () => Acc.view(),
-  ticket: () => { const p = decodeURIComponent(location.hash.slice(1)).split("/"); return Acc.ticket(p[1], p[2]); },
+  ticket: () => {
+    let raw = "";
+    try { raw = decodeURIComponent(location.hash.slice(1)); } catch (e) { raw = location.hash.slice(1); }
+    const p = raw.split("/");
+    return Acc.ticket(p[1], p[2]);
+  },
 });

@@ -86,8 +86,21 @@ window.flashOfflineActive = (active) => {
 document.addEventListener("visibilitychange", syncPlayback);
 stage.addEventListener("contextmenu", (event) => event.preventDefault());
 
+let autoClickCancelled = false;
+let autoClickTimers = [];
+function cancelAutoClick() {
+  if (autoClickCancelled) return;
+  autoClickCancelled = true;
+  autoClickTimers.forEach((id) => window.clearTimeout(id));
+  autoClickTimers = [];
+}
+window.addEventListener("pointerdown", cancelAutoClick, { once: true, capture: true });
+window.addEventListener("keydown", cancelAutoClick, { once: true, capture: true });
+
 function clickPreloaderPlay() {
+  if (autoClickCancelled) return;
   try {
+    if (document.querySelector(".sf-modal:not([hidden]), #sf-online-modal:not([hidden])")) return;
     const c = window.__sfFindCanvas?.() || playerEl;
     if (!c) return;
     const r = c.getBoundingClientRect();
@@ -180,8 +193,8 @@ async function loadMovie() {
   console.info("[offline-player] engine-start-ms " + Math.round(performance.now() - start));
   showReady(start);
   // Try auto-entering past preloader once its timer finishes (user can also tap ИГРАТЬ directly)
-  window.setTimeout(clickPreloaderPlay, 5400);
-  window.setTimeout(clickPreloaderPlay, 6200);
+  autoClickTimers.push(window.setTimeout(clickPreloaderPlay, 5400));
+  autoClickTimers.push(window.setTimeout(clickPreloaderPlay, 6200));
 }
 
 loadMovie().catch(showFailure);

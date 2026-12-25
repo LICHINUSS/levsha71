@@ -24,7 +24,7 @@ const T = {
     version: "Версия {v}", reviews: "{n} отз.", updated: "обновлено {d}",
     road_title: "Что мастер делает дальше", road_sub: "Открытые планы мастерской", road_all: "Все планы →",
     st_done: "готово", st_now: "сейчас", st_soon: "скоро", st_idea: "идея",
-    how_title: "Как установить", how_sub: "Один раз — и дальше всё обновляется само.", how_all: "Подробная инструкция →",
+    how_title: "Как установить", how_sub: "Один раз — дальше лавка скачает и подготовит обновления ночью по Wi-Fi.", how_all: "Подробная инструкция →",
     share_title: "Поделиться лавкой", share_sub: "Покажите код другу — он наведёт камеру телефона и попадёт сюда.",
     share_card: "Скачать карточку с кодом", about_title: "О мастерской",
     about_text: "Как Левша подковал блоху, так и мы собираем свои игры из маленьких деталей — с душой и для своих. Никакой рекламы и покупок внутри: просто играйте. Каждое изделие отмечено клеймом — золотой подковой «71».",
@@ -64,7 +64,7 @@ const T = {
     version: "Version {v}", reviews: "{n} reviews", updated: "updated {d}",
     road_title: "What's next in the workshop", road_sub: "The workshop's open roadmap", road_all: "Full roadmap →",
     st_done: "done", st_now: "now", st_soon: "soon", st_idea: "idea",
-    how_title: "How to install", how_sub: "Do it once — everything updates by itself afterwards.", how_all: "Step-by-step guide →",
+    how_title: "How to install", how_sub: "Do it once — afterwards the shop downloads and prepares updates at night on Wi-Fi.", how_all: "Step-by-step guide →",
     share_title: "Share the shop", share_sub: "Show the code to a friend — their phone camera brings them here.",
     share_card: "Download the code card", about_title: "About the workshop",
     about_text: "Just like Levsha shod a flea, we build our games from tiny parts — with care, for our own people. No ads, no in-app purchases: just play. Every item carries the workshop's stamp — a golden horseshoe “71”.",
@@ -169,12 +169,15 @@ const Lavka = {
       try {
         const ac = new AbortController();
         const tm = setTimeout(() => ac.abort(), 7000);
-        const r = await fetch(u, { cache: "no-store", signal: ac.signal });
-        clearTimeout(tm);
-        if (r.ok) { this.catalog = await r.json(); return this.catalog; }
+        try {
+          const r = await fetch(u, { cache: "no-store", signal: ac.signal });
+          if (r.ok) { this.catalog = await r.json(); return this.catalog; }
+        } finally {
+          clearTimeout(tm);
+        }
       } catch (e) { /* следующее зеркало */ }
     }
-    const r = await caches.match("catalog.json").catch(() => null);   // без сети — сохранённый service worker'ом
+    const r = (typeof caches !== "undefined") ? await caches.match("catalog.json").catch(() => null) : null;   // без сети — сохранённый service worker'ом
     if (r) { this.catalog = await r.json(); this.toast(this.t("offline")); }
     return this.catalog;
   },
@@ -206,9 +209,11 @@ const Lavka = {
     }
   },
   async _fetchReleases() {
-    const c = JSON.parse(this.store("dl_cache_v2") || "null");
+    let c = null;
+    try { c = JSON.parse(this.store("dl_cache_v2") || "null"); } catch (e) { c = null; }
     if (c && Date.now() - c.at < 3600e3) return c;
-    const ac = new AbortController(); setTimeout(() => ac.abort(), 5000);
+    const ac = new AbortController();
+    const tm = setTimeout(() => ac.abort(), 5000);
     try {
       const r = await fetch("https://api.github.com/repos/LICHINUSS/levsha71/releases?per_page=100", { signal: ac.signal });
       if (!r.ok) return c || { n: null, apps: {} };
@@ -219,8 +224,8 @@ const Lavka = {
           if (!a.name || !a.name.endsWith(".apk")) continue;
           const cnt = a.download_count || 0;
           total += cnt;
-          const idx = a.name.lastIndexOf("-");
-          const stem = idx > 0 ? a.name.slice(0, idx) : a.name;
+          const m = a.name.match(/^(.+?)-\d+\.\d+.*\.apk$/i);
+          const stem = m ? m[1] : a.name.replace(/\.apk$/i, "");
           apps[stem] = (apps[stem] || 0) + cnt;
         }
       }
@@ -228,6 +233,7 @@ const Lavka = {
       this.store("dl_cache_v2", JSON.stringify(res));
       return res;
     } catch (e) { return c || { n: null, apps: {} }; }
+    finally { clearTimeout(tm); }
   },
   /** Сколько раз скачали лавку и игры (GitHub считает сам; храним час). */
   async downloads() {
@@ -250,7 +256,8 @@ const Lavka = {
   },
   /** Уникальные пользователи по каждому приложению (с сервера мастерской; храним 5 минут). */
   async uniqueDownloads(force = false) {
-    const c = JSON.parse(this.store("dl_uniq_cache_v1") || "null");
+    let c = null;
+    try { c = JSON.parse(this.store("dl_uniq_cache_v1") || "null"); } catch (e) { c = null; }
     if (!force && c && Date.now() - c.at < 300e3) return c;
     try {
       const res = await this.rpc("download_stats");
@@ -349,7 +356,7 @@ const Lavka = {
       if (dx > 50) prev.click(); else if (dx < -50) next.click();
     };
     show();
-    d.showModal();
+    if (!d.open) d.showModal();
   },
   toast(text) {
     const d = document.createElement("div");
@@ -439,10 +446,23 @@ const Lavka = {
       if (!saved && this.lang === "en") setTimeout(() => this.hint(lb, "lang", this.t("hint_lang")), 2500);
     }
     if ("serviceWorker" in navigator) {
-      // вышла новая версия сайта — служба обновилась: один раз перезагружаем страницу, чтобы не остаться на старой
+      // вышла новая версия сайта — мягко предлагаем обновиться без потери черновиков
       const had = !!navigator.serviceWorker.controller;
-      let reloaded = false;
-      navigator.serviceWorker.addEventListener("controllerchange", () => { if (had && !reloaded) { reloaded = true; location.reload(); } });
+      let prompted = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (!had || prompted) return;
+        prompted = true;
+        const d = document.createElement("div");
+        d.className = "sheet";
+        const btn = document.createElement("button");
+        btn.className = "btn small";
+        btn.style.marginLeft = "10px";
+        btn.textContent = this.lang === "en" ? "Refresh" : "Обновить";
+        btn.onclick = () => location.reload();
+        d.textContent = this.lang === "en" ? "A new version of the shop is ready." : "Вышла свежая версия лавки.";
+        d.appendChild(btn);
+        document.body.appendChild(d);
+      });
       navigator.serviceWorker.register("sw.js").then(r => r.update()).catch(() => {});
     }
     setTimeout(() => this.iosSheet(), 3000);

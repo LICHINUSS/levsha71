@@ -61,7 +61,7 @@ function render() {
   const s = Lavka.catalog && Lavka.catalog.store;
   const apkUrl = s && Lavka.safeUrl(s.apk);
   document.getElementById("dl").innerHTML = which === "android" && apkUrl
-    ? `<a class="btn" href="${Lavka.esc(apkUrl)}">${Lavka.shoe}${Lavka.t("get_android")}</a> <span class="muted">${Lavka.t("store_ver", { v: Lavka.esc(s.version_name), s: Lavka.fmtSize(s.size) })}</span>` : "";
+    ? `<a class="btn" data-dl-app="levsha" href="${Lavka.esc(apkUrl)}">${Lavka.shoe}${Lavka.t("get_android")}</a> <span class="muted">${Lavka.t("store_ver", { v: Lavka.esc(s.version_name), s: Lavka.fmtSize(s.size) })}</span>` : "";
   const en = Lavka.lang === "en";
   document.getElementById("steps").innerHTML = INSTALL[which].map(st => `<div class="step">
     <img src="assets/how/${en ? st.img.replace(".svg", "_en.svg") : st.img}" alt="" loading="lazy">

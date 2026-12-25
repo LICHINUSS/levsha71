@@ -11,11 +11,14 @@ html[data-theme="dark"] {
   --shadow: 0 6px 20px rgba(0, 0, 0, .35);
   color-scheme: dark;
 }
-html[data-contrast="1"] { --border: #8A7A68; }
-html[data-contrast="1"][data-theme="dark"] { --text: #FFFFFF; --text2: #FBE2B8; --border: #B89872; }
-html[data-contrast="1"][data-theme="light"] { --text: #000000; --text2: #4A2810; --border: #8A5A35; }
-html[data-large="1"] { font-size: 115%; }
-html[data-reduce="1"] *, html[data-reduce="1"] *::before, html[data-reduce="1"] *::after {
+html[data-contrast] { --border: #8A7A68; }
+html[data-contrast][data-theme="dark"] { --text: #FFFFFF; --text2: #FBE2B8; --border: #B89872; }
+html[data-contrast][data-theme="light"] { --text: #000000; --text2: #4A2810; --border: #8A5A35; }
+@media (prefers-color-scheme: dark) {
+  html[data-contrast]:not([data-theme="light"]) { --text: #FFFFFF; --text2: #FBE2B8; --border: #B89872; }
+}
+html[data-large] { font-size: 115%; }
+html[data-reduce] *, html[data-reduce] *::before, html[data-reduce] *::after {
   animation: none !important; transition: none !important; scroll-behavior: auto !important;
 }
 

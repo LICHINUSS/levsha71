@@ -417,7 +417,9 @@ const App = {
       ConsoleOS.enter();
       return;
     }
-    const h = decodeURIComponent(location.hash.slice(1)) || document.body.dataset.start || "home";
+    let rawHash = "";
+    try { rawHash = decodeURIComponent(location.hash.slice(1)); } catch (e) { rawHash = location.hash.slice(1); }
+    const h = rawHash || document.body.dataset.start || "home";
     const [view, arg] = h.split("/");
     const tab = { home: "home", catalog: "catalog", app: "catalog", search: "catalog", feed: "feed", post: "feed" }[view] || (view === "home" ? "home" : "me");
     for (const b of document.querySelectorAll(".tabbar a")) b.toggleAttribute("aria-current", b.dataset.tab === tab);
@@ -455,9 +457,11 @@ const App = {
   },
   _primaryAction(a) {
     const p = Lavka.platform();
-    if (a.web) return { href: a.web, label: w("play_btn"), play: true };
-    if (p === "android" && a.apk) return { href: a.apk, label: w("get_btn"), play: false };
-    return { href: "#app/" + encodeURIComponent(a.id), label: w("details_btn"), play: false };
+    const webUrl = Lavka.safeUrl(a.web);
+    const apkUrl = Lavka.safeUrl(a.apk);
+    if (webUrl) return { href: webUrl, label: w("play_btn"), play: true, isApk: false };
+    if (p === "android" && apkUrl) return { href: apkUrl, label: w("get_btn"), play: false, isApk: true };
+    return { href: "#app/" + encodeURIComponent(a.id), label: w("details_btn"), play: false, isApk: false };
   },
   _shelfCard(a, ratings) {
     const art = Lavka.coverFor(a) || (a.poster ? Lavka.thumb(a.poster) : "") || Lavka.thumb((Lavka.promoFor(a)[0] || (a.screenshots || [])[0] || ""));
@@ -470,7 +474,7 @@ const App = {
       <div class="sc-body">
         <img class="icon sm" src="${esc(a.icon)}" alt="">
         <a class="grow" href="#app/${encodeURIComponent(a.id)}"><b>${esc(Lavka.L(a, "name"))}</b><small class="muted clamp1">${esc(Lavka.L(a, "tagline"))}</small></a>
-        <a class="pill-btn" data-act="${esc(a.id)}" href="${esc(act.href)}">${act.play ? "▶" : "›"}</a>
+        <a class="pill-btn" data-act="${esc(a.id)}"${act.isApk ? ` data-dl-app="${esc(a.id)}"` : ""} href="${esc(act.href)}">${act.play ? "▶" : "›"}</a>
       </div>
     </article>`;
   },
@@ -533,7 +537,7 @@ const App = {
           <img class="icon" src="${esc(top.icon)}" alt="">
           <div class="grow"><b>${esc(Lavka.L(top, "name"))}</b><small>${esc(Lavka.L(top, "tagline"))}</small></div>
           <div class="hg-ctas">
-            <a class="btn small" data-act="${esc(top.id)}" href="${esc(act.href)}">${act.play ? "▶ " : ""}${act.label}</a>
+            <a class="btn small" data-act="${esc(top.id)}"${act.isApk ? ` data-dl-app="${esc(top.id)}"` : ""} href="${esc(act.href)}">${act.play ? "▶ " : ""}${act.label}</a>
             <a class="btn small ghost" href="#app/${encodeURIComponent(top.id)}">${w("details_btn")}</a>
           </div>
         </div>
@@ -651,21 +655,6 @@ const App = {
       });
     };
   },
-  async loadFriendsBoard(game = "brick-tower") {
-    const box = $("frBoard");
-    if (!box) return;
-    const mode = game === "super-ko-boxing-2" ? "arcade" : "endless";
-    try {
-      const rows = await this.rpc("friends_board", this.auth({ p_game: game, p_mode: mode }));
-      const sw = `<div class="chips" style="margin:6px 0 10px">
-        <button class="chip small" data-fbg="brick-tower" aria-pressed="${game === "brick-tower"}">${w("g_brick")}</button>
-        <button class="chip small" data-fbg="super-ko-boxing-2" aria-pressed="${game === "super-ko-boxing-2"}">${w("g_box")}</button></div>`;
-      box.innerHTML = sw + (rows && rows.length ? `<div class="list">${rows.map(r => `<a class="row" href="#player/${r.player_id}">
-        <span class="place p${r.place}">${r.place}</span>${this.av(r, 38)}<b class="grow">${esc(r.nick)}</b><b>${scoreTxt(game, mode, r.waves)}</b></a>`).join("")}</div>`
-        : `<p class="muted pad">${w("board_empty")}</p>`);
-      for (const btn of box.querySelectorAll("[data-fbg]")) btn.onclick = () => this.loadFriendsBoard(btn.dataset.fbg);
-    } catch (e) { box.innerHTML = `<p class="muted pad">—</p>`; }
-  },
   async afterSignIn() {
     if (typeof ShopAch !== "undefined") ShopAch.unlock("profile");
     await this.refreshMe(); this.here();
@@ -745,7 +734,8 @@ const App = {
       body = `<p class="muted">${w("rated", { a: esc(app) })} ${AppPage.shoes((p.data || {}).rating || 0, 14)}</p>${p.body ? `<p>${esc(p.body)}</p>` : ""}`;
     } else if (rel) {
       const a = this.cat && this.cat.apps.find(x => x.id === p.app_id);
-      body = `<a class="rec" href="app.html?id=${encodeURIComponent(p.app_id || "")}">${a ? `<img class="icon sm" src="${esc(a.icon)}" alt="">` : ""}<span>
+      const href = p.app_id ? `app.html?id=${encodeURIComponent(p.app_id)}` : "#about";
+      body = `<a class="rec" href="${href}">${a ? `<img class="icon sm" src="${esc(a.icon)}" alt="">` : ""}<span>
         <b>${w("release", { a: esc(p.nick) })}</b><small>${w("version", { v: esc((p.data || {}).version || "") })}</small></span></a>
         ${p.body ? `<p class="clamp">${esc(p.body)}</p>` : ""}`;
     } else body = `<p>${esc(p.body)}</p>`;
@@ -805,21 +795,6 @@ const App = {
       const i = e.target.dataset ? e.target.dataset.i : undefined;
       if (e.target === m || i !== undefined) { close(); if (i) this.act(null, items[+i][1]); }
     };
-  },
-  async loadFriendsBoard(game = "brick-tower") {
-    const box = $("frBoard");
-    if (!box) return;
-    const mode = game === "super-ko-boxing-2" ? "arcade" : "endless";
-    try {
-      const rows = await this.rpc("friends_board", this.auth({ p_game: game, p_mode: mode }));
-      const sw = `<div class="chips" style="margin:6px 0 10px">
-        <button class="chip small" data-fbg="brick-tower" aria-pressed="${game === "brick-tower"}">${w("g_brick")}</button>
-        <button class="chip small" data-fbg="super-ko-boxing-2" aria-pressed="${game === "super-ko-boxing-2"}">${w("g_box")}</button></div>`;
-      box.innerHTML = sw + (rows && rows.length ? `<div class="list">${rows.map(r => `<a class="row" href="#player/${r.player_id}">
-        <span class="place p${r.place}">${r.place}</span>${this.av(r, 38)}<b class="grow">${esc(r.nick)}</b><b>${scoreTxt(game, mode, r.waves)}</b></a>`).join("")}</div>`
-        : `<p class="muted pad">${w("board_empty")}</p>`);
-      for (const btn of box.querySelectorAll("[data-fbg]")) btn.onclick = () => this.loadFriendsBoard(btn.dataset.fbg);
-    } catch (e) { box.innerHTML = `<p class="muted pad">—</p>`; }
   },
   async post(id) {
     const p = this.posts.get(id);
@@ -913,21 +888,6 @@ const App = {
       }, 300);
     };
   },
-  async loadFriendsBoard(game = "brick-tower") {
-    const box = $("frBoard");
-    if (!box) return;
-    const mode = game === "super-ko-boxing-2" ? "arcade" : "endless";
-    try {
-      const rows = await this.rpc("friends_board", this.auth({ p_game: game, p_mode: mode }));
-      const sw = `<div class="chips" style="margin:6px 0 10px">
-        <button class="chip small" data-fbg="brick-tower" aria-pressed="${game === "brick-tower"}">${w("g_brick")}</button>
-        <button class="chip small" data-fbg="super-ko-boxing-2" aria-pressed="${game === "super-ko-boxing-2"}">${w("g_box")}</button></div>`;
-      box.innerHTML = sw + (rows && rows.length ? `<div class="list">${rows.map(r => `<a class="row" href="#player/${r.player_id}">
-        <span class="place p${r.place}">${r.place}</span>${this.av(r, 38)}<b class="grow">${esc(r.nick)}</b><b>${scoreTxt(game, mode, r.waves)}</b></a>`).join("")}</div>`
-        : `<p class="muted pad">${w("board_empty")}</p>`);
-      for (const btn of box.querySelectorAll("[data-fbg]")) btn.onclick = () => this.loadFriendsBoard(btn.dataset.fbg);
-    } catch (e) { box.innerHTML = `<p class="muted pad">—</p>`; }
-  },
   async blocks() {
     if (this.needProfile()) return;
     const list = await this.rpc("blocks_list", this.auth());
@@ -962,21 +922,6 @@ const App = {
       $("gInv").focus();
       $("gGo").onclick = () => { location.hash = "#join/" + $("gInv").value.trim(); };
     };
-  },
-  async loadFriendsBoard(game = "brick-tower") {
-    const box = $("frBoard");
-    if (!box) return;
-    const mode = game === "super-ko-boxing-2" ? "arcade" : "endless";
-    try {
-      const rows = await this.rpc("friends_board", this.auth({ p_game: game, p_mode: mode }));
-      const sw = `<div class="chips" style="margin:6px 0 10px">
-        <button class="chip small" data-fbg="brick-tower" aria-pressed="${game === "brick-tower"}">${w("g_brick")}</button>
-        <button class="chip small" data-fbg="super-ko-boxing-2" aria-pressed="${game === "super-ko-boxing-2"}">${w("g_box")}</button></div>`;
-      box.innerHTML = sw + (rows && rows.length ? `<div class="list">${rows.map(r => `<a class="row" href="#player/${r.player_id}">
-        <span class="place p${r.place}">${r.place}</span>${this.av(r, 38)}<b class="grow">${esc(r.nick)}</b><b>${scoreTxt(game, mode, r.waves)}</b></a>`).join("")}</div>`
-        : `<p class="muted pad">${w("board_empty")}</p>`);
-      for (const btn of box.querySelectorAll("[data-fbg]")) btn.onclick = () => this.loadFriendsBoard(btn.dataset.fbg);
-    } catch (e) { box.innerHTML = `<p class="muted pad">—</p>`; }
   },
   async join(code) {
     if (!this.me) { this.pending = code; this.page(this.head(w("join_t")) + this.welcomeCard()); this.bindWelcome(); return; }
@@ -1123,7 +1068,7 @@ const App = {
     const SOCIAL_ACH = ["reviewer", "critic", "writer", "talker", "popular", "liked50", "veteran", "friendly", "master"];
     const GAME_ACH = ["first_run", "first_win", "waves10", "waves20", "waves30", "kills100", "kills1000", "boss1", "boss10", "daily1", "daily_top", "top10", "champion"];
     const BOX_ACH = ["box_first_fight", "box_first_win", "box_circuit_champ", "box_ko10", "box_ko50", "box_lko1", "box_lko10", "box_endurance5", "box_endurance10", "box_arcade25", "box_top10", "box_champion"];
-    const gameAchIds = (gid) => gid === "super-ko-boxing-2" ? BOX_ACH : (gid === "jacksmith" || gid === "superfighters" || gid === "teeny-titans" || gid === "teeny-titans-2") ? [] : GAME_ACH;
+    const gameAchIds = (gid) => gid === "brick-tower" ? GAME_ACH : gid === "super-ko-boxing-2" ? BOX_ACH : [];
 
     const gamesList = p.games || [];
     const socialEarned = SOCIAL_ACH.filter(x => (p.achievements || []).includes(x)).length;
@@ -1160,7 +1105,7 @@ const App = {
       : `<span class="badge">🏅 ${esc(this.achName(k))}</span>`;
 
     const gameCard = (g) => {
-      const isPlaytimeOnly = g.game === "jacksmith" || g.game === "superfighters" || g.game === "teeny-titans" || g.game === "teeny-titans-2";
+      const isPlaytimeOnly = g.game !== "brick-tower" && g.game !== "super-ko-boxing-2";
       const ids = gameAchIds(g.game);
       const ge = ids.filter(x => (g.achievements || []).includes(x)).length, gt = ids.length;
       const gpct = gt ? Math.round(ge * 100 / gt) : 0;
@@ -1508,13 +1453,13 @@ const App = {
     const gamesHtml = myGames.length ? `<div class="panel"><b>${w("games_in_prof")}</b><div class="list" style="margin:8px 0 0;border:0">
       ${myGames.map(g => {
         const app = this.cat && this.cat.apps.find(a => a.id === g.game);
-        const isPlaytimeOnly = g.game === "jacksmith" || g.game === "superfighters" || g.game === "teeny-titans" || g.game === "teeny-titans-2";
+        const isPlaytimeOnly = g.game !== "brick-tower" && g.game !== "super-ko-boxing-2";
         const bestStr = isPlaytimeOnly ? "" : g.game === "super-ko-boxing-2"
           ? (g.best_arcade != null ? ptsTxt(g.best_arcade) : g.best_endurance != null ? winsTxt(g.best_endurance) : g.best_circuit != null ? `${g.best_circuit}/17` : "")
           : (g.best_endless != null ? wavesTxt(g.best_endless) : "");
         return `<a class="row" href="#player/${this.me.id}">${app ? `<img class="icon sm" src="${esc(app.icon)}" alt="">` : ""}
           <span class="grow"><b>${esc(this.gameName(g.game))}</b>
-          <small class="muted">${w("w_time")}: ${this.dur(g.seconds || 0)}${bestStr ? " · " + w("best", { n: bestStr }).replace("рекорд ", "") : ""}</small></span><span class="chev">›</span></a>`;
+          <small class="muted">${w("w_time")}: ${this.dur(g.seconds || 0)}${bestStr ? " · " + esc(bestStr) : ""}</small></span><span class="chev">›</span></a>`;
       }).join("")}</div></div>` : "";
 
     this.page(this.head(w("profile_t"), "#me")
@@ -1596,7 +1541,7 @@ const App = {
     $("eClear") && ($("eClear").onclick = (e) => this.act(e.target, async () => {
       await this.rpc("avatar_clear", this.auth()); this.me.photo_ver = 0; this.save(); this.route();
     }));
-    $("ePhoto").onchange = () => { const f = $("ePhoto").files[0]; if (f) Photo.open(f, $("crop")); };
+    $("ePhoto").onchange = () => { const f = $("ePhoto").files[0]; if (f) Photo.open(f, $("crop")).catch(e => App.toast(e.message || w("err_net"))); };
   },
   async settings() {
     const p = typeof Prefs !== "undefined" ? Prefs.get() : { theme: "SYSTEM", consoleEra: "PS5", consoleLayout: "XMB", consoleAccent: "GOLD", consoleSoundPack: "XMB", consoleOledDim: true, largeText: false, highContrast: false, reduceMotion: false, seasonal: true, sound: true, vibration: true };
@@ -1694,7 +1639,7 @@ const App = {
     };
     $("sClear").onclick = async () => {
       this.pixels.clear();
-      for (const k of Object.keys(localStorage)) if (k.startsWith("px_") || k.startsWith("dl_cache")) localStorage.removeItem(k);
+      for (const k of Object.keys(localStorage)) if (k.startsWith("px_") || k.startsWith("dl_cache") || k === "dl_uniq_cache_v1") localStorage.removeItem(k);
       if ("caches" in window) {
         for (const k of await caches.keys()) if (k.startsWith("game-")) await caches.delete(k);
       }
@@ -1733,7 +1678,7 @@ const App = {
           <div class="ac-body">
             <img class="icon sm" src="${esc(a.icon)}" alt="">
             <a class="grow" href="#app/${encodeURIComponent(a.id)}"><b>${esc(Lavka.L(a, "name"))}</b><small class="muted clamp2">${esc(Lavka.L(a, "tagline"))}</small></a>
-            <a class="btn small" data-act="${esc(a.id)}" href="${esc(act.href)}">${act.play ? "▶ " : ""}${act.label}</a>
+            <a class="btn small" data-act="${esc(a.id)}"${act.isApk ? ` data-dl-app="${esc(a.id)}"` : ""} href="${esc(act.href)}">${act.play ? "▶ " : ""}${act.label}</a>
           </div>
         </article>`;
       }).join("")}</div>` : `<p class="empty">${w("c_none")}</p>`;
@@ -1807,7 +1752,7 @@ const App = {
   async about() {
     const cat = this.cat || await Lavka.loadCatalog(); this.cat = cat;
     const h = cat && cat.store && cat.store.history && cat.store.history[0];
-    const ver = (cat && cat.store && cat.store.version_name) || (h && h.version_name) || "5.5.0";
+    const ver = (cat && cat.store && cat.store.version_name) || (h && h.version_name) || "6.0.2";
     this.page(this.head(w("about_t"), "#me") + `<div class="panel center"><img class="px" src="assets/stamp_256.png" alt="" width="96">
         <h2>${esc(Lavka.t("brand"))}</h2>
         <button type="button" class="ver-tap" id="aboutVer">v${esc(ver)}</button>
@@ -1910,7 +1855,7 @@ const App = {
     $("wShare").onclick = () => cv.toBlob(async (b) => {
       const file = new File([b], "levsha-week.png", { type: "image/png" });
       if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], text: Lavka.t("brand") + " — " + this.site() }).catch(() => {});
-      else { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = file.name; a.click(); }
+      else { const u = URL.createObjectURL(b); const a = document.createElement("a"); a.href = u; a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 2000); }
     });
   },
 
@@ -2029,7 +1974,13 @@ const Push = {
 // ---------- Своё фото: обрезка в квадрат, пиксельный значок 32×32 и фото для друзей ----------
 const Photo = {
   async open(file, box) {
-    const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = URL.createObjectURL(file); });
+    const objUrl = URL.createObjectURL(file);
+    let img;
+    try {
+      img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = objUrl; });
+    } finally {
+      URL.revokeObjectURL(objUrl);
+    }
     box.innerHTML = `<div class="cropwrap"><canvas id="cc" width="320" height="320"></canvas><canvas id="cp" width="32" height="32" class="px"></canvas></div>
       <input type="range" id="cz" min="1" max="3" step="0.01" value="1" aria-label="zoom">
       <label class="switch"><span>${w("photo_real")}</span><input type="checkbox" id="creal" checked><i></i></label>

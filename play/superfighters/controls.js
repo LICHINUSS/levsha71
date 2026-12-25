@@ -75,8 +75,10 @@
     if (typeof raw.opacity === "number") base.opacity = Math.min(1, Math.max(0.3, raw.opacity));
     if (typeof raw.scale === "number") base.scale = Math.min(1.2, Math.max(0.75, raw.scale));
     if (raw.btns && typeof raw.btns === "object") {
-      const clean = {};
+      const clean = Object.create(null);
+      const banned = new Set(["__proto__", "constructor", "prototype"]);
       for (const [id, cfg] of Object.entries(raw.btns)) {
+        if (banned.has(id) || !/^[a-z0-9_]{1,24}$/i.test(id)) continue;
         if (!cfg || typeof cfg !== "object") continue;
         const entry = {};
         if (typeof cfg.x === "number" && isFinite(cfg.x)) entry.x = Math.round(Math.max(-900, Math.min(900, cfg.x)));
