@@ -3715,11 +3715,11 @@
       "description_en": "The sequel to Teeny Titans (Teen Titans GO Figure!): travel across Jump City, Metropolis, and Gotham, collect over 100 figures, customize repaints and abilities, and uncover the Hooded Hood mystery! This workshop port runs fully offline on modern Android (arm64-v8a) with embedded OBB, 120 FPS support, an offline fix for the Riddler Shop, unlocked cross-promo figures (Chibi & Hood), and 1x/2x/3x battle speed. All cheats and IAP hacks are stripped. Requires Levsha's Shop 5.6.3+ to download.",
       "dev_notes": "Порт Teeny Titans 2 v1.1.10 (arm64-v8a, minSdk 22, targetSdk 28) для современных версий Android (включая Android 14–16). Внутри: вшитый OBB, фикс 64K/TBI-аллокатора libunity.so и JNIBridgeFix, поддержка выреза камеры и 120 Гц, исправление шрифтов/шейдеров TextMeshPro, офлайн-фикс лавки Загадочника, разблокировка недоступных кросс-промо фигурок (Chibi + Hood) и ускорение боя 1x/2x/3x. Редактор сохранений, бесплатный взлом покупок, Rainbow Coins и все 9 отладочных чит-кнопок полностью удалены.",
       "dev_notes_en": "Android port of Teeny Titans 2 v1.1.10 (arm64-v8a, minSdk 22, targetSdk 28) for modern Android (14–16). Includes embedded OBB, libunity.so 64K/TBI allocator fix & JNIBridgeFix, cutout/120Hz support, TextMeshPro font/shader fixes, offline Riddler Shop fix, unlocked cross-promo figures (Chibi + Hood), and 1x/2x/3x battle speed. Save editors, IAP/FREE store bypasses, Rainbow Coin cheats, and all 9 debug cheat buttons are completely removed.",
-      "version_code": 200,
-      "version_name": "1.1.12",
+      "version_code": 201,
+      "version_name": "1.1.13",
       "min_sdk": 22,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/teeny-titans-2-v1.1.12/teeny-titans-2-1.1.12.apk",
-      "sha256": "9e6b3152ced2fdb30acd24481bcd09d1590448889e042d472c79e7a2ba043916",
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/teeny-titans-2-v1.1.13/teeny-titans-2-1.1.13.apk",
+      "sha256": "0ffd810e8f0c30e09cc5f0e5146fa857f0a0af93c11815aebef679735d16489e",
       "size": 461079525,
       "icon": "apps/teeny-titans-2/icon.png",
       "screenshots": [
@@ -3731,12 +3731,31 @@
         "apps/teeny-titans-2/shot6.jpg",
         "apps/teeny-titans-2/shot7.jpg"
       ],
-      "changelog": "Изменено: Кнопка «Лавки Левши» заменена на аккуратный компактный значок с золотой подковой и точкой статуса — больше не занимает место и не выходит за край экрана. Исправлено: Учтены вырезы экрана и безопасные границы при перетаскивании (с прилипанием к краю), выровнены заголовок, вкладки и кнопка «СИНХРОН.» в одну строку без переносов.",
+      "changelog": "Исправлено: Отключён старый конфиг аналитики Cartoon Network (ADBMobileConfig.json) из Recomp — игра больше не пытается обращаться к старому серверу статистики в офлайне.",
       "status": "ready",
       "developer": "Мастерская Левши (оригинал: Grumpyface Studios / Cartoon Network)",
       "added": "2026-12-23",
-      "updated": "2026-12-24",
+      "updated": "2026-12-26",
       "history": [
+        {
+          "version_name": "1.1.13",
+          "version_code": 201,
+          "date": "2026-12-26",
+          "changelog": "Исправлено: Отключён старый конфиг аналитики Cartoon Network (ADBMobileConfig.json) из Recomp — игра больше не пытается обращаться к старому серверу статистики в офлайне.",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/teeny-titans-2-v1.1.13/teeny-titans-2-1.1.13.apk",
+          "sha256": "0ffd810e8f0c30e09cc5f0e5146fa857f0a0af93c11815aebef679735d16489e",
+          "size": 461079525,
+          "changes": {
+            "fixed": [
+              "Отключён старый конфиг аналитики Adobe/Cartoon Network (ADBMobileConfig.json) из Recomp для чистой офлайн-работы"
+            ]
+          },
+          "changes_en": {
+            "fixed": [
+              "Disabled legacy Cartoon Network Adobe Analytics config (ADBMobileConfig.json) from Recomp for cleaner offline operation"
+            ]
+          }
+        },
         {
           "version_name": "1.1.12",
           "version_code": 200,
@@ -4184,7 +4203,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1798237832,
+  "seq": 1798239031,
   "help": [
     {
       "title": "Установка на Android",
