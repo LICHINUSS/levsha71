@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
@@ -3578,11 +3578,11 @@
       "description_en": "Collect over 70 DC hero and villain figures, level them up in real-time 3v3 battles, and explore Jump City! This workshop port runs fully offline on modern Android (arm64-v8a) with the OBB embedded inside the APK, crash and widescreen/cutout fixes, local offline achievements (EN/RU), and 1x/2x/3x battle speed toggle. All cheats and hacks are stripped for a clean playthrough.",
       "dev_notes": "Порт Teeny Titans 1.2.7 (arm64-v8a, minSdk 21, targetSdk 28) для современных версий Android (включая Android 14–16). Внутри: вшитый OBB, фикс 64K/TBI-аллокатора libunity.so и JNIBridgeFix, корректный полноэкранный режим с вырезом камеры и 60 Гц, исправление FOV/аспекта и формулы атаки, офлайн-система локальных достижений (31 иконка) и ускорение боёв 1x/2x/3x. Редактор сохранений, читы на монеты и отладочные кнопки полностью удалены.",
       "dev_notes_en": "Android port of Teeny Titans 1.2.7 (arm64-v8a, minSdk 21, targetSdk 28) adapted for modern Android (14–16). Includes embedded OBB, libunity.so 64K/TBI allocator fix & JNIBridgeFix, cutout/60Hz immersive support, FOV/aspect and attack-formula fixes, local offline achievements (31 icons), and 1x/2x/3x battle speed. Save editors, coin cheats, and debug unlock buttons are completely removed.",
-      "version_code": 1153,
-      "version_name": "1.2.9",
+      "version_code": 1154,
+      "version_name": "1.2.10",
       "min_sdk": 21,
-      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/teeny-titans-v1.2.9/teeny-titans-1.2.9.apk",
-      "sha256": "1df3e506e8cb868a1803cc2fe94bdaedf11da759b6e0ad0350cbb70becf45a8f",
+      "apk": "https://github.com/LICHINUSS/levsha71/releases/download/teeny-titans-v1.2.10/teeny-titans-1.2.10.apk",
+      "sha256": "d3acbe061105c457c2bb8e458498f16b2f775e1dbf637fda472468e4413fa788",
       "size": 252277920,
       "icon": "apps/teeny-titans/icon.png",
       "screenshots": [
@@ -3592,12 +3592,41 @@
         "apps/teeny-titans/shot4.jpg",
         "apps/teeny-titans/shot5.jpg"
       ],
-      "changelog": "Изменено: Кнопка «Лавки Левши» заменена на аккуратный компактный значок с золотой подковой и точкой статуса — больше не занимает место и не выходит за край экрана. Исправлено: Учтены вырезы экрана и безопасные границы при перетаскивании (с прилипанием к краю), выровнены заголовок, вкладки и кнопка «СИНХРОН.» в одну строку без переносов.",
+      "changelog": "Исправлено: Отключён проблемный enableDynamicBatching в настройках Unity (из Recomp) для устранения возможных графических артефактов на современных телефонах, отключён старый конфиг аналитики Cartoon Network и очищен список debugButtons в городе (оставлены только Achievements и Battle 1x без дублей и ссылок на удалённые кнопки). Изменено: Окно достижений переработано в едином стиле с диалогом «Лавки Левши» — поддерживает темы «Титаны» и «Обычный».",
       "status": "ready",
       "developer": "Мастерская Левши (оригинал: Grumpyface Studios / Cartoon Network)",
       "added": "2026-12-23",
-      "updated": "2026-12-24",
+      "updated": "2026-12-26",
       "history": [
+        {
+          "version_name": "1.2.10",
+          "version_code": 1154,
+          "date": "2026-12-26",
+          "changelog": "Исправлено: Отключён проблемный enableDynamicBatching в настройках Unity (из Recomp) для устранения возможных графических артефактов на современных телефонах, отключён старый конфиг аналитики Cartoon Network и очищен список debugButtons в городе (оставлены только Achievements и Battle 1x без дублей и ссылок на удалённые кнопки). Изменено: Окно достижений переработано в едином стиле с диалогом «Лавки Левши» — поддерживает темы «Титаны» и «Обычный».",
+          "apk": "https://github.com/LICHINUSS/levsha71/releases/download/teeny-titans-v1.2.10/teeny-titans-1.2.10.apk",
+          "sha256": "d3acbe061105c457c2bb8e458498f16b2f775e1dbf637fda472468e4413fa788",
+          "size": 252277920,
+          "changes": {
+            "fixed": [
+              "Перенесён фикс globalgamemanagers из Recomp (enableDynamicBatching: 1 → 0) для устранения возможных графических артефактов на реальных GPU",
+              "Отключён старый конфиг аналитики Adobe/Cartoon Network (ADBMobileConfig.json) для чистой офлайн-работы",
+              "Очищен список debugButtons в сцене города (level4): оставлены только две рабочие кнопки Achievements и Battle 1x без дублей и ссылок на удалённые чит-кнопки"
+            ],
+            "changed": [
+              "Окно достижений переработано в едином стиле с диалогом «Лавки Левши» (комиксная палитра Jump City, шрифты RussoOne и BalsamiqSans, синхронное переключение тем «Титаны / Обычный»)"
+            ]
+          },
+          "changes_en": {
+            "fixed": [
+              "Applied Recomp's globalgamemanagers fix (enableDynamicBatching: 1 -> 0) to prevent Unity 2017.4 dynamic batching visual glitches on modern mobile GPUs",
+              "Disabled legacy Cartoon Network Adobe Analytics config (ADBMobileConfig.json) for cleaner offline operation",
+              "Cleaned CityController.debugButtons in level4 to keep only Achievements and Battle 1x (no duplicates or destroyed cheat-button references)"
+            ],
+            "changed": [
+              "Restyled the Achievements dialog to match the Lavka overlay (Jump City comic theme, RussoOne/BalsamiqSans fonts, and automatic Titans / Standard theme syncing)"
+            ]
+          }
+        },
         {
           "version_name": "1.2.9",
           "version_code": 1153,
@@ -4155,7 +4184,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1798232206,
+  "seq": 1798237832,
   "help": [
     {
       "title": "Установка на Android",
