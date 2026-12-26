@@ -656,10 +656,8 @@ const Effects = {
           <img class="px forge-stamp" src="assets/stamp_256.png" alt="71">
         </div>
         <h1 class="forge-title">${en ? "Levsha's Shop" : "Лавка Левши"}</h1>
-        <p class="forge-sub">${en ? "games and apps from the workshop" : "игры и приложения мастерской"}</p>
         <div class="forge-pill">${en ? "WORKSHOP · LEVSHA 71" : "МАСТЕРСКАЯ · ЛЕВША 71"}</div>
-      </div>
-      <button class="forge-skip" type="button">${en ? "Tap to skip" : "Нажмите, чтобы пропустить"}</button>`;
+      </div>`;
     document.body.appendChild(ov);
 
     const cv = ov.querySelector(".forge-cv");
@@ -667,9 +665,7 @@ const Effects = {
     const mascotWrap = ov.querySelector(".forge-mascot-wrap");
     const stampEl = ov.querySelector(".forge-stamp");
     const titleEl = ov.querySelector(".forge-title");
-    const subEl = ov.querySelector(".forge-sub");
     const pillEl = ov.querySelector(".forge-pill");
-    const skipEl = ov.querySelector(".forge-skip");
 
     let W = innerWidth, H = innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
     const resize = () => {
@@ -974,11 +970,8 @@ const Effects = {
       stampEl.style.transform = `scale(${(0.68 + 0.32 * sR).toFixed(3)}) rotate(${((1 - sR) * -18).toFixed(1)}deg)`;
       titleEl.style.opacity = tR.toFixed(3);
       titleEl.style.transform = `translateY(${((1 - tR) * 18).toFixed(1)}px) scale(${(0.94 + 0.06 * tR).toFixed(3)})`;
-      subEl.style.opacity = (tR * 0.88).toFixed(3);
-      subEl.style.transform = `translateY(${((1 - tR) * 12).toFixed(1)}px)`;
       pillEl.style.opacity = pR.toFixed(3);
       pillEl.style.transform = `translateY(${((1 - pR) * 12).toFixed(1)}px)`;
-      skipEl.style.opacity = (smoothstep(0.65, 1.25, sec) * (1 - smoothstep(4.0, 4.4, sec)) * 0.45).toFixed(3);
 
       const endFade = 1 - smoothstep(4.22, 4.76, sec);
       ov.style.opacity = endFade.toFixed(3);
