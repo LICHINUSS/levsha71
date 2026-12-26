@@ -4,14 +4,33 @@
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
-    "version_code": 49,
-    "version_name": "6.0.3",
-    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v6.0.3/levsha-6.0.3.apk",
-    "sha256": "8856f0348c9130dd4fc9791e4f39867bd597e9d40cc23bd6bd4adb2740bce9ba",
+    "version_code": 50,
+    "version_name": "6.0.4",
+    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v6.0.4/levsha-6.0.4.apk",
+    "sha256": "3b619e627811ad6ad2692fd82a5ca3a64363a311974a09e5f9b3fbcd909c43ca",
     "size": 3803523,
-    "changelog": "Исправлено: Прокрутка списка изменений в окне обновления лавки (с затенением снизу и закреплённой кнопкой Play Защиты); Прокрутка в окнах объединения профилей и установки старой версии.",
+    "changelog": "Изменено: Убраны лишние подписи из заставки при запуске — пропуск касанием по экрану сохранён.",
     "updated": "2026-12-26",
     "history": [
+      {
+        "version_name": "6.0.4",
+        "version_code": 50,
+        "date": "2026-12-26",
+        "changelog": "Изменено: Убраны лишние подписи из заставки при запуске — пропуск касанием по экрану сохранён.",
+        "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v6.0.4/levsha-6.0.4.apk",
+        "sha256": "3b619e627811ad6ad2692fd82a5ca3a64363a311974a09e5f9b3fbcd909c43ca",
+        "size": 3803523,
+        "changes": {
+          "changed": [
+            "Убраны лишние подписи из заставки при запуске — пропуск касанием по экрану сохранён"
+          ]
+        },
+        "changes_en": {
+          "changed": [
+            "Removed extra subtitle and skip hint from startup intro — tapping anywhere still skips"
+          ]
+        }
+      },
       {
         "version_name": "6.0.3",
         "version_code": 49,
@@ -4257,7 +4276,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1798244160,
+  "seq": 1798244901,
   "help": [
     {
       "title": "Установка на Android",
