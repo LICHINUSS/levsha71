@@ -4,14 +4,35 @@
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
-    "version_code": 48,
-    "version_name": "6.0.2",
-    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v6.0.2/levsha-6.0.2.apk",
-    "sha256": "f45be38a59b0be690f758b63beda9cbb7e571a0e8d5d5430d65eda97f565e258",
+    "version_code": 49,
+    "version_name": "6.0.3",
+    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v6.0.3/levsha-6.0.3.apk",
+    "sha256": "8856f0348c9130dd4fc9791e4f39867bd597e9d40cc23bd6bd4adb2740bce9ba",
     "size": 3803523,
-    "changelog": "Исправлено: Полная очистка кэшей и состояния при выходе или смене профиля; Надёжность загрузок: таймаут службы Android 15+, проверка Content-Range и редиректов, повтор при повреждённом кэше; Исправлен показ Cube World Alpha и карточек в профиле, консольная навигация PS3 XMB и лента, трейлер и обрезка фото; Улучшены контраст значков (WCAG), прокрутка фильтров на узких экранах, режим «Меньше анимации» и перевод. Изменено: Уточнены тексты автоподковки: ночью по Wi-Fi скачивает обновления и просит подтвердить установку; Усилена защита сервера: строгие проверки _me_strict, экранирование поиска, защита merge_profiles и обновлённый backup/push.",
+    "changelog": "Исправлено: Прокрутка списка изменений в окне обновления лавки (с затенением снизу и закреплённой кнопкой Play Защиты); Прокрутка в окнах объединения профилей и установки старой версии.",
     "updated": "2026-12-26",
     "history": [
+      {
+        "version_name": "6.0.3",
+        "version_code": 49,
+        "date": "2026-12-26",
+        "changelog": "Исправлено: Прокрутка списка изменений в окне обновления лавки (с затенением снизу и закреплённой кнопкой Play Защиты); Прокрутка в окнах объединения профилей и установки старой версии.",
+        "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v6.0.3/levsha-6.0.3.apk",
+        "sha256": "8856f0348c9130dd4fc9791e4f39867bd597e9d40cc23bd6bd4adb2740bce9ba",
+        "size": 3803523,
+        "changes": {
+          "fixed": [
+            "Прокрутка списка изменений в окне обновления лавки (с затенением снизу и закреплённой кнопкой Play Защиты)",
+            "Прокрутка в окнах объединения профилей и установки старой версии"
+          ]
+        },
+        "changes_en": {
+          "fixed": [
+            "Scrollable changelog in the shop update dialog (with bottom fade and pinned Play Protect button)",
+            "Scrollable profile merge and version rollback dialogs"
+          ]
+        }
+      },
       {
         "version_name": "6.0.2",
         "version_code": 48,
@@ -4236,7 +4257,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1798243321,
+  "seq": 1798244160,
   "help": [
     {
       "title": "Установка на Android",
