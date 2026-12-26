@@ -4,14 +4,47 @@
   "store": {
     "name": "Лавка Левши",
     "package": "com.lichinuss.levsha",
-    "version_code": 47,
-    "version_name": "6.0.1",
-    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v6.0.1/levsha-6.0.1.apk",
-    "sha256": "b528e761377759b345853e89419a2519e1f9cdda07a0f80cd9ae2e646ca3aff4",
-    "size": 3787139,
-    "changelog": "Добавлено: Карточка «Состояние лавки» в разделе «О лавке» с версией, каталогом, клеймом подписи, кнопкой «Проверить обновления» и быстрой ссылкой на помощь по Play Защите; Сортировка «Размер» и счётчик «Показано X из Y» в «Каталоге», живая сводка «Установлено: X из Y» в «Моих»; Кнопка «Вернуть классическую иконку» в 1 касание и понятная кнопка «Поделиться PNG» в Мастерской иконок. Исправлено: Обновлены тексты подсказки Play Защиты под все игры мастерской и уточнена строка проверки бэкапа в watchdog.py.",
-    "updated": "2026-12-25",
+    "version_code": 48,
+    "version_name": "6.0.2",
+    "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v6.0.2/levsha-6.0.2.apk",
+    "sha256": "f45be38a59b0be690f758b63beda9cbb7e571a0e8d5d5430d65eda97f565e258",
+    "size": 3803523,
+    "changelog": "Исправлено: Полная очистка кэшей и состояния при выходе или смене профиля; Надёжность загрузок: таймаут службы Android 15+, проверка Content-Range и редиректов, повтор при повреждённом кэше; Исправлен показ Cube World Alpha и карточек в профиле, консольная навигация PS3 XMB и лента, трейлер и обрезка фото; Улучшены контраст значков (WCAG), прокрутка фильтров на узких экранах, режим «Меньше анимации» и перевод. Изменено: Уточнены тексты автоподковки: ночью по Wi-Fi скачивает обновления и просит подтвердить установку; Усилена защита сервера: строгие проверки _me_strict, экранирование поиска, защита merge_profiles и обновлённый backup/push.",
+    "updated": "2026-12-26",
     "history": [
+      {
+        "version_name": "6.0.2",
+        "version_code": 48,
+        "date": "2026-12-26",
+        "changelog": "Исправлено: Полная очистка кэшей и состояния при выходе или смене профиля; Надёжность загрузок: таймаут службы Android 15+, проверка Content-Range и редиректов, повтор при повреждённом кэше; Исправлен показ Cube World Alpha и карточек в профиле, консольная навигация PS3 XMB и лента, трейлер и обрезка фото; Улучшены контраст значков (WCAG), прокрутка фильтров на узких экранах, режим «Меньше анимации» и перевод. Изменено: Уточнены тексты автоподковки: ночью по Wi-Fi скачивает обновления и просит подтвердить установку; Усилена защита сервера: строгие проверки _me_strict, экранирование поиска, защита merge_profiles и обновлённый backup/push.",
+        "apk": "https://github.com/LICHINUSS/levsha71/releases/download/levsha-v6.0.2/levsha-6.0.2.apk",
+        "sha256": "f45be38a59b0be690f758b63beda9cbb7e571a0e8d5d5430d65eda97f565e258",
+        "size": 3803523,
+        "changes": {
+          "fixed": [
+            "Полная очистка кэшей и состояния при выходе или смене профиля",
+            "Надёжность загрузок: таймаут службы Android 15+, проверка Content-Range и редиректов, повтор при повреждённом кэше",
+            "Исправлен показ Cube World Alpha и карточек в профиле, консольная навигация PS3 XMB и лента, трейлер и обрезка фото",
+            "Улучшены контраст значков (WCAG), прокрутка фильтров на узких экранах, режим «Меньше анимации» и перевод"
+          ],
+          "changed": [
+            "Уточнены тексты автоподковки: ночью по Wi-Fi скачивает обновления и просит подтвердить установку",
+            "Усилена защита сервера: строгие проверки _me_strict, экранирование поиска, защита merge_profiles и обновлённый backup/push"
+          ]
+        },
+        "changes_en": {
+          "fixed": [
+            "Full cache and state reset when signing out or switching profiles",
+            "Reliable downloads: Android 15+ service timeout, Content-Range and redirect checks, automatic retry on corrupted cache",
+            "Fixed Cube World Alpha profile cards, PS3 XMB D-pad navigation and feed, trailer lifecycle and photo cropper",
+            "Improved badge contrast (WCAG), horizontal scroll for filters on narrow screens, Reduce Motion and translations"
+          ],
+          "changed": [
+            "Clarified auto-update copy: downloads at night on Wi-Fi and prompts to confirm install",
+            "Hardened server: stricter _me_strict checks, escaped LIKE queries, merge_profiles protection and updated backup/push"
+          ]
+        }
+      },
       {
         "version_name": "6.0.1",
         "version_code": 47,
@@ -4203,7 +4236,7 @@
       "title_en": "Reviews, feed and horseshoes"
     }
   ],
-  "seq": 1798239031,
+  "seq": 1798243321,
   "help": [
     {
       "title": "Установка на Android",
